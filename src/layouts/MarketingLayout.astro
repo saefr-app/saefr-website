@@ -8,7 +8,7 @@ import '../styles/marketing.css';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL('/brand/social.png', Astro.site);
+const socialImage = new URL('/brand/saefr-social.jpg', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -19,15 +19,15 @@ const socialImage = new URL('/brand/social.png', Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/brand/saefr.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/saefr-mark.png" type="image/png" sizes="64x64" />
     <meta property="og:site_name" content="Saefr Photos" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Saefr Photos. A private photo vault for Linux." />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:alt" content="Saefr logo over blue sky and green hills" />
+    <meta name="twitter:card" content="summary" />
     <script is:inline>
       (() => {
         let preference;

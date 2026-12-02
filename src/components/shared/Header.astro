@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, Menu, Monitor, X } from '@lucide/astro';
 import { product } from '../../lib/photos';
+import BrandLogo from './BrandLogo.astro';
 const current = Astro.url.pathname;
 const links = [
   { label: 'Docs', href: product.docs },
@@ -11,7 +12,7 @@ const links = [
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">
-      <img src="/brand/saefr.svg" width="34" height="34" alt="" />
+      <BrandLogo />
       <span>Saefr <strong>Photos</strong></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">

@@ -2,8 +2,10 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import tailwind from '@tailwindcss/vite';
 
+const site = 'https://saefr.app';
+
 export default defineConfig({
-  site: 'https://saefr.app',
+  site,
   output: 'static',
   trailingSlash: 'always',
   redirects: {
@@ -22,8 +24,16 @@ export default defineConfig({
       title: 'Saefr Photos',
       disable404Route: true,
       description: 'Documentation for the Saefr Photos Linux Alpha.',
-      favicon: '/brand/saefr.svg',
-      logo: { src: './src/assets/saefr.svg' },
+      favicon: '/brand/saefr-mark.png',
+      logo: {
+        light: './src/assets/brand/saefr-light.png',
+        dark: './src/assets/brand/saefr-dark.png',
+      },
+      head: [
+        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: new URL('/brand/saefr-social.jpg', site).href } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Saefr logo over blue sky and green hills' } },
+      ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/saefr-app/saefr-photos' }],
       editLink: { baseUrl: 'https://github.com/saefr-app/saefr-website/edit/main/' },
       customCss: ['./src/styles/tailwind.css', './src/styles/tokens.css', './src/styles/docs.css'],

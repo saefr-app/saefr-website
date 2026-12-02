@@ -225,7 +225,7 @@ The primary action uses a Cobalt fill and white text. The secondary action uses 
 
 ### Navigation and theme controls
 
-The sticky header pairs the Saefr shield and wordmark with subdued navigation. Hover and current-page links use Accent Ink. The bordered native theme selector offers Auto, Light, and Dark and shares its preference with documentation. On smaller screens, a bordered icon button opens the native modal drawer. Documentation uses Starlight navigation and search with the shared palette.
+The sticky header pairs the Saefr cloud-and-house logo and wordmark with subdued navigation. The header, footer, and documentation use the matching light or dark logo. The favicon and gallery wireframe use the transparent mark, and link previews use the square organization artwork. Hover and current-page links use Accent Ink. The bordered native theme selector offers Auto, Light, and Dark and shares its preference with documentation. On smaller screens, a bordered icon button opens the native modal drawer. Documentation uses Starlight navigation and search with the shared palette.
 
 ### Storage simulation
 

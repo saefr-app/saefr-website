@@ -1,5 +1,6 @@
 ---
 import { product } from '../../lib/photos';
+import BrandLogo from './BrandLogo.astro';
 const groups = [
   { title: 'Product', links: [['Home', '/'], ['Roadmap', product.roadmap]] },
   { title: 'Documentation', links: [['Quickstart', product.quickstart], ['Architecture', product.architecture], ['Security', product.security], ['Alpha limitations', product.limitations]] },
@@ -9,7 +10,7 @@ const groups = [
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="/"><img src="/brand/saefr.svg" width="34" height="34" alt="" /><span>Saefr <strong>Photos</strong></span></a>
+      <a class="brand" href="/"><BrandLogo /><span>Saefr <strong>Photos</strong></span></a>
       <p>Open-source, self-hosted software by Saefr.</p>
       <span class="release"><i></i>{product.release}</span>
     </div>

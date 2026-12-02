@@ -23,7 +23,7 @@ const nav = [{ icon: Images, label: 'Photos' }, { icon: Trash, label: 'Trash' },
     ) : (
       <div class="gallery-mock" aria-hidden="true">
         <div class="gallery-sidebar">
-          <div class="gallery-brand"><img src="/brand/saefr.svg" width="21" height="21" alt="" /><b>Saefr Photos</b></div>
+          <div class="gallery-brand"><img src="/brand/saefr-mark.png" width="21" height="21" alt="" /><b>Saefr Photos</b></div>
           {nav.map(({ icon: Icon, label }) => <div class:list={['gallery-nav', { selected: label === 'Photos' }]}><Icon size={13} /> <span>{label}</span></div>)}
         </div>
         <div class="gallery-main">
