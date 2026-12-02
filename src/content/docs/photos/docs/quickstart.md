@@ -3,7 +3,7 @@ title: Linux Quickstart
 description: Set up a fresh Saefr Photos Alpha instance on an isolated Linux ext4 volume.
 ---
 
-This guide covers a **fresh Hero Alpha evaluation**. Follow the upstream [Alpha local setup runbook](https://github.com/saefr-app/saefr-photos/blob/e252a57c3dddd44bc898d233de577d75d02837b8/docs/development/alpha-local-setup.md) for complete operator environment variables, exact preflight checks, and failure recovery.
+This guide covers a **fresh Alpha evaluation**. Follow the upstream [Alpha local setup runbook](https://github.com/saefr-app/saefr-photos/blob/e252a57c3dddd44bc898d233de577d75d02837b8/docs/development/alpha-local-setup.md) for complete operator environment variables, exact preflight checks, and failure recovery.
 
 :::caution[Use a disposable test environment]
 Use a new PostgreSQL database and empty storage directories on a verified ext4 volume. Keep existing Saefr databases, storage directories, and personal media out of this procedure.

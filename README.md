@@ -1,6 +1,6 @@
 # Saefr Photos website
 
-Work in progress for the Saefr Photos Hero Alpha. The website builds to static files with TypeScript, Astro 7, Starlight 0.43, and Tailwind CSS 4.
+Work in progress for the Saefr Photos Alpha. The website builds to static files with TypeScript, Astro 7, Starlight 0.43, and Tailwind CSS 4.
 
 ## Local development
 
@@ -18,7 +18,15 @@ The homepage renders `PhotosLanding.astro`. Product docs live in `src/content/do
 
 ## Screenshot assets
 
-Add authentic 1280 × 800 WebP captures at `public/images/photos/hero-gallery-light.webp` and `public/images/photos/hero-gallery-dark.webp`. The landing page uses the selected theme's capture when both exist. Until the files are available, it displays a labeled gallery wireframe.
+Add 1280 × 800 PNG captures in `public/screenshots/` and rebuild. The site finds each capture by its name and theme, using a labeled illustrative preview for any capture that is still missing.
+
+| Showcase | Light | Dark |
+| --- | --- | --- |
+| Hero gallery | `hero-light.png` | `hero-dark.png` |
+| Full-resolution viewer | `feature-gallery-light.png` | `feature-gallery-dark.png` |
+| Upload queue | `feature-upload-light.png` | `feature-upload-dark.png` |
+| Trash | `feature-trash-light.png` | `feature-trash-dark.png` |
+| Account administration | `feature-users-light.png` | `feature-users-dark.png` |
 
 ## Hosting
 

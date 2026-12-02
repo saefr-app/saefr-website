@@ -3,7 +3,7 @@ title: Alpha limitations & troubleshooting
 description: Check supported media, Linux storage requirements, and common Saefr Photos Alpha setup failures.
 ---
 
-## Supported in Hero Alpha
+## Supported in Alpha
 
 | Area | Alpha support |
 | --- | --- |

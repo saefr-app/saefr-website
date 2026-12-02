@@ -1,0 +1,8 @@
+---
+interface Props { photo: string; sizes: string; eager?: boolean; priority?: 'auto' | 'high' }
+const { photo, sizes, eager, priority = 'auto' } = Astro.props;
+const path = `/previews/${photo}`;
+---
+<img src={`${path}.webp`} srcset={`${path}-small.webp 240w, ${path}.webp 508w`} {sizes}
+  width="508" height="508" alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={priority}
+  decoding={priority === 'high' ? 'auto' : 'async'} />

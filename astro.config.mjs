@@ -37,6 +37,13 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/saefr-app/saefr-photos' }],
       editLink: { baseUrl: 'https://github.com/saefr-app/saefr-website/edit/main/' },
       customCss: ['./src/styles/tailwind.css', './src/styles/tokens.css', './src/styles/docs.css'],
+      components: { ThemeSelect: './src/components/shared/ThemeToggle.astro' },
+      expressiveCode: {
+        styleOverrides: {
+          codeBackground: ({ theme }) => theme.type === 'dark' ? '#111113' : '#f5f7fb',
+          borderColor: ({ theme }) => theme.type === 'dark' ? '#26262a' : '#e2e8f0',
+        },
+      },
       sidebar: [
         { label: 'Getting started', items: [{ slug: 'photos/docs/overview' }, { slug: 'photos/docs/quickstart' }] },
         { label: 'Core concepts', items: [{ slug: 'photos/docs/architecture' }, { slug: 'photos/docs/security' }] },

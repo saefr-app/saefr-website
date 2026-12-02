@@ -1,11 +1,11 @@
 ---
 title: Overview
-description: Learn what Saefr Photos does and what you can evaluate in Hero Alpha.
+description: Learn what Saefr Photos does and what you can evaluate in Alpha.
 ---
 
 Saefr Photos is an open-source photo vault that runs on your own Linux hardware. It gives individuals and households a private web gallery with direct access to their original files.
 
-:::caution[Hero Alpha · v0.1.0-alpha]
+:::caution[Alpha · v0.1.0-alpha]
 Use a fresh database, an isolated ext4 volume, and disposable test media. Keep independent backups of irreplaceable photos.
 :::
 
