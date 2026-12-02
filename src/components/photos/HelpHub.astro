@@ -1,0 +1,56 @@
+---
+import { ArrowRight, BookOpen, CircleQuestionMark, HardDrive, Search, ShieldCheck } from '@lucide/astro';
+import { product } from '../../lib/photos';
+import PreviewPhoto from './PreviewPhoto.astro';
+import '../../styles/help.css';
+
+const topics = [
+  { icon: BookOpen, title: 'Get started', description: 'Set up Saefr on Linux and upload your first photo.', href: product.quickstart },
+  { icon: HardDrive, title: 'Storage safety', description: 'Understand drive verification and what happens when an upload stops.', href: product.architecture },
+  { icon: ShieldCheck, title: 'Accounts and privacy', description: 'Understand access, sessions, and household accounts.', href: product.security },
+  { icon: CircleQuestionMark, title: 'Troubleshooting', description: 'Check supported formats and diagnose common setup issues.', href: product.limitations },
+];
+---
+<div class="not-content help-intro">
+  <div class="help-intro-copy">
+    <p>Set up your photo library, understand how it works, and find answers when you get stuck.</p>
+    <button class="help-search" type="button" data-help-search hidden>
+      <Search size={19} aria-hidden="true" /> Search the guides <ArrowRight size={17} aria-hidden="true" />
+    </button>
+  </div>
+  <div class="help-visual" aria-hidden="true">
+    <span class="help-file-tab"></span>
+    <span class="help-photo help-photo-back"><PreviewPhoto photo="dog" sizes="128px" /></span>
+    <span class="help-photo help-photo-front"><PreviewPhoto photo="table" sizes="128px" /></span>
+    <BookOpen class="help-book" size={26} />
+  </div>
+</div>
+
+<nav class="not-content help-topics" aria-label="Help topics">
+  {topics.map(({ icon: Icon, title, description, href }) => (
+    <a href={href}>
+      <div class="help-topic-top"><Icon size={24} aria-hidden="true" /><ArrowRight size={16} aria-hidden="true" /></div>
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const shortcut = document.querySelector<HTMLButtonElement>('[data-help-search]');
+  const search = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+  const dialog = search?.closest('site-search')?.querySelector('dialog');
+  if (shortcut && search && dialog) {
+    let openedFromHub = false;
+    customElements.whenDefined('site-search').then(() => { shortcut.hidden = false; });
+    shortcut.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openedFromHub = true;
+      search.click();
+    });
+    dialog.addEventListener('close', () => {
+      if (openedFromHub) shortcut.focus();
+      openedFromHub = false;
+    });
+  }
+</script>

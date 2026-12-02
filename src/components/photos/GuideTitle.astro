@@ -1,0 +1,20 @@
+---
+import { ChevronRight, LifeBuoy } from '@lucide/astro';
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { product } from '../../lib/photos';
+
+const { entry } = Astro.locals.starlightRoute;
+const isGuide = entry.id.startsWith('photos/docs/');
+const isOverview = entry.id === 'photos/docs/overview';
+---
+{isGuide ? (
+  <div class="guide-heading">
+    <nav aria-label="Breadcrumb" class="guide-breadcrumb" data-pagefind-ignore>
+      <a href={product.help}><LifeBuoy size={16} aria-hidden="true" /> Help Center</a>
+      <ChevronRight size={15} aria-hidden="true" />
+      {isOverview ? <span>Guides</span> : <a href={product.docs}>Guides</a>}
+    </nav>
+    <PageTitle />
+    {entry.data.description && <p>{entry.data.description}</p>}
+  </div>
+) : <PageTitle />}

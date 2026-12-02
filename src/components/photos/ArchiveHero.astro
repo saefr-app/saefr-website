@@ -1,0 +1,43 @@
+---
+import { ArrowRight, HardDrive, Images } from '@lucide/astro';
+import { product } from '../../lib/photos';
+import { screenshotFiles } from '../../lib/screenshot-files';
+import GitHubIcon from '../shared/GitHubIcon.astro';
+import PreviewPhoto from './PreviewPhoto.astro';
+
+const { config, available, hasFallback, fallbackTheme } = screenshotFiles('hero');
+---
+<section class="landing-hero" aria-labelledby="hero-title">
+  <div class="wrap archive-hero-grid">
+    <div class="archive-copy">
+      <h1 id="hero-title">Your photos. <em>At home.</em></h1>
+      <p class="hero-summary">Keep the photos you love on a server you control. Saefr Photos is private, open source, and built for self-hosting.</p>
+      <div class="actions hero-actions">
+        <a class="button primary" href="#download">Try the Alpha <ArrowRight size={19} aria-hidden="true" /></a>
+        <a class="button secondary" href={product.repo}><GitHubIcon size={19} /> GitHub</a>
+      </div>
+      <div class="archive-release">
+        <span class="release"><i></i>{product.release}</span>
+        <span>Photos on Linux today. Video is planned.</span>
+      </div>
+    </div>
+    <figure class="archive-stage">
+      {available.map((theme) => (
+        <img class="archive-capture" data-preview-theme={theme} src={'/screenshots/' + config[theme]} width="1280" height="800" alt="Saefr Photos gallery screenshot" fetchpriority="high" />
+      ))}
+      {hasFallback && (
+        <div class="archive-board" data-preview-theme={fallbackTheme} aria-hidden="true">
+          <div class="archive-board-label"><Images size={18} /> Photo library</div>
+          <div class="archive-print print-family"><PreviewPhoto photo="family" sizes="(max-width: 740px) 58vw, 440px" eager priority="high" /></div>
+          <div class="archive-print print-dog"><PreviewPhoto photo="dog" sizes="(max-width: 740px) 26vw, 220px" eager /></div>
+          <div class="archive-print print-table"><PreviewPhoto photo="table" sizes="(max-width: 740px) 24vw, 200px" eager /></div>
+          <div class="archive-library-label"><HardDrive size={15} /> On your own server</div>
+        </div>
+      )}
+      <figcaption>
+        {hasFallback && <span data-preview-theme={fallbackTheme}>Illustrative library · Sample photos</span>}
+        {available.map((theme) => <span data-preview-theme={theme}>Saefr Photos gallery</span>)}
+      </figcaption>
+    </figure>
+  </div>
+</section>

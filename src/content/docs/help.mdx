@@ -1,0 +1,34 @@
+---
+title: Saefr Help Center
+description: Search the Saefr Photos guides, start a Linux installation, and find answers about photos, storage, and accounts.
+---
+
+import HelpHub from '../../components/photos/HelpHub.astro';
+
+<HelpHub />
+
+## Common questions
+
+<details>
+  <summary>What can I upload in the Alpha?</summary>
+  <p>JPEG, PNG, and WebP photos up to 20 MiB per file. Video support is planned. See the <a href="/photos/docs/limitations/">Alpha limitations</a> for supported storage and clients.</p>
+</details>
+
+<details>
+  <summary>Can I run Saefr on my computer?</summary>
+  <p>The Alpha runs on Linux with an ext4 volume. The <a href="/photos/docs/quickstart/">Linux Quickstart</a> covers prerequisites, setup, and your first upload.</p>
+</details>
+
+<details>
+  <summary>Can I bring back a photo I deleted?</summary>
+  <p>Photos in Trash can be restored. See <a href="/photos/docs/architecture/#trash-and-deletion">Trash and deletion</a> for how the app handles permanent deletion.</p>
+</details>
+
+<details>
+  <summary>What happens when a drive is missing?</summary>
+  <p>Saefr stops uploads if it cannot verify the configured volume. Check the <a href="/photos/docs/limitations/#uploads-fail-after-a-drive-disconnects">drive troubleshooting guide</a> to diagnose the problem.</p>
+</details>
+
+## Still need help?
+
+Search [GitHub Issues](https://github.com/saefr-app/saefr-photos/issues) for similar reports or open an issue describing what happened.

@@ -1,19 +1,12 @@
 ---
 import { ArrowUpFromLine, Check, Download, Image, Images, Info, Ellipsis, RotateCcw, Settings, ShieldCheck, Trash, Users } from '@lucide/astro';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { screenshots, type Screenshot } from '../../data/screenshots';
+import type { Screenshot } from '../../data/screenshots';
+import { screenshotFiles } from '../../lib/screenshot-files';
 import PreviewPhoto from './PreviewPhoto.astro';
 
-interface Props { variant: Screenshot }
+interface Props { variant: Exclude<Screenshot, 'hero'> }
 const { variant } = Astro.props;
-const config = screenshots[variant];
-const themes = ['light', 'dark'] as const;
-const available = themes.filter((theme) => existsSync(resolve('public', 'screenshots', config[theme])));
-const missing = themes.filter((theme) => !available.includes(theme));
-const fallbackTheme = missing.length === 1 ? missing[0] : undefined;
-const isHero = variant === 'hero';
-const gallery = ['alpine', 'coast', 'hike', 'forest', 'dusk'];
+const { config, available, hasFallback, fallbackTheme } = screenshotFiles(variant);
 const navigation = [
   { key: 'gallery', icon: Images, label: 'Photos' },
   { key: 'trash', icon: Trash, label: 'Trash' },
@@ -21,20 +14,20 @@ const navigation = [
 ];
 const activeItem = variant === 'trash' || variant === 'users' ? variant : 'gallery';
 ---
-<figure class:list={['product-preview', { 'hero-preview': isHero }]}>
+<figure class="product-preview">
   <div class="preview-frame">
     <div class="preview-chrome" aria-hidden="true">
       <i></i><i></i><i></i>
       <span>{config.title}</span>
-      {missing.length > 0 && <small data-preview-theme={fallbackTheme}>Illustrative preview</small>}
+      {hasFallback && <small data-preview-theme={fallbackTheme}>Illustrative preview</small>}
     </div>
     <div class="preview-viewport">
       {available.map((theme) => (
         <img class="preview-screenshot" data-preview-theme={theme} src={'/screenshots/' + config[theme]}
           width="1280" height="800" alt={'Saefr Photos ' + config.title.toLowerCase() + ' screenshot'}
-          loading={isHero ? 'eager' : 'lazy'} decoding="async" />
+          loading="lazy" decoding="async" />
       ))}
-      {missing.length > 0 && (
+      {hasFallback && (
         <div class="preview-app" data-preview-theme={fallbackTheme} aria-hidden="true">
           <aside class="preview-sidebar">
             <div class="preview-brand"><img src="/brand/saefr-mark.png" width="21" height="21" alt="" /><span>Saefr Photos</span></div>
@@ -42,20 +35,10 @@ const activeItem = variant === 'trash' || variant === 'users' ? variant : 'galle
               <div class:list={['preview-nav', { selected: key === activeItem }]}><Icon size={15} /><span>{label}</span></div>
             ))}
           </aside>
-          {isHero ? (
-            <div class="preview-content preview-library">
-              <div class="preview-toolbar"><b>Photos</b><span class="preview-action"><ArrowUpFromLine size={13} /> Upload</span></div>
-              <p class="preview-label">Recently uploaded</p>
-              <div class="preview-grid">
-                {gallery.map((photo, i) => <PreviewPhoto {photo}
-                  sizes={i === 0 ? '(max-width: 510px) 34vw, (max-width: 1120px) 31vw, 360px' : '(max-width: 510px) 26vw, (max-width: 1120px) 24vw, 280px'}
-                  priority={i === 0 ? 'high' : 'auto'} eager />)}
-              </div>
-            </div>
-          ) : variant === 'gallery' ? (
+          {variant === 'gallery' ? (
             <div class="preview-content preview-viewer">
               <div class="preview-toolbar"><b>IMG_2048.jpg</b><span class="preview-tool-icon"><Download size={16} /><Info size={16} /></span></div>
-              <div class="viewer-image"><PreviewPhoto photo="alpine" sizes="(max-width: 510px) 80vw, (max-width: 740px) 70vw, 440px" /></div>
+              <div class="viewer-image"><PreviewPhoto photo="kitchen" sizes="(max-width: 510px) 80vw, (max-width: 740px) 70vw, 440px" /></div>
               <div class="preview-fileline"><Image size={14} /> Original file <span>JPEG</span></div>
             </div>
           ) : variant === 'upload' ? (
@@ -92,15 +75,8 @@ const activeItem = variant === 'trash' || variant === 'users' ? variant : 'galle
       )}
     </div>
   </div>
-  {isHero && missing.length > 0 && (
-    <div class="preview-phone" data-preview-theme={fallbackTheme} aria-hidden="true">
-      <div><span>Photos</span><ArrowUpFromLine size={14} /></div>
-      <div class="phone-image"><PreviewPhoto photo="coast" sizes="170px" /></div>
-      <span>Browser preview</span>
-    </div>
-  )}
   <figcaption>
-    {missing.length > 0 && <span data-preview-theme={fallbackTheme}>Illustrative product preview{variant !== 'users' && ' with sample photos'}</span>}
+    {hasFallback && <span data-preview-theme={fallbackTheme}>Illustrative product preview{variant !== 'users' && ' with sample photos'}</span>}
     {available.map((theme) => <span data-preview-theme={theme}>Saefr Photos · {config.title}</span>)}
   </figcaption>
 </figure>

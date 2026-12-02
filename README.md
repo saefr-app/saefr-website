@@ -16,6 +16,8 @@ npm run preview
 
 The homepage renders `PhotosLanding.astro`. Product docs live in `src/content/docs/photos/docs/` and the roadmap lives at `/photos/roadmap/`.
 
+The Help Center at `/help/` uses Starlight’s search index and links to the existing product docs.
+
 ## Screenshot assets
 
 Add 1280 × 800 PNG captures in `public/screenshots/` and rebuild. The site finds each capture by its name and theme, using a labeled illustrative preview for any capture that is still missing.
