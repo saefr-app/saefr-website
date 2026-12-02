@@ -1,0 +1,66 @@
+---
+import { ArrowDownRight, CircleCheck, FileImage, HardDrive, ShieldAlert } from '@lucide/astro';
+---
+<div class="storage-demo" id="storage">
+  <div class="demo-header">
+    <h2><HardDrive size={19} aria-hidden="true" /> Storage write simulation</h2>
+    <span class="demo-file"><FileImage size={15} aria-hidden="true" /> photo.jpg</span>
+  </div>
+  <fieldset>
+    <legend class="sr-only">Drive connection</legend>
+    <input type="radio" name="storage-state" id="drive-mounted" checked />
+    <input type="radio" name="storage-state" id="drive-missing" />
+    <div class="demo-controls">
+      <p>Choose a drive state</p>
+      <div class="demo-tabs">
+        <label for="drive-mounted"><span class="demo-radio" aria-hidden="true"></span> Drive mounted</label>
+        <label for="drive-missing"><span class="demo-radio" aria-hidden="true"></span> Drive missing</label>
+      </div>
+    </div>
+    <div class="demo-volume" aria-hidden="true">
+      <svg class="volume-drawing" viewBox="0 0 260 114" fill="none">
+        <path class="volume-wiring" d="M0 57h50l16-16h18m92 0h18l16 16h50M46 71h14l10-10h14m92 0h14l10 10h14M83 89H69l-8 8H43m134-8h14l8 8h18" />
+        <path class="volume-wiring" d="M54 26h12l11 11h7m92 0h7l11-11h12" />
+        <circle cx="43" cy="97" r="2.5" class="volume-terminal" />
+        <circle cx="217" cy="97" r="2.5" class="volume-terminal" />
+        <circle cx="54" cy="26" r="2.5" class="volume-terminal" />
+        <circle cx="206" cy="26" r="2.5" class="volume-terminal" />
+        <rect class="volume-shell" x="84" y="12" width="92" height="90" rx="9" />
+        <rect class="volume-inset" x="93" y="21" width="74" height="72" rx="5" />
+        <circle class="volume-platter" cx="126" cy="51" r="19" />
+        <circle class="volume-wiring" cx="126" cy="51" r="11" />
+        <circle class="volume-terminal" cx="126" cy="51" r="3" />
+        <path class="volume-arm" d="m151 76-12-19-9-3m16 23h10m-54 5h21" />
+        <path class="volume-signal" d="M0 57h50l16-16h18" pathLength="100" />
+        <path class="volume-signal outgoing" d="M176 41h18l16 16h50" pathLength="100" />
+      </svg>
+      <span>Configured volume</span>
+      <code>linux-ext4-v1</code>
+    </div>
+    <div class="demo-result">
+      <div class="demo-state mounted">
+        <span class="demo-status"><CircleCheck size={24} aria-hidden="true" /> Write allowed</span>
+        <p>Saefr verifies the volume and accepts the upload.</p>
+      </div>
+      <div class="demo-state missing">
+        <span class="demo-status"><ShieldAlert size={24} aria-hidden="true" /> Write blocked</span>
+        <p>Volume verification fails. Saefr stops before writing the file.</p>
+      </div>
+    </div>
+  </fieldset>
+  <p class="sr-only" role="status" data-storage-announcement></p>
+  <a class="demo-trace" href="#upload-flow">Follow the upload through the system <ArrowDownRight size={17} aria-hidden="true" /></a>
+</div>
+
+<script>
+  const simulation = document.querySelector('#storage');
+  const announcement = simulation?.querySelector('[data-storage-announcement]');
+  simulation?.addEventListener('change', (event) => {
+    if (!announcement || !(event.target instanceof HTMLInputElement)) return;
+    const state = event.target.id === 'drive-missing' ? '.missing' : '.mounted';
+    const result = simulation.querySelector(state);
+    const label = result?.querySelector('.demo-status')?.textContent?.trim();
+    const detail = result?.querySelector('p')?.textContent?.trim();
+    announcement.textContent = label && detail ? `${label}. ${detail}` : '';
+  });
+</script>

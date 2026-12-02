@@ -1,0 +1,8 @@
+/docs /photos/docs/overview/ 301
+/docs/ /photos/docs/overview/ 301
+/docs/:page /photos/docs/:page/ 301
+/docs/:page/ /photos/docs/:page/ 301
+/photos/docs /photos/docs/overview/ 301
+/photos/docs/ /photos/docs/overview/ 301
+/roadmap /photos/roadmap/ 301
+/roadmap/ /photos/roadmap/ 301

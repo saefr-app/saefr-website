@@ -1,0 +1,57 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 800;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f9fafc;
+  --surface: #f0f4fa;
+  --elevated: #fff;
+  --ink: #131e33;
+  --muted: #4a596f;
+  --line: #dce3ee;
+  --accent: #2459d7;
+  --accent-ink: #184ab8;
+  --accent-soft: #e8efff;
+  --amber: #875209;
+  --amber-soft: #fff1d6;
+  --green: #176448;
+  --green-soft: #dff4eb;
+  --red: #a53c3a;
+  --red-soft: #ffebea;
+  --focus: #2459d7;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #101724;
+  --surface: #172233;
+  --elevated: #1b283d;
+  --ink: #eff4ff;
+  --muted: #b7c4da;
+  --line: #35445c;
+  --accent: #2459d7;
+  --accent-ink: #a8c2ff;
+  --accent-soft: #22375a;
+  --amber: #ffcf86;
+  --amber-soft: #3d2f20;
+  --green: #9be0c5;
+  --green-soft: #204334;
+  --red: #ffabab;
+  --red-soft: #482a33;
+  --focus: #a8c2ff;
+}

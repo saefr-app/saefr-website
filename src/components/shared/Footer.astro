@@ -1,0 +1,23 @@
+---
+import { product } from '../../lib/photos';
+const groups = [
+  { title: 'Product', links: [['Home', '/'], ['Roadmap', product.roadmap]] },
+  { title: 'Documentation', links: [['Quickstart', product.quickstart], ['Architecture', product.architecture], ['Security', product.security], ['Alpha limitations', product.limitations]] },
+  { title: 'Community', links: [['GitHub repository', product.repo], ['Issues', product.repo + '/issues'], ['Releases', product.repo + '/releases']] },
+];
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/"><img src="/brand/saefr.svg" width="34" height="34" alt="" /><span>Saefr <strong>Photos</strong></span></a>
+      <p>Open-source, self-hosted software by Saefr.</p>
+      <span class="release"><i></i>{product.release}</span>
+    </div>
+    {groups.map(({ title, links }) => (
+      <div class="footer-group">
+        <h2>{title}</h2>
+        <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</footer>

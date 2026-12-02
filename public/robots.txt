@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saefr.app/sitemap-index.xml

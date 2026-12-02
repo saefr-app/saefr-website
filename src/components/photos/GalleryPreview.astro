@@ -1,0 +1,39 @@
+---
+import { Image, Images, LockKeyhole, Settings2, Trash, Upload } from '@lucide/astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const directory = '/images/photos/';
+const captures = ['light', 'dark'].map((theme) => ({
+  theme,
+  filename: 'hero-gallery-' + theme + '.webp',
+})).filter(({ filename }) => existsSync(resolve('public', 'images', 'photos', filename)));
+const nav = [{ icon: Images, label: 'Photos' }, { icon: Trash, label: 'Trash' }, { icon: Settings2, label: 'Settings' }];
+---
+<figure class="gallery">
+  <div class="browser-frame">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="browser-dots"><i></i><i></i><i></i></div>
+      <span><LockKeyhole size={11} /> localhost:5173/photos</span>
+    </div>
+    {captures.length > 0 ? (
+      <div class="gallery-captures">
+        {captures.map(({ theme, filename }) => <img class:list={['gallery-capture', 'capture-' + theme, { only: captures.length === 1 }]} src={directory + filename} width="1280" height="800" alt="Saefr Photos gallery screenshot" loading="lazy" decoding="async" />)}
+      </div>
+    ) : (
+      <div class="gallery-mock" aria-hidden="true">
+        <div class="gallery-sidebar">
+          <div class="gallery-brand"><img src="/brand/saefr.svg" width="21" height="21" alt="" /><b>Saefr Photos</b></div>
+          {nav.map(({ icon: Icon, label }) => <div class:list={['gallery-nav', { selected: label === 'Photos' }]}><Icon size={13} /> <span>{label}</span></div>)}
+        </div>
+        <div class="gallery-main">
+          <div class="gallery-toolbar"><b>Photos</b><span><Upload size={12} /> Upload</span></div>
+          <div class="gallery-grid">
+            {Array.from({ length: 6 }, (_, i) => <div class:list={['gallery-tile', 'tile-' + (i + 1)]}>{i === 0 && <Image size={25} stroke-width={1.1} />}</div>)}
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+  <figcaption><span>{captures.length ? 'Saefr Photos gallery' : 'Gallery wireframe'}</span><span>Hero Alpha</span></figcaption>
+</figure>

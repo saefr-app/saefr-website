@@ -1,0 +1,30 @@
+---
+import { ArrowRight, Database, FileImage, HardDrive, ShieldCheck } from '@lucide/astro';
+
+const steps = [
+  { icon: FileImage, title: 'Submit the photo', detail: 'The SvelteKit gallery sends the image to the API.' },
+  { icon: ShieldCheck, title: 'Verify the drive', detail: 'The NestJS API checks the ext4 volume and its binding markers.' },
+  { icon: HardDrive, title: 'Save the media', detail: 'The API writes the original and thumbnail to the verified drive.' },
+  { icon: Database, title: 'Record the asset', detail: 'PostgreSQL stores the photo’s metadata after the media write succeeds.' },
+];
+---
+<figure class="upload-flow">
+  <ol aria-label="Upload steps">
+    {steps.map(({ icon: Icon, title, detail }, index) => (
+      <li class:list={[{ 'verification-step': index === 1 }]}>
+        <div class="flow-symbol">
+          <Icon size={24} aria-hidden="true" />
+          {index < steps.length - 1 && <ArrowRight class="flow-arrow" size={17} aria-hidden="true" />}
+        </div>
+        <h3>{title}</h3>
+        <p>{detail}</p>
+        {index === 1 && (
+          <div class="flow-stop">
+            <strong>If verification fails</strong>
+            <span>The upload stops before writing media or recording the asset.</span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+</figure>
