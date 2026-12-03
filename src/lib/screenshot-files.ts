@@ -6,7 +6,12 @@ const themes = ['light', 'dark'] as const;
 
 export function screenshotFiles(variant: Screenshot) {
   const config = screenshots[variant];
-  const available = themes.filter((theme) => existsSync(resolve('public', 'screenshots', config[theme])));
-  const missing = themes.filter((theme) => !available.includes(theme));
-  return { config, available, hasFallback: missing.length > 0, fallbackTheme: missing.length === 1 ? missing[0] : undefined };
+  const names = 'legacy' in config ? [config.name, config.legacy] : [config.name];
+  const captures = themes.flatMap((theme) => {
+    const filename = names.map((name) => `${name}-${theme}.png`)
+      .find((name) => existsSync(resolve('public', 'screenshots', name)));
+    return filename ? [{ theme, filename }] : [];
+  });
+  const fallbackTheme = captures.length === 1 ? themes.find((theme) => theme !== captures[0].theme) : undefined;
+  return { config, captures, hasFallback: captures.length < themes.length, fallbackTheme };
 }

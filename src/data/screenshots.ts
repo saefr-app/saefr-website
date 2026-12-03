@@ -1,6 +1,9 @@
 export const screenshots = {
-  hero: { light: 'hero-light.png', dark: 'hero-dark.png', title: 'Photo gallery' },
-  users: { light: 'feature-users-light.png', dark: 'feature-users-dark.png', title: 'Account administration' },
+  hero: { name: 'hero', title: 'Photo library' },
+  gallery: { name: 'viewer', legacy: 'feature-gallery', title: 'Photo viewer' },
+  upload: { name: 'upload', legacy: 'feature-upload', title: 'Photo uploads' },
+  trash: { name: 'trash', legacy: 'feature-trash', title: 'Trash' },
+  users: { name: 'admin-users', legacy: 'feature-users', title: 'Account administration' },
 } as const;
 
 export type Screenshot = keyof typeof screenshots;

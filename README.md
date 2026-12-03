@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-The homepage renders `PhotosLanding.astro`. Product docs live in `src/content/docs/photos/docs/` and the roadmap lives at `/photos/roadmap/`.
+The homepage renders `PhotosLanding.astro`. The feature showcase is at `/features/`, the roadmap is at `/photos/roadmap/`, and Starlight docs live in `src/content/docs/photos/docs/`.
 
 ## Screenshot assets
 
@@ -22,8 +22,11 @@ Add 1280 × 800 PNG captures in `public/screenshots/` and rebuild. The site find
 
 | Showcase | Light | Dark |
 | --- | --- | --- |
-| Hero gallery | `hero-light.png` | `hero-dark.png` |
-| Account administration | `feature-users-light.png` | `feature-users-dark.png` |
+| Photo library home screen | `hero-light.png` | `hero-dark.png` |
+| Photo viewer | `viewer-light.png` | `viewer-dark.png` |
+| Upload queue | `upload-light.png` | `upload-dark.png` |
+| Trash | `trash-light.png` | `trash-dark.png` |
+| Account administration | `admin-users-light.png` | `admin-users-dark.png` |
 
 ## Hosting
 

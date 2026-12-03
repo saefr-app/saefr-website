@@ -3,7 +3,7 @@ import { product } from '../../lib/photos';
 import BrandLogo from './BrandLogo.astro';
 import GitHubIcon from './GitHubIcon.astro';
 const groups = [
-  { title: 'Product', links: [['Features', '/#features'], ['Roadmap', product.roadmap], ['Download', '/#download']] },
+  { title: 'Product', links: [['Home', '/'], ['Features', product.features], ['Roadmap', product.roadmap], ['Download', '/#download']] },
   { title: 'Documentation', links: [['Overview', product.docs], ['Quickstart', product.quickstart], ['Architecture', product.architecture], ['Security', product.security], ['Alpha limitations', product.limitations]] },
   { title: 'Community', links: [['GitHub repository', product.repo], ['Issues', product.repo + '/issues'], ['Releases', product.repo + '/releases']] },
 ];

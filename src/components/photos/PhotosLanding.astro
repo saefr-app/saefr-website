@@ -1,43 +1,56 @@
 ---
-import { ArrowDownToLine, ArrowRight, BookOpen, Boxes, CodeXml, HardDrive, Search, Smartphone, Sparkles, Video } from '@lucide/astro';
+import { ArrowDownToLine, ArrowRight, BookOpen, CodeXml, Search, Smartphone, Timer, Video } from '@lucide/astro';
 import ProductPreview from './ProductPreview.astro';
 import ArchiveHero from './ArchiveHero.astro';
+import { alphaFeatures, storageFeature } from '../../data/features';
 import { product } from '../../lib/photos';
 import '../../styles/landing.css';
 
 const upcoming = [
-  { icon: Boxes, title: 'Docker Compose setup', detail: 'Run the full app on a Linux server with a simpler containerized setup.', stage: 'Planned' },
-  { icon: Search, title: 'Timeline, albums & search', detail: 'Find photos by date taken, organize albums, and search your library.', stage: 'Planned' },
-  { icon: Video, title: 'Video & more formats', detail: 'Bring videos, HEIC images, and RAW camera files into the library.', stage: 'Planned' },
-  { icon: Smartphone, title: 'Mobile apps & auto-backup', detail: 'Back up your camera roll with native iOS and Android apps.', stage: 'Planned' },
-  { icon: HardDrive, title: 'More storage options', detail: 'Use additional filesystems and mount external libraries.', stage: 'Planned' },
-  { icon: Sparkles, title: 'Opt-in local AI', detail: 'Find photos and group faces with processing on your own machine.', stage: 'Planned' },
+  { icon: Video, title: 'Video support', detail: 'Upload and play videos alongside your photos.', stage: 'Planned · Beta' },
+  { icon: Timer, title: 'Automatic Trash expiry', detail: 'Run scheduled cleanup and media processing in the background.', stage: 'Planned · Beta' },
+  { icon: Search, title: 'Timeline, albums & search', detail: 'Browse by capture date and find photos across your albums.', stage: 'Planned · Beta' },
+  { icon: Smartphone, title: 'Mobile apps & auto-backup', detail: 'Back up your camera roll with native iOS and Android apps.', stage: 'Planned · v1.0' },
 ];
 ---
 
 <ArchiveHero />
 
+<section class="library-section" aria-labelledby="library-title">
+  <div class="wrap">
+    <div class="section-copy">
+      <h2 id="library-title">Your library at a glance.</h2>
+      <p>The Saefr Photos home screen brings your recent uploads together in one private library.</p>
+    </div>
+    <ProductPreview variant="hero" />
+  </div>
+</section>
+
 <section class="feature-section" id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="feature-heading">
-      <h2 id="features-title">Built for your photos today.</h2>
-      <p>See what you can do in the current Alpha.</p>
+      <h2 id="features-title">What’s in the Alpha.</h2>
+      <p>Run a private photo library for your household on one Linux server.</p>
     </div>
-    <article class="privacy-feature">
-      <div class="privacy-feature-copy">
-        <h3>Separate libraries. Verified storage.</h3>
-        <p>Give household members their own accounts and private libraries. Saefr checks your Linux ext4 drive before saving photos and blocks uploads when it can’t verify the expected drive.</p>
-        <a class="feature-link" href={product.security}>Read about privacy and access <ArrowRight size={17} aria-hidden="true" /></a>
-      </div>
-      <ProductPreview />
-    </article>
+    <ul class="alpha-grid">
+      {[...alphaFeatures, storageFeature].map(({ id, icon: Icon, title, summary }) => (
+        <li>
+          <a href={product.features + '#' + id}>
+            <Icon size={24} aria-hidden="true" />
+            <div><h3>{title}</h3><p>{summary}</p></div>
+            <ArrowRight class="alpha-arrow" size={17} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="text-link" href={product.features}>Explore all Alpha features <ArrowRight size={17} aria-hidden="true" /></a>
   </div>
 </section>
 
 <section class="wrap section roadmap-section" id="roadmap" aria-labelledby="pipeline-title">
   <div class="section-copy">
     <h2 id="pipeline-title">What’s coming next.</h2>
-    <p>Saefr starts with a private photo library. Here’s where it’s headed after Alpha.</p>
+    <p>Planned additions for Beta and v1.0.</p>
   </div>
   <ul class="pipeline">
     {upcoming.map(({ icon: Icon, title, detail, stage }) => (
@@ -50,7 +63,7 @@ const upcoming = [
 <section class="download-section" id="download" aria-labelledby="download-title">
   <div class="wrap section">
     <div class="section-copy download-heading">
-      <h2 id="download-title">Get Saefr Photos.</h2>
+      <h2 id="download-title">Self-host Saefr Photos.</h2>
       <p>Run the open-source Alpha on your own Linux hardware.</p>
     </div>
     <div class="download-options">
