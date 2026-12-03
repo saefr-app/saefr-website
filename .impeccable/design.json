@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T07:08:08.598Z",
+  "generatedAt": "2026-12-03T05:37:52.050Z",
   "title": "Design System: Saefr Photos",
   "extensions": {
     "colorMeta": {
@@ -589,9 +589,9 @@
           "oklch(95% 0.0369 263.6)"
         ]
       },
-      "gallery-cobalt": {
+      "privacy-cobalt": {
         "role": "primary",
-        "displayName": "Gallery Cobalt",
+        "displayName": "Privacy Cobalt",
         "canonical": "#1645c5",
         "tonalRamp": [
           "oklch(15% 0.2049 264.1)",
@@ -604,9 +604,9 @@
           "oklch(95% 0.2049 264.1)"
         ]
       },
-      "gallery-copy": {
+      "privacy-copy": {
         "role": "primary",
-        "displayName": "Gallery Copy",
+        "displayName": "Privacy Copy",
         "canonical": "#ebf1ff",
         "tonalRamp": [
           "oklch(15% 0.0199 267.3)",
@@ -619,9 +619,9 @@
           "oklch(95% 0.0199 267.3)"
         ]
       },
-      "gallery-caption": {
+      "privacy-caption": {
         "role": "primary",
-        "displayName": "Gallery Caption",
+        "displayName": "Privacy Caption",
         "canonical": "#e2ebff",
         "tonalRamp": [
           "oklch(15% 0.0288 266.4)",
@@ -648,14 +648,6 @@
         "displayName": "Archive headline",
         "purpose": "Short two-line homepage headline."
       },
-      "gallery-display": {
-        "displayName": "Gallery feature headline",
-        "purpose": "Display heading within the cobalt gallery panel."
-      },
-      "feature-title": {
-        "displayName": "Feature title",
-        "purpose": "Headings in the upload, recovery, and accounts workflow panels."
-      },
       "title": {
         "displayName": "Title",
         "purpose": "Planned feature and download card headings."
@@ -676,9 +668,9 @@
         "displayName": "Technical text",
         "purpose": "Documentation code and file metadata."
       },
-      "guide-display": {
-        "displayName": "Guide masthead",
-        "purpose": "Guide title within the Starlight article header."
+      "privacy-display": {
+        "displayName": "Privacy feature headline",
+        "purpose": "Display heading within the cobalt gallery panel."
       }
     },
     "shadows": [
@@ -696,17 +688,12 @@
         "name": "Archive print",
         "value": "0 10px 26px rgb(13 22 42 / .2)",
         "purpose": "Separates the overlapping sample photos on the archive board."
-      },
-      {
-        "name": "Help Center print",
-        "value": "0 5px 15px rgb(0 0 0 / .2)",
-        "purpose": "Separates the two sample photos in the Help Center illustration."
       }
     ],
     "motion": [],
     "breakpoints": [
       {
-        "name": "Archive hero tightens and workflow becomes two columns",
+        "name": "Archive hero tightens",
         "value": "900px"
       },
       {
@@ -718,20 +705,12 @@
         "value": "740px"
       },
       {
-        "name": "Archive hero, gallery, and workflow panels stack",
+        "name": "Archive hero and privacy panel stack",
         "value": "650px"
-      },
-      {
-        "name": "Help Center introduction stacks",
-        "value": "580px"
       },
       {
         "name": "Compact preview chrome and single-column Download",
         "value": "510px"
-      },
-      {
-        "name": "Help topic links become single column",
-        "value": "420px"
       }
     ]
   },
@@ -809,50 +788,33 @@
       "css": ".ds-archive-stage {\n  --board: #e5edff;\n  --board-line: #c5d7fa;\n  --print: #fff;\n  --print-ink: #16356a;\n  min-width: 0;\n}\n\n:host-context([data-theme='dark']) .ds-archive-stage {\n  --board: #181c26;\n  --board-line: #2b3851;\n  --print: #282b31;\n  --print-ink: #d9e6ff;\n}\n\n.ds-archive-board {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  min-width: 0;\n  aspect-ratio: 1.31;\n  background: var(--board);\n  border-radius: clamp(1.2rem, 4vw, 2.5rem);\n}\n\n.ds-archive-board::before, .ds-archive-board::after {\n  content: '';\n  position: absolute;\n  z-index: -1;\n  inset: 10% -26% -35% 14%;\n  border: 1px solid var(--board-line);\n  border-radius: 50%;\n  pointer-events: none;\n}\n\n.ds-archive-board::after { inset: 4% -32% -43% 8%; }\n.ds-archive-board-label, .ds-archive-library-label { display: flex; align-items: center; position: absolute; gap: .4rem; color: var(--print-ink); font-size: .75rem; font-weight: 680; }\n.ds-archive-board-label { top: 5.6%; left: 7%; }\n.ds-archive-library-label { right: 6.5%; bottom: 6%; }\n.ds-archive-print { position: absolute; background: var(--print); padding: clamp(.24rem, .65vw, .55rem); border-radius: .7rem; box-shadow: 0 10px 26px rgb(13 22 42 / .2); }\n.ds-archive-print img { width: 100%; height: 100%; object-fit: cover; border-radius: .37rem; }\n.ds-print-family { inset: 13.3% 25% 12% 6.5%; transform: rotate(-3deg); }\n.ds-print-family img { object-position: center 43%; }\n.ds-print-dog { inset: 16.5% 5.9% 36% 66%; transform: rotate(7deg); }\n.ds-print-table { inset: 64% 27.5% 5.5% 46%; transform: rotate(-6deg); }\n.ds-archive-capture { width: 100%; height: auto; border-radius: 1rem; box-shadow: var(--preview-shadow); }\n.ds-archive-stage figcaption { color: var(--muted, #475569); margin-top: .66rem; text-align: right; font-size: .75rem; }\n.ds-archive-stage { margin: 0; max-width: 42rem; font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-archive-print { box-sizing: border-box; }\n.ds-archive-print img { display: block; }\n@media (max-width: 650px) {\n  .ds-archive-library-label { display: none; }\n  .ds-archive-board-label { font-size: .64rem; }\n}"
     },
     {
-      "name": "Cobalt gallery feature",
+      "name": "Privacy and storage feature",
       "kind": "card",
-      "refersTo": "gallery-feature",
-      "description": "Display-sized copy and a full-resolution viewer introduce the gallery.",
-      "html": "<article class=\"ds-gallery-feature\"><div class=\"ds-gallery-feature-copy\"><h3>See the whole picture.</h3><p>Browse a fast thumbnail gallery, open any photo at full resolution, and download your untouched originals.</p><a class=\"ds-feature-link\" href=\"/photos/docs/overview/\">Explore the gallery <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div><figure class=\"ds-product-preview\"><div class=\"ds-preview-frame\" aria-hidden=\"true\"><div class=\"ds-preview-chrome\"><i></i><i></i><i></i><span>Full-resolution viewer</span><small>Illustrative preview</small></div><div class=\"ds-feature-photo\"><img src=\"/previews/kitchen-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></div></div><figcaption>Illustrative product preview with sample photos</figcaption></figure></article>",
-      "css": ".ds-gallery-feature {\n  display: grid;\n  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);\n  gap: clamp(1.25rem, 5vw, 4.5rem);\n  align-items: center;\n  padding: clamp(1.4rem, 4.7vw, 4.8rem);\n  background: #1645c5;\n  color: #fff;\n  border-radius: clamp(1.15rem, 3.6vw, 2rem);\n}\n\n.ds-gallery-feature-copy h3 { font-size: clamp(2.4rem, 4.8vw, 4.55rem); max-width: 11ch; }\n.ds-gallery-feature-copy p { margin-top: .92rem; max-width: 32ch; color: #ebf1ff; font-size: 1.05rem; }\n.ds-gallery-feature .ds-product-preview { color: var(--ink, #0f172a); }\n.ds-gallery-feature .ds-product-preview figcaption { color: #e2ebff; }\n.ds-feature-link { display: inline-flex; align-items: center; gap: .45rem; color: #fff; font-weight: 650; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .3em; }\n.ds-feature-link:focus-visible { outline-color: #fff; }\n.ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow); }\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n.ds-product-preview figcaption { font-size: .75rem; color: var(--muted, #475569); margin-top: .66rem; }\n.ds-gallery-feature { font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-gallery-feature h3 { margin: 0; line-height: 1.1; font-weight: 680; letter-spacing: -.04em; }\n.ds-gallery-feature figure { margin: 0; }\n.ds-gallery-feature .ds-preview-frame { box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13)); }\n.ds-feature-photo { width: 100%; aspect-ratio: 16/10; }\n.ds-feature-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.ds-feature-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }\n@media (max-width: 650px) {\n  .ds-gallery-feature { grid-template-columns: 1fr; gap: 1.5rem; }\n}"
-    },
-    {
-      "name": "Help Center entry points",
-      "kind": "custom",
-      "refersTo": "help-intro",
-      "description": "Guide search, linked topic, and native FAQ disclosure in the Help Center.",
-      "html": "<div class=\"ds-help-preview\"><div class=\"ds-help-intro\"><div class=\"ds-help-intro-copy\"><p>Set up your photo library, understand how it works, and find answers when you get stuck.</p><button class=\"ds-help-search\" type=\"button\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg> Search the guides <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></button></div><div class=\"ds-help-visual\" aria-hidden=\"true\"><span class=\"ds-help-file-tab\"></span><span class=\"ds-help-photo ds-help-photo-back\"><img src=\"/previews/dog-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></span><span class=\"ds-help-photo ds-help-photo-front\"><img src=\"/previews/table-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></span></div></div><nav class=\"ds-help-topics\" aria-label=\"Help topics\"><a href=\"/photos/docs/quickstart/\"><div class=\"ds-help-topic-top\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14m0-14c-2.5-2.5-5-3-9-3v14c4 0 6.5.5 9 3 2.5-2.5 5-3 9-3V4c-4 0-6.5.5-9 3z\"/></svg><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></div><strong>Get started</strong><span>Set up Saefr on Linux and upload your first photo.</span></a><a href=\"/photos/docs/architecture/\"><div class=\"ds-help-topic-top\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"13\" width=\"20\" height=\"8\" rx=\"2\"/><path d=\"m2 13 4-9h12l4 9M6 17h.01m4 0h.01\"/></svg><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></div><strong>Storage safety</strong><span>Understand drive verification and what happens when an upload stops.</span></a></nav><h3>Common questions</h3><details><summary>What can I upload in the Alpha?</summary><p>JPEG, PNG, and WebP photos up to 20 MiB per file. See the <a href=\"/photos/docs/limitations/\">Alpha limitations</a>.</p></details></div>",
-      "css": ".ds-help-preview { color: var(--ink, #0f172a); font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-help-preview p { margin: 0; }\n.ds-help-preview details { border-inline-start: 2px solid var(--sl-color-gray-5, #e2e8f0); padding-inline-start: 1rem; }\n.ds-help-preview details:hover { border-color: var(--accent-ink, #1d4ed8); }\n.ds-help-preview summary { cursor: pointer; font-weight: 600; }\n.ds-help-preview summary:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 3px; }\n.ds-help-preview details[open] > summary { margin-bottom: 1rem; }\n.ds-help-intro {\n  display: grid;\n  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);\n  align-items: center;\n  gap: 1rem;\n  padding: clamp(1rem, 3.3vw, 2rem);\n  background: var(--surface, #f5f7fb);\n  border: 1px solid var(--line, #e2e8f0);\n  border-radius: 1.15rem;\n}\n\n.ds-help-intro-copy p {\n  max-width: 29ch;\n  color: var(--ink, #0f172a);\n  font-size: clamp(1.08rem, 2vw, 1.45rem);\n  font-weight: 590;\n  line-height: 1.45;\n  letter-spacing: -.02em;\n}\n\n.ds-help-search {\n  min-height: 2.8rem;\n  display: inline-flex;\n  align-items: center;\n  gap: .55rem;\n  padding: .55rem .75rem;\n  margin-top: 1rem;\n  background: var(--accent, #2563eb);\n  color: var(--on-accent, #fff);\n  border: 1px solid transparent;\n  border-radius: .62rem;\n  font: 650 .88rem/1.35 var(--sans, 'Inter Variable', system-ui, sans-serif);\n  cursor: pointer;\n}\n\n.ds-help-search[hidden] { display: none; }\n.ds-help-search:hover { background: var(--accent-hover, #1d4ed8); }\n.ds-help-search:focus-visible, .ds-help-topics a:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 3px; }\n\n.ds-help-visual {\n  position: relative;\n  min-width: 0;\n  aspect-ratio: 1.35;\n  isolation: isolate;\n}\n\n.ds-help-file-tab {\n  position: absolute;\n  inset: 23% 11% 13% 13%;\n  border-radius: .8rem;\n  background: var(--accent-soft, #eff6ff);\n  border: 1px solid var(--highlight-line, #bfdbfe);\n  transform: rotate(-4deg);\n}\n\n.ds-help-file-tab::before {\n  content: '';\n  position: absolute;\n  inset: -13% auto auto 7%;\n  width: 36%;\n  height: 18%;\n  border-radius: .45rem .45rem 0 0;\n  background: var(--accent-soft, #eff6ff);\n  border: 1px solid var(--highlight-line, #bfdbfe);\n  border-bottom: 0;\n}\n\n.ds-help-photo {\n  position: absolute;\n  padding: .25rem;\n  background: var(--elevated, #fff);\n  border-radius: .5rem;\n  box-shadow: 0 5px 15px rgb(0 0 0 / .2);\n}\n\n.ds-help-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: .27rem; }\n.ds-help-photo-back { inset: 7% 38% 32% 17%; transform: rotate(-10deg); }\n.ds-help-photo-front { inset: 21% 13% 18% 44%; transform: rotate(11deg); }\n.ds-help-book { position: absolute; bottom: 9%; left: 15%; color: var(--accent-ink, #1d4ed8); }\n\n.ds-help-topics {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: .7rem;\n  margin-top: 1rem;\n}\n\n.ds-help-topics a {\n  display: grid;\n  gap: .33rem;\n  align-content: start;\n  padding: 1rem;\n  background: var(--elevated, #fff);\n  border: 1px solid var(--line, #e2e8f0);\n  border-radius: .78rem;\n  text-decoration: none;\n  color: var(--ink, #0f172a);\n}\n\n.ds-help-topics a:hover { border-color: var(--focus, #2563eb); background: var(--surface, #f5f7fb); }\n.ds-help-topic-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .35rem; color: var(--accent-ink, #1d4ed8); }\n.ds-help-topics strong { font-size: 1.04rem; line-height: 1.25; }\n.ds-help-topics span { font-size: .88rem; line-height: 1.5; color: var(--muted, #475569); }\n\n@media (max-width: 580px) {\n  .ds-help-intro { grid-template-columns: 1fr; }\n  .ds-help-visual { width: min(100%, 15rem); }\n}\n\n@media (max-width: 420px) {\n  .ds-help-topics { grid-template-columns: 1fr; }\n}"
-    },
-    {
-      "name": "Guide masthead",
-      "kind": "custom",
-      "refersTo": "guide-masthead",
-      "description": "Starlight guide title and summary under a Help Center breadcrumb.",
-      "html": "<header class=\"ds-guide-heading\"><nav aria-label=\"Breadcrumb\" class=\"ds-guide-breadcrumb\"><a href=\"/help/\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"m4.9 4.9 4.3 4.3m5.6 5.6 4.3 4.3m-4.3-9.9 4.3-4.3m-9.9 9.9-4.3 4.3\"/></svg> Help Center</a><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg><a href=\"/photos/docs/overview/\">Guides</a></nav><h1>Linux Quickstart</h1><p>Set up a fresh Saefr Photos Alpha instance on an isolated Linux ext4 volume.</p></header>",
-      "css": ".ds-guide-heading { max-width: 48rem; box-sizing: border-box; color: var(--ink, #0f172a); font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-guide-heading h1, .ds-guide-heading p { margin: 0; }\n.ds-guide-breadcrumb a:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 3px; }\n.ds-guide-heading {\n  padding: clamp(1.1rem, 3.5vw, 2.1rem);\n  margin-block: .35rem;\n  border: 1px solid var(--line, #e2e8f0);\n  border-radius: 1.1rem;\n  background: var(--surface, #f5f7fb);\n}\n\n.ds-guide-breadcrumb {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: .35rem;\n  color: var(--muted, #475569);\n  font-size: .84rem;\n  font-weight: 600;\n}\n\n.ds-guide-breadcrumb a {\n  display: inline-flex;\n  align-items: center;\n  gap: .35rem;\n  color: var(--accent-ink, #1d4ed8);\n  text-decoration: none;\n}\n\n.ds-guide-breadcrumb a:hover {\n  text-decoration: underline;\n  text-underline-offset: .22em;\n}\n\n.ds-guide-heading h1 {\n  margin-top: .65rem;\n  font-size: clamp(2.05rem, 4vw, 3.25rem);\n  font-weight: 720;\n  letter-spacing: -.04em;\n  line-height: 1.1;\n  text-wrap: balance;\n}\n\n.ds-guide-heading > p {\n  max-width: 49ch;\n  margin-top: .72rem;\n  color: var(--muted, #475569);\n  font-size: clamp(.96rem, 1.5vw, 1.08rem);\n  line-height: 1.55;\n}"
+      "refersTo": "privacy-feature",
+      "description": "The cobalt section highlights account isolation and verified Linux storage.",
+      "html": "<article class=\"ds-privacy-feature\"><div class=\"ds-privacy-feature-copy\"><h3>Separate libraries. Verified storage.</h3><p>Give household members their own accounts and private libraries.</p><a class=\"ds-feature-link\" href=\"/photos/docs/security/\">Read about privacy and access</a></div><figure class=\"ds-product-preview\">\n  <div class=\"ds-preview-frame\" aria-hidden=\"true\">\n    <div class=\"ds-preview-chrome\"><i></i><i></i><i></i><span>Account administration</span><small>Illustrative preview</small></div>\n    <div class=\"ds-preview-viewport\"><div class=\"ds-preview-app\">\n      <aside class=\"ds-preview-sidebar\">\n        <div class=\"ds-preview-brand\">Saefr Photos</div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg><span>Photos</span></div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18m-16 0 1 14h12l1-14m-9 4v6m4-6v6m-6-10V3h8v3\"/></svg><span>Trash</span></div>\n        <div class=\"ds-preview-nav ds-selected\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg><span>Settings</span></div>\n      </aside>\n      <div class=\"ds-preview-content\"><div class=\"ds-preview-toolbar\"><b>User management</b><span class=\"ds-preview-action\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg> Add user</span></div><ul class=\"ds-preview-list\"><li><span class=\"ds-preview-avatar\">A</span><span>Alex<small>Administrator</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">M</span><span>Morgan<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">J</span><span>Jamie<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li></ul></div>\n    </div></div>\n  </div>\n  <figcaption>Illustrative product preview</figcaption>\n</figure></article>",
+      "css": ".ds-privacy-feature {\n  display: grid;\n  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);\n  gap: clamp(1.25rem, 5vw, 4.5rem);\n  align-items: center;\n  padding: clamp(1.4rem, 4.7vw, 4.8rem);\n  background: #1645c5;\n  color: #fff;\n  border-radius: clamp(1.15rem, 3.6vw, 2rem);\n}\n\n.ds-privacy-feature-copy h3 { font-size: clamp(2.4rem, 4.8vw, 4.55rem); max-width: 11ch; }\n.ds-privacy-feature-copy p { margin-top: .92rem; max-width: 32ch; color: #ebf1ff; font-size: 1.05rem; }\n.ds-privacy-feature .ds-product-preview { color: var(--ink, #0f172a); }\n.ds-privacy-feature .ds-product-preview figcaption { color: #e2ebff; }\n.ds-feature-link { display: inline-flex; align-items: center; gap: .45rem; color: #fff; font-weight: 650; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .3em; }\n.ds-feature-link:focus-visible { outline-color: #fff; }\n.ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow); }\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n.ds-product-preview figcaption { font-size: .75rem; color: var(--muted, #475569); margin-top: .66rem; }\n.ds-privacy-feature { font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-privacy-feature h3 { margin: 0; line-height: 1.1; font-weight: 680; letter-spacing: -.04em; }\n.ds-privacy-feature figure { margin: 0; }\n.ds-privacy-feature .ds-preview-frame { box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13)); }\n.ds-feature-photo { width: 100%; aspect-ratio: 16/10; }\n.ds-feature-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.ds-feature-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }\n@media (max-width: 650px) {\n  .ds-privacy-feature { grid-template-columns: 1fr; gap: 1.5rem; }\n}\n.ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13), 0 2px 9px rgb(15 23 42 / .07)); }\n.ds-preview-viewport { display: grid; }\n.ds-preview-app { display: grid; grid-template-columns: 24% minmax(0, 1fr); aspect-ratio: 16 / 10; font-size: .78rem; line-height: 1.35; min-width: 0; }\n.ds-preview-sidebar { min-width: 0; background: var(--surface, #f5f7fb); border-right: 1px solid var(--line, #e2e8f0); padding: .78rem .56rem; }\n.ds-preview-brand { display: flex; gap: .38rem; align-items: center; font-size: .69rem; font-weight: 720; margin: 0 0 .75rem; white-space: nowrap; }\n.ds-preview-nav { min-height: 1.85rem; display: flex; align-items: center; gap: .4rem; color: var(--muted, #475569); font-size: .68rem; font-weight: 550; padding: .35rem .4rem; border-radius: .32rem; }\n.ds-preview-nav.ds-selected { color: var(--accent-ink, #1d4ed8); background: var(--accent-soft, #eff6ff); }\n.ds-preview-content { min-height: 0; min-width: 0; padding: clamp(.6rem, 2vw, 1.3rem); overflow: hidden; }\n.ds-preview-toolbar { min-height: 1.8rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }\n.ds-preview-toolbar b { font-size: clamp(.9rem, 1.7vw, 1.15rem); letter-spacing: -.025em; }\n.ds-preview-action { display: flex; align-items: center; gap: .3rem; white-space: nowrap; padding: .36rem .5rem; background: var(--accent, #2563eb); color: var(--on-accent, #fff); border-radius: .32rem; font-size: .63rem; font-weight: 680; }\n.ds-product-preview figcaption { font-size: .76rem; color: var(--muted, #475569); margin-top: .75rem; }\n.ds-preview-list { display: grid; list-style: none; padding: 0; margin-top: .62rem; }\n.ds-preview-list li { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .48rem; align-items: center; border-bottom: 1px solid var(--line, #e2e8f0); padding: .44rem 0; font-size: .73rem; font-weight: 620; }\n.ds-preview-list small { display: block; color: var(--muted, #475569); font-size: .62rem; font-weight: 510; }\n.ds-preview-list li img { width: 1.95rem; height: 1.95rem; object-fit: cover; border-radius: .27rem; }\n.ds-preview-list li > svg { color: var(--accent-ink, #1d4ed8); }\n.ds-preview-avatar { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; background: var(--accent-soft, #eff6ff); color: var(--accent-ink, #1d4ed8); border-radius: 50%; font-size: .75rem; }\n.ds-product-preview { margin: 0; max-width: 37rem; color: var(--ink, #0f172a); font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-preview-list { margin-bottom: 0; }\n.ds-preview-app, .ds-preview-app * { box-sizing: border-box; }\n@media (max-width: 510px) {\n  .ds-preview-app { grid-template-columns: 13% minmax(0, 1fr); }\n  .ds-preview-sidebar { padding: .48rem .24rem; }\n  .ds-preview-brand { overflow: hidden; color: transparent; }\n  .ds-preview-nav { justify-content: center; padding-inline: 0; }\n  .ds-preview-nav span { display: none; }\n}\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n@media (max-width: 510px) {\n  .ds-preview-chrome > small { font-size: .59rem; }\n}"
     }
   ],
   "narrative": {
     "northStar": "Photos at home",
-    "overview": "Saefr Photos uses neutral surfaces and cobalt accents to introduce a self-hosted photo library. The homepage opens with a short two-line headline beside an asymmetrical board of overlapping sample photos. A full-width cobalt gallery feature leads into a group of upload, recovery, and account panels.\n\nMarketing and documentation share the Saefr identity, fonts, palette, and theme button. The Help Center keeps Starlight’s reading layout and pairs native guide search with illustrated topic links and common questions. Guide mastheads connect each article back to the Help Center and summarize the guide’s purpose.",
+    "overview": "Saefr Photos uses neutral surfaces and cobalt accents to introduce a self-hosted photo library. The homepage opens with a short headline alongside an asymmetrical board of overlapping sample photos. A cobalt privacy and storage panel leads into planned features and Linux setup.\n\nMarketing and documentation share the Saefr identity, fonts, palette, and theme button. Starlight provides guide search, side navigation, and a table of contents.",
     "keyCharacteristics": [
       "White and neutral grey surfaces in light mode, with near-black and charcoal surfaces in dark mode.",
       "Blue primary actions, selected states, links, and focus outlines.",
       "An asymmetrical photo board alongside the opening message.",
-      "A cobalt gallery feature and grouped workflow panels with labeled product previews.",
-      "Starlight guide search, linked Help Center topics, and native FAQ disclosures.",
-      "Guide mastheads, a compact sidebar, and restrained treatments for code, tables, and pagination."
+      "One cobalt privacy and storage panel with a labeled account preview.",
+      "Starlight navigation and search for product documentation."
     ],
     "rules": [
       {
         "name": "The Accent Rule",
-        "body": "Use blue for actions, selection, links, and brief emphasis. Reserve full-strength cobalt for the gallery feature.",
+        "body": "Use blue for actions, selection, links, and brief emphasis. Reserve full-strength cobalt for the privacy feature.",
         "section": "colors"
       },
       {
         "name": "The Preview Depth Rule",
-        "body": "Use soft shadows for overlapping prints and standalone product frames. Use surface color and thin rules for grouped workflow previews and supporting cards.",
+        "body": "Use soft shadows for overlapping prints and standalone product frames. Use surface color and thin rules for supporting cards.",
         "section": "elevation"
       },
       {
@@ -862,7 +824,7 @@
       }
     ],
     "dos": [
-      "Do pair each workflow illustration with a short title, description, and destination link.",
+      "Do pair the privacy preview with a short explanation and a documentation link.",
       "Do use Starlight search and link Help topics directly to the relevant guides.",
       "Do keep the current photo-only Alpha distinct from planned features.",
       "Do keep the shared theme button and keyboard focus visible in both themes."

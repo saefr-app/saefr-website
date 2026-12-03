@@ -37,10 +37,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/saefr-app/saefr-photos' }],
       editLink: { baseUrl: 'https://github.com/saefr-app/saefr-website/edit/main/' },
       customCss: ['./src/styles/tailwind.css', './src/styles/tokens.css', './src/styles/docs.css'],
-      components: {
-        ThemeSelect: './src/components/shared/ThemeToggle.astro',
-        PageTitle: './src/components/photos/GuideTitle.astro',
-      },
+      components: { ThemeSelect: './src/components/shared/ThemeToggle.astro' },
       expressiveCode: {
         styleOverrides: {
           codeBackground: ({ theme }) => theme.type === 'dark' ? '#111113' : '#f5f7fb',
@@ -48,7 +45,6 @@ export default defineConfig({
         },
       },
       sidebar: [
-        { label: 'Help Center', slug: 'help' },
         { label: 'Getting started', items: [{ slug: 'photos/docs/overview' }, { slug: 'photos/docs/quickstart' }] },
         { label: 'Core concepts', items: [{ slug: 'photos/docs/architecture' }, { slug: 'photos/docs/security' }] },
         { label: 'Operations', items: [{ slug: 'photos/docs/limitations' }, { label: 'Product roadmap', link: '/photos/roadmap/' }] },

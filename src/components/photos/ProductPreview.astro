@@ -1,19 +1,15 @@
 ---
-import { ArrowUpFromLine, Check, Download, Image, Images, Info, Ellipsis, RotateCcw, Settings, ShieldCheck, Trash, Users } from '@lucide/astro';
-import type { Screenshot } from '../../data/screenshots';
+import { Ellipsis, Images, Settings, ShieldCheck, Users } from '@lucide/astro';
 import { screenshotFiles } from '../../lib/screenshot-files';
-import PreviewPhoto from './PreviewPhoto.astro';
 
-interface Props { variant: Exclude<Screenshot, 'hero'> }
-const { variant } = Astro.props;
-const { config, available, hasFallback, fallbackTheme } = screenshotFiles(variant);
-const navigation = [
-  { key: 'gallery', icon: Images, label: 'Photos' },
-  { key: 'trash', icon: Trash, label: 'Trash' },
-  { key: 'users', icon: Settings, label: 'Settings' },
+const { config, available, hasFallback, fallbackTheme } = screenshotFiles('users');
+const accounts = [
+  { name: 'Alex', role: 'Administrator' },
+  { name: 'Morgan', role: 'Member' },
+  { name: 'Jamie', role: 'Member' },
 ];
-const activeItem = variant === 'trash' || variant === 'users' ? variant : 'gallery';
 ---
+
 <figure class="product-preview">
   <div class="preview-frame">
     <div class="preview-chrome" aria-hidden="true">
@@ -24,59 +20,30 @@ const activeItem = variant === 'trash' || variant === 'users' ? variant : 'galle
     <div class="preview-viewport">
       {available.map((theme) => (
         <img class="preview-screenshot" data-preview-theme={theme} src={'/screenshots/' + config[theme]}
-          width="1280" height="800" alt={'Saefr Photos ' + config.title.toLowerCase() + ' screenshot'}
-          loading="lazy" decoding="async" />
+          width="1280" height="800" alt="Saefr Photos account administration screenshot" loading="lazy" decoding="async" />
       ))}
       {hasFallback && (
         <div class="preview-app" data-preview-theme={fallbackTheme} aria-hidden="true">
           <aside class="preview-sidebar">
             <div class="preview-brand"><img src="/brand/saefr-mark.png" width="21" height="21" alt="" /><span>Saefr Photos</span></div>
-            {navigation.map(({ key, icon: Icon, label }) => (
-              <div class:list={['preview-nav', { selected: key === activeItem }]}><Icon size={15} /><span>{label}</span></div>
-            ))}
+            <div class="preview-nav"><Images size={15} /><span>Photos</span></div>
+            <div class="preview-nav selected"><Settings size={15} /><span>Settings</span></div>
           </aside>
-          {variant === 'gallery' ? (
-            <div class="preview-content preview-viewer">
-              <div class="preview-toolbar"><b>IMG_2048.jpg</b><span class="preview-tool-icon"><Download size={16} /><Info size={16} /></span></div>
-              <div class="viewer-image"><PreviewPhoto photo="kitchen" sizes="(max-width: 510px) 80vw, (max-width: 740px) 70vw, 440px" /></div>
-              <div class="preview-fileline"><Image size={14} /> Original file <span>JPEG</span></div>
-            </div>
-          ) : variant === 'upload' ? (
-            <div class="preview-content">
-              <div class="preview-toolbar"><b>Upload photos</b><span class="preview-action"><ArrowUpFromLine size={13} /> Choose files</span></div>
-              <div class="preview-drop"><ArrowUpFromLine size={21} /><strong>Drop photos here</strong><span>JPEG, PNG, or WebP</span></div>
-              <ul class="preview-list">
-                <li><PreviewPhoto photo="coast" sizes="32px" /><span>coast.jpg<small>Uploaded</small></span><Check size={16} /></li>
-                <li><PreviewPhoto photo="hike" sizes="32px" /><span>hike.jpg<small>Uploading</small></span><span class="preview-progress"><i></i></span></li>
-              </ul>
-            </div>
-          ) : variant === 'trash' ? (
-            <div class="preview-content">
-              <div class="preview-toolbar"><b>Trash</b><Ellipsis size={18} /></div>
-              <p class="preview-label">Deleted photos</p>
-              <div class="preview-trash-grid">
-                {['dusk', 'coast', 'cafe'].map((photo) => (
-                  <div><PreviewPhoto {photo} sizes="(max-width: 510px) 25vw, 150px" /><span><RotateCcw size={13} /> Restore</span></div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div class="preview-content">
-              <div class="preview-toolbar"><b>User management</b><span class="preview-action"><Users size={13} /> Add user</span></div>
-              <ul class="preview-list account-list">
-                <li><span class="preview-avatar">A</span><span>Alex<small>Administrator</small></span><Ellipsis size={17} /></li>
-                <li><span class="preview-avatar">M</span><span>Morgan<small>Member</small></span><Ellipsis size={17} /></li>
-                <li><span class="preview-avatar">J</span><span>Jamie<small>Member</small></span><Ellipsis size={17} /></li>
-              </ul>
-              <div class="preview-fileline"><ShieldCheck size={15} /> Separate photo libraries</div>
-            </div>
-          )}
+          <div class="preview-content">
+            <div class="preview-toolbar"><b>User management</b><span class="preview-action"><Users size={13} /> Add user</span></div>
+            <ul class="preview-list account-list">
+              {accounts.map(({ name, role }) => (
+                <li><span class="preview-avatar">{name[0]}</span><span>{name}<small>{role}</small></span><Ellipsis size={17} /></li>
+              ))}
+            </ul>
+            <div class="preview-fileline"><ShieldCheck size={15} /> Separate photo libraries</div>
+          </div>
         </div>
       )}
     </div>
   </div>
   <figcaption>
-    {hasFallback && <span data-preview-theme={fallbackTheme}>Illustrative product preview{variant !== 'users' && ' with sample photos'}</span>}
+    {hasFallback && <span data-preview-theme={fallbackTheme}>Illustrative product preview</span>}
     {available.map((theme) => <span data-preview-theme={theme}>Saefr Photos · {config.title}</span>)}
   </figcaption>
 </figure>
