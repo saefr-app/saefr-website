@@ -16,6 +16,11 @@
     "check:web": "npm --prefix apps/web run check",
     "check:docs": "npm --prefix apps/docs run check",
     "preview:web": "npm --prefix apps/web run preview",
-    "preview:docs": "npm --prefix apps/docs run preview"
+    "preview:docs": "npm --prefix apps/docs run preview",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.0"
   }
 }
