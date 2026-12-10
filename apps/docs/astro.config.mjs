@@ -8,7 +8,10 @@ const site = 'https://docs.saefr.app';
 export default defineConfig({
   site,
   output: 'static',
-  trailingSlash: 'always',
+  // Fumadocs generates links without a trailing slash (`/01-overview/about`).
+  // `ignore` lets both those links and the older `/…/` URLs resolve, so the
+  // sidebar never lands on a 404.
+  trailingSlash: 'ignore',
   // Old flat routes from the first docs release, kept alive for bookmarks.
   redirects: {
     '/overview': '/01-overview/what-is-saefr-photos/',
@@ -28,3 +31,4 @@ export default defineConfig({
     }),
   ],
 });
+
