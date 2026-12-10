@@ -2,26 +2,20 @@
   "name": "saefr-website",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
-  },
-  "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.0",
-    "@astrojs/starlight": "~0.43.2",
-    "@astrojs/starlight-tailwind": "^5.0.0",
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource-variable/jetbrains-mono": "^5.2.0",
-    "@lucide/astro": "^1.85.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "astro": "^7.4.14",
-    "tailwindcss": "^4.0.0"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "~5.9.3"
+    "install:all": "npm install --prefix apps/web && npm install --prefix apps/docs",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:docs": "npm --prefix apps/docs run dev",
+    "build": "npm run build:web && npm run build:docs",
+    "build:web": "npm --prefix apps/web run build",
+    "build:docs": "npm --prefix apps/docs run build",
+    "check": "npm run check:web && npm run check:docs",
+    "check:web": "npm --prefix apps/web run check",
+    "check:docs": "npm --prefix apps/docs run check",
+    "preview:web": "npm --prefix apps/web run preview",
+    "preview:docs": "npm --prefix apps/docs run preview"
   }
 }
