@@ -7,6 +7,14 @@
 }
 
 @font-face {
+  font-family: 'Figtree Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 300 900;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'JetBrains Mono Variable';
   font-style: normal;
   font-display: optional;
@@ -33,6 +41,7 @@
   --focus: #2563eb;
   --preview-shadow: 0 22px 65px rgb(30 64 175 / .13), 0 2px 9px rgb(15 23 42 / .07);
   --sans: 'Inter Variable', system-ui, sans-serif;
+  --display: 'Figtree Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 

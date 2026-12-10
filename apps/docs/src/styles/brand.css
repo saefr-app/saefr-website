@@ -1,6 +1,14 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Body copy in Inter for reading comfort; headings in Figtree for brand voice. */
+.prose :is(h1, h2, h3, h4, h5, h6),
+[data-toc] h3,
+#nd-sidebar h3 {
+  font-family: var(--font-heading);
 }
 
 /* Saefr blue replaces the neutral black/white primary in both themes. */
@@ -21,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
