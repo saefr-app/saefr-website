@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            apps/web/package-lock.json
+            apps/docs/package-lock.json
+
+      - name: Install web
+        run: npm ci --prefix apps/web
+
+      - name: Install docs
+        run: npm ci --prefix apps/docs
+
+      - name: Build both apps
+        run: npm run build
