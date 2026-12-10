@@ -1,6 +1,7 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
-import tailwind from '@tailwindcss/vite';
+import fumadocs from '@fumadocs/astro';
+import tailwindcss from '@tailwindcss/vite';
 
 const site = 'https://docs.saefr.app';
 
@@ -8,45 +9,22 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  vite: { plugins: [tailwind()] },
+  // Old flat routes from the first docs release, kept alive for bookmarks.
+  redirects: {
+    '/overview': '/01-overview/what-is-saefr-photos/',
+    '/quickstart': '/02-install/docker-compose/',
+    '/architecture': '/05-architecture-and-contributions/architecture-and-contributions/',
+    '/security': '/04-administration/administration-and-security/',
+    '/limitations': '/06-roadmap-and-faq/roadmap-and-faq/',
+  },
+  vite: { plugins: [tailwindcss()] },
   integrations: [
-    starlight({
-      title: 'Saefr Photos',
-      description: 'Documentation for the Saefr Photos Linux Alpha.',
-      favicon: '/brand/saefr-mark.png',
-      logo: {
-        light: './src/assets/brand/saefr-light.png',
-        dark: './src/assets/brand/saefr-dark.png',
+    fumadocs({
+      // Docs live at the site root, so the existing URLs keep working.
+      collections: {
+        docs: { dir: 'src/content/docs' },
       },
-      head: [
-        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
-        { tag: 'meta', attrs: { property: 'og:image', content: new URL('/brand/saefr-social.jpg', site).href } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Saefr logo over blue sky and green hills' } },
-      ],
-      social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/saefr-app/saefr-photos' },
-        { icon: 'external', label: 'Saefr Photos website', href: 'https://saefr.app' },
-      ],
-      editLink: { baseUrl: 'https://github.com/saefr-app/saefr-website/edit/main/apps/docs/' },
-      customCss: ['./src/styles/tailwind.css', './src/styles/tokens.css', './src/styles/docs.css'],
-      components: { ThemeSelect: './src/components/ThemeToggle.astro' },
-      expressiveCode: {
-        styleOverrides: {
-          codeBackground: ({ theme }) => theme.type === 'dark' ? '#111113' : '#f5f7fb',
-          borderColor: ({ theme }) => theme.type === 'dark' ? '#26262a' : '#e2e8f0',
-        },
-      },
-      sidebar: [
-        { label: 'Getting started', items: [{ slug: 'overview' }, { slug: 'quickstart' }] },
-        { label: 'Core concepts', items: [{ slug: 'architecture' }, { slug: 'security' }] },
-        {
-          label: 'Operations',
-          items: [
-            { slug: 'limitations' },
-            { label: 'Product roadmap', link: 'https://saefr.app/roadmap/' },
-          ],
-        },
-      ],
+      components: './src/components/mdx.tsx',
     }),
   ],
 });

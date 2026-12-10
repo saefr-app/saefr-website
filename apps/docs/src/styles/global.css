@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+/* The preset ships flux/docs/home/notebook/shared only; Spacious needs its own
+   generated utilities or --fd-sidebar-col stays at its 0px initial value. */
+@import 'fumadocs-ui/css/generated/spacious.css';
+
+@import './tokens.css';
+@import './brand.css';

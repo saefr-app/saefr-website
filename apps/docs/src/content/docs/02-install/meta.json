@@ -1,0 +1,5 @@
+{
+  "title": "Install & self-hosting",
+  "pages": ["docker-compose", "environment-and-storage", "https-upgrades-and-backups"],
+  "defaultOpen": true
+}

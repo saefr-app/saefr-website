@@ -1,0 +1,56 @@
+---
+title: Environment & Storage Reference
+description: Configuration variables in docker/.env and how Saefr Photos binds local storage.
+---
+
+All Docker Compose deployment configuration lives in `docker/.env` (created from `docker/.env.example`). Never commit `docker/.env` to version control.
+
+## Environment variables
+
+### Storage & Permissions
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `SAEFR_STORAGE_ROOT` | `/srv/saefr-photos` | Host path on a local `ext4` mount where `originals/` and `thumbnails/` are stored. |
+| `SAEFR_STORAGE_MOUNT_OPTS` | `rw` | Bind-mount options. Set to `rw,Z` on Fedora/RHEL systems using SELinux. |
+| `SAEFR_UID` | `1000` | Numeric host UID used by the `server` and `setup` containers. |
+| `SAEFR_GID` | `1000` | Numeric host GID used by the `server` and `setup` containers. |
+
+### Web & HTTPS
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `SAEFR_HTTP_PORT` | `8080` | Published HTTP port on the host (use `80` for public Let's Encrypt). |
+| `SAEFR_HTTPS_PORT` | `8443` | Published HTTPS port on the host (use `443` for public Let's Encrypt). |
+| `SAEFR_SITE_ADDRESS` | `https://localhost` | Caddy site address (e.g. `https://localhost` or `photos.example.com`). |
+| `SAEFR_TLS_DIRECTIVE` | `tls internal` | Caddy TLS mode. Leave blank (`SAEFR_TLS_DIRECTIVE=`) to enable automatic ACME/Let's Encrypt certificates for a public domain. |
+| `APP_ORIGIN` | `https://localhost:8443` | Exact origin expected in browser requests for CSRF/Origin verification. Must match the URL in your address bar (including non-default ports). |
+
+### Database, Queue & First Admin
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `POSTGRES_DB` | `saefr_photos` | PostgreSQL database name. |
+| `POSTGRES_USER` | `saefr` | PostgreSQL username. |
+| `POSTGRES_PASSWORD` | *(required)* | PostgreSQL password. Replace the example placeholder before starting. |
+| `SAEFR_REDIS_PASSWORD` | *(required)* | Password required by Redis (`--requirepass`). Replace the example placeholder before starting. |
+| `SAEFR_ADMIN_USERNAME` | `admin` | Username created by `setup` when bootstrapping the first administrator. |
+
+## How storage binding works
+
+Saefr Photos does not blindly write files into whatever directory happens to be mounted. During `setup`:
+1. The storage provisioner verifies the target filesystem via `linux-ext4-v1` (`FS_IOC_GETFSUUID`) and confirms `originals/` and `thumbnails/` are empty and writable by `SAEFR_UID:SAEFR_GID`.
+2. Distinct UUID markers are bound in both PostgreSQL (`storage_binding`) and `/config/storage.env` inside the `config` Docker volume.
+3. On subsequent starts, the API verifies those bindings before permitting media reads, uploads, or permanent deletions — preventing accidental cross-mounting of wrong disks or volumes.
+
+## Persistent volumes
+
+`docker/compose.yml` creates five named Docker volumes alongside your host bind mount:
+
+| Location | Contents |
+| --- | --- |
+| `${SAEFR_STORAGE_ROOT}` *(host bind mount)* | Original photo files (`originals/`) and JPEG previews (`thumbnails/`) |
+| `db_data` | PostgreSQL 18 database cluster |
+| `redis_data` | Redis 7.4 append-only (`AOF`) queue persistence |
+| `config` | Generated `/config/storage.env` storage identity bindings |
+| `caddy_data` / `caddy_config` | Internal CA or ACME TLS certificates and Caddy state |

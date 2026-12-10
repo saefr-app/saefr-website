@@ -1,0 +1,74 @@
+---
+title: HTTPS, Upgrades & Backups
+description: Configuring local or public HTTPS, upgrading from source, and backing up your Saefr Photos instance safely.
+---
+
+## HTTPS modes
+
+Only the `web` service (Caddy) publishes ports to the host. `database`, `redis`, and `server` stay isolated on internal Docker networks (`internal` and `edge`). Caddy terminates TLS, compresses responses (`zstd`/`gzip`), serves the static SvelteKit UI, and proxies `/api/*` and `/health*` to `server:3000` with `X-Forwarded-For` and `Origin` preserved.
+
+### Option A: Local / Self-Signed HTTPS (Default)
+
+Best for localhost testing or private home-network setups:
+
+```dotenv
+SAEFR_SITE_ADDRESS=https://localhost
+SAEFR_TLS_DIRECTIVE=tls internal
+SAEFR_HTTP_PORT=8080
+SAEFR_HTTPS_PORT=8443
+APP_ORIGIN=https://localhost:8443
+```
+
+If accessing from another machine on your LAN or VPN (such as a local IP or Tailscale hostname), update `SAEFR_SITE_ADDRESS` and `APP_ORIGIN` to match the exact `https://host:port` URL you open in your browser.
+
+### Option B: Public Domain with Automatic Let's Encrypt
+
+Point your DNS `A`/`AAAA` record at the server, forward ports `80` and `443`, and update `docker/.env`:
+
+```dotenv
+SAEFR_SITE_ADDRESS=photos.example.com
+SAEFR_TLS_DIRECTIVE=
+SAEFR_HTTP_PORT=80
+SAEFR_HTTPS_PORT=443
+APP_ORIGIN=https://photos.example.com
+```
+
+Leaving `SAEFR_TLS_DIRECTIVE=` blank disables `tls internal` so Caddy obtains and renews a trusted certificate automatically via ACME.
+
+## Upgrading from source
+
+Because Alpha builds run directly from repository source:
+
+```sh
+cd saefr-photos
+git pull
+docker compose -f docker/compose.yml --env-file docker/.env build
+docker compose -f docker/compose.yml --env-file docker/.env up -d
+```
+
+To inspect logs or stop containers cleanly without removing volumes:
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env logs -f
+docker compose -f docker/compose.yml --env-file docker/.env down
+```
+
+<Callout type="error" title="Never wipe volumes blindly">
+  Never run `docker compose down -v` on a live installation — `-v` destroys `db_data`, `redis_data`, `config`, and `caddy_data`.
+</Callout>
+
+## Backups & restore rule
+
+Because PostgreSQL metadata (`db_data`), storage bindings (`config`), and stored media (`${SAEFR_STORAGE_ROOT}`) verify against each other, **always back up all three together** while writes are paused (`down` or filesystem/DB snapshot):
+
+1. Stop containers cleanly (`docker compose -f docker/compose.yml --env-file docker/.env down`) or take coordinated snapshots.
+2. Back up `${SAEFR_STORAGE_ROOT}` (`originals/` and `thumbnails/`).
+3. Back up the `db_data` and `config` volumes (or run `pg_dump` + copy `/config/storage.env`).
+
+Restore all three from the same point in time so database rows and storage binding markers match.
+
+## Container hardening highlights
+
+- `server` and `setup` run as non-root `SAEFR_UID:SAEFR_GID` with `cap_drop: [ALL]`, `no-new-privileges:true`, and a `read_only: true` root filesystem (`/tmp` mounted via `tmpfs`).
+- PostgreSQL and Redis ports are never bound to the host interface in `docker/compose.yml`.
+- Redis runs with `--appendonly yes` and `--maxmemory-policy noeviction` so background queue jobs are never silently dropped under memory pressure.

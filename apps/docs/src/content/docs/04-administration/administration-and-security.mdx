@@ -1,0 +1,124 @@
+---
+title: Administration & Security
+description: Managing user accounts, privacy and owner-isolation guarantees, and background maintenance in Saefr Photos.
+---
+
+Saefr Photos separates day-to-day server administration from personal library access: administrators manage accounts and system health without ever gaining visibility into another person's private photos.
+
+---
+
+## Managing Users & Operators
+
+### Managing users in the Web UI
+
+Sign in as an administrator and open **Settings → Administration**:
+
+- **View accounts:** List existing accounts with their role (`User` or `Administrator`), status (`Active` or `Disabled`), and creation date.
+- **Create a user:**
+  1. Click **Add user**.
+  2. Choose a username, role, and a temporary password (**15 to 128 characters**, matching the local password policy).
+  3. Confirm with your own administrator password.
+  4. New users are automatically required to set a personal password the first time they sign in.
+- **Disable a user:**
+  - Disabling an account immediately revokes all active browser sessions for that user and blocks future sign-ins.
+  - Built-in safeguards prevent accidentally disabling the last remaining active administrator.
+
+> Administrators manage access only — there is no admin panel, preview tool, or API route to browse another user's photos.
+
+### Operator CLI runbooks
+
+For server-level recovery and housekeeping tasks, `server/` includes dedicated operator CLIs. Because these tools handle privileged actions, they read explicit `AUTH_ADMIN_POSTGRES_*` environment variables and require direct confirmation flags.
+
+Inside the Docker Compose stack, execute commands in the `server` service with an interactive terminal (`docker compose ... exec`):
+
+#### Reset a forgotten password (`recover`)
+
+Replaces a user's password interactively and immediately revokes all existing sessions for that account:
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env exec \
+  -e AUTH_ADMIN_POSTGRES_HOST=database \
+  -e AUTH_ADMIN_POSTGRES_PORT=5432 \
+  -e AUTH_ADMIN_POSTGRES_DB=saefr_photos \
+  -e AUTH_ADMIN_POSTGRES_USER=saefr \
+  -e AUTH_ADMIN_POSTGRES_PASSWORD='<postgres-password>' \
+  server node dist/users/operator-cli.js recover \
+  --confirm-database=saefr_photos \
+  --user-id=<user-uuid>
+```
+
+*(You will be prompted twice with hidden input to enter the new password.)*
+
+#### Prune expired sessions (`prune`)
+
+Removes expired rows from `auth_session` in bounded batches:
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env exec \
+  -e AUTH_ADMIN_POSTGRES_HOST=database \
+  -e AUTH_ADMIN_POSTGRES_PORT=5432 \
+  -e AUTH_ADMIN_POSTGRES_DB=saefr_photos \
+  -e AUTH_ADMIN_POSTGRES_USER=saefr \
+  -e AUTH_ADMIN_POSTGRES_PASSWORD='<postgres-password>' \
+  server node dist/users/operator-cli.js prune \
+  --confirm-database=saefr_photos \
+  --limit=500
+```
+
+#### Bootstrap an initial admin (`bootstrap`)
+
+For fresh manual setups outside `docker compose run --rm setup`, an initial administrator can be created once via:
+
+```sh
+node dist/users/operator-cli.js bootstrap \
+  --confirm-database=saefr_photos \
+  --username=admin
+```
+
+---
+
+## Security Model
+
+We value personal privacy above convenience. Everything in Saefr Photos is designed around keeping your memories strictly inside your own device boundary.
+
+### Strict owner isolation (zero admin access)
+
+Photos and metadata in Saefr Photos are **strictly private** to the account that uploaded them:
+- **Not even an administrator can access another user's media.** Every library query, thumbnail stream, original download, Trash action, and deletion receipt enforces ownership checks at both the HTTP boundary and database queries.
+- Assets backed up or uploaded by a user remain visible only to their own signed-in sessions and devices.
+- Requesting an unknown or non-owned photo returns the exact same `404` response without opening any storage file.
+
+### Authentication & session security
+
+- **Password hashing:** Account passwords are hashed using **Argon2id** (`64 MiB` memory cost, `3` iterations) with bounded concurrent verification so modest hardware cannot be overwhelmed by repeated login attempts.
+- **Password policy:** Minimum **15 characters** (up to 128), rejecting well-known weak passphrases.
+- **Session tokens:** Browser login issues a random opaque token stored in an `HttpOnly`, `SameSite=Lax` cookie (`__Host-saefr_session` in production HTTPS). PostgreSQL stores only its **SHA-256 hash**, never the raw token.
+- **Origin & CSRF verification:** State-changing requests (`POST`, `DELETE`, etc.) require both an exact `APP_ORIGIN` header match and a per-session CSRF token.
+- **Media headers:** All private media responses send `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
+
+### Storage integrity & fail-closed safety
+
+- Media paths (`storage_path`) remain internal and are never exposed in public API responses.
+- Before serving, uploading, or deleting files, the server verifies that the mounted `originals/` and `thumbnails/` folders match the installation's PostgreSQL `storage_binding` identity (`linux-ext4-v1`), failing closed if the wrong disk or unmounted volume is attached.
+
+### Container & network isolation
+
+- Only Caddy (`web`) publishes ports (`8080`/`8443` or `80`/`443`). PostgreSQL, Redis, and the API run strictly on internal Docker networks.
+- Application containers run unprivileged (`SAEFR_UID:SAEFR_GID`) with `cap_drop: [ALL]`, `no-new-privileges:true`, and a read-only root filesystem.
+
+---
+
+## Background Jobs & Maintenance
+
+Saefr Photos keeps uploads fast and reliable on modest hardware by offloading heavier post-upload and cleanup work to a **Redis + BullMQ** background queue rather than stalling browser requests.
+
+### What runs in the background
+
+- **Metadata extraction on upload:** Once an image's original bytes and thumbnail are safely saved, background jobs read `EXIF` fields (capture date/time, timezone offset, width/height/orientation, camera/lens info, exposure settings, and raw GPS coordinates if present) and store them in PostgreSQL so your timeline stays accurate.
+- **Deletion execution & recovery:** When you confirm permanent deletion from **Trash**, the database commits an atomic deletion receipt first, and background recovery/execution safely finishes removing the underlying files on disk. Interrupted operations remain visible under **Pending deletions** until confirmed complete.
+
+### Operator guidelines
+
+- **Keep Redis persistent & non-evicting:** `docker/compose.yml` configures Redis 7.4 with `--appendonly yes` and `--maxmemory-policy noeviction` so queued jobs are never silently evicted under memory pressure. Preserve these flags if running custom Redis setups.
+- **Never flush Redis blindly:** Avoid running `FLUSHALL` or `FLUSHDB`, and do not delete the `redis_data` volume while background metadata jobs or pending deletions are in flight.
+- **Database migrations are explicit:** The API server never silently alters your database schema at startup; pending migrations are applied intentionally via `setup` (or `node dist/database/migrations/cli.js up`) alongside your backup routine.

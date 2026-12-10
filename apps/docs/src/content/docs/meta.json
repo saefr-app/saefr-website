@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "01-overview",
+    "02-install",
+    "03-using-saefr",
+    "04-administration",
+    "05-architecture-and-contributions",
+    "06-roadmap-and-faq"
+  ],
+  "defaultOpen": true
+}

@@ -1,0 +1,96 @@
+---
+title: Docker Compose Installation
+description: Self-host Saefr Photos from source using the single-host Docker Compose stack.
+---
+
+The recommended way to self-host Saefr Photos is the single-host Docker Compose stack in `docker/compose.yml`. It builds the API and web UI from source and runs **PostgreSQL 18**, **Redis 7.4**, the **NestJS API**, and **Caddy** together behind a single HTTPS entrypoint.
+
+> Prebuilt container images are planned for a future release. Currently, Compose builds `server` (`server/Dockerfile`) and `web` (`web/Dockerfile`) directly from the repository source.
+
+## Prerequisites
+
+- **Linux kernel 6.9 or newer:** Required by the `linux-ext4-v1` storage identity verifier (`FS_IOC_GETFSUUID`).
+- **Local `ext4` storage filesystem:** Your media root must reside on a local `ext4` partition. Network shares (`NFS`, `SMB/CIFS`) and other filesystems (`btrfs`, `XFS`, `ZFS`, `tmpfs`) are rejected. Check with:
+  ```sh
+  findmnt -T /srv/saefr-photos -o TARGET,FSTYPE
+  ```
+- **Docker Engine with Compose v2.20+** and Git.
+- **Free ports:** `8080` (HTTP) and `8443` (HTTPS) for local mode, or `80` and `443` if exposing a public domain.
+
+## Step 1: Clone the repository
+
+```sh
+git clone https://github.com/saefr-app/saefr-photos.git
+cd saefr-photos
+```
+
+## Step 2: Prepare the storage directory
+
+Create an empty directory on a local `ext4` mount owned by the UID/GID configured for the containers (`1000:1000` by default):
+
+```sh
+sudo mkdir -p /srv/saefr-photos
+sudo chown -R 1000:1000 /srv/saefr-photos
+sudo chmod 700 /srv/saefr-photos
+findmnt -T /srv/saefr-photos -o TARGET,FSTYPE   # must report ext4
+```
+
+<Callout type="warn" title="Start with an empty folder">
+  For a fresh installation, the target directory must be empty and must **not** point to an existing library directory or developer `storage/` folder.
+</Callout>
+
+## Step 3: Configure `docker/.env`
+
+Copy the example environment file and replace the placeholder secrets:
+
+```sh
+cp docker/.env.example docker/.env
+chmod 600 docker/.env
+$EDITOR docker/.env
+```
+
+At minimum, change:
+- `POSTGRES_PASSWORD` — strong random database password.
+- `SAEFR_REDIS_PASSWORD` — strong random Redis password.
+- `APP_ORIGIN` — must **exactly** match the browser URL including scheme and port (`https://localhost:8443` by default).
+
+*(On Fedora/RHEL with SELinux enforcing, also set `SAEFR_STORAGE_MOUNT_OPTS=rw,Z`.)*
+
+## Step 4: Run one-time interactive setup
+
+Build the images and run the interactive `setup` profile in a real terminal:
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env run --rm setup
+```
+
+Setup performs four steps automatically:
+1. Applies pending PostgreSQL database migrations.
+2. Creates `originals/` and `thumbnails/` (`chmod 700`) inside the storage mount.
+3. Provisions fresh `linux-ext4-v1` storage bindings and saves them to `/config/storage.env`.
+4. Prompts you twice (with hidden input) to set the password for the initial administrator account (`admin` by default).
+
+<Callout title="Requires an interactive terminal">
+  Do not pipe stdin/stdout into `setup`. The storage and account CLIs require a real TTY for password confirmation.
+</Callout>
+
+## Step 5: Start the stack
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env up -d
+```
+
+Open **`https://localhost:8443`** in your browser and sign in with `SAEFR_ADMIN_USERNAME` and the password you entered during setup.
+
+Because local mode uses Caddy's internal CA, your browser will show a self-signed certificate warning on the first visit unless you trust Caddy's root certificate or configure a public domain.
+
+## Step 6: Verify health
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env ps
+curl -k https://localhost:8443/health
+curl -k https://localhost:8443/health/ready
+```
+
+- `/health` confirms the API process is responsive.
+- `/health/ready` confirms PostgreSQL connectivity.

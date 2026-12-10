@@ -1,0 +1,40 @@
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Saefr blue replaces the neutral black/white primary in both themes. */
+:root {
+  --color-fd-primary: #2563eb;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-ring: #2563eb;
+}
+
+.dark {
+  --color-fd-primary: #60a5fa;
+  --color-fd-primary-foreground: #0b1220;
+  --color-fd-ring: #60a5fa;
+}
+
+/* Brand title in the docs header. */
+.saefr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.saefr-brand img {
+  border-radius: 0.35rem;
+}
+
+.saefr-brand__muted {
+  color: var(--color-fd-muted-foreground);
+  font-weight: 500;
+}
+
+/* Keep the spacious page panel readable on ultrawide screens. */
+[data-layout-content] {
+  scrollbar-gutter: stable;
+}

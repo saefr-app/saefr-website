@@ -12,13 +12,19 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/starlight": "~0.43.2",
-    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@astrojs/react": "^7.1.10",
     "@fontsource-variable/inter": "^5.2.0",
     "@fontsource-variable/jetbrains-mono": "^5.2.0",
-    "@lucide/astro": "^1.85.0",
+    "@fumadocs/astro": "^0.4.1",
     "@tailwindcss/vite": "^4.0.0",
+    "@types/mdx": "^2.0.14",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.4.14",
+    "fumadocs-core": "^16.20.3",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.20.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {

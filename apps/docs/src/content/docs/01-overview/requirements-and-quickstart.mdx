@@ -1,0 +1,30 @@
+---
+title: Requirements & Quick Start
+description: Hardware expectations, supported environments, and what you need before running Saefr Photos.
+---
+
+Saefr Photos is designed to stay respectful of your hardware so you do not need enterprise specs just to keep your personal photos at home.
+
+## Hardware expectations
+
+| Profile | CPU & RAM | Best for |
+| --- | --- | --- |
+| **Modest / Low-End** *(Minimum)* | 2 vCPUs · 1–2 GB RAM | Personal libraries, web uploads, metadata extraction, and browsing |
+| **Recommended** | 2–4 vCPUs · 4+ GB RAM | Larger libraries and smoother concurrent thumbnail & metadata jobs |
+| **AI / ML Workloads** *(Roadmap)* | 4+ cores · 6+ GB RAM | Future local facial recognition and search inference |
+
+Storage capacity depends on the size of your photo library plus modest overhead (~5–15% for JPEG thumbnails and database indexes).
+
+## Software prerequisites
+
+- **Operating System:** Linux (`ext4` filesystem required for provisioned storage bindings).
+- **Docker & Docker Compose:** Runs **PostgreSQL 18** and **Redis 7.4** with persistent named volumes.
+- **Node.js 24:** Used to run the API server and web build during early self-hosted setups.
+
+## Quick start flow
+
+1. **Start database & queue services:** Configure `.env` and start PostgreSQL 18 + Redis 7.4 via `compose.yml`.
+2. **Initialize database & storage:** Run versioned database migrations and provision dedicated `originals/` and `thumbnails/` storage directories.
+3. **Create admin & launch:** Bootstrap your first administrator account and start the API and web UI.
+
+*(Full step-by-step instructions follow in **Install & Self-Hosting**.)*
