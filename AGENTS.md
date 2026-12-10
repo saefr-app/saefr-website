@@ -77,6 +77,11 @@ default npm would pick up Node 22.
   routes (`/overview/`, `/quickstart/`, `/architecture/`, `/security/`,
   `/limitations/`) redirect from `astro.config.mjs`. The product timeline link is
   absolute to `https://saefr.app/roadmap/`.
+- The docs site runs with `trailingSlash: 'ignore'` because Fumadocs emits
+  slashless links (`/01-overview/about`). Both slashless and `/…/` URLs must keep
+  resolving — never switch back to `'always'`, or sidebar clicks 404 on static
+  hosts that do not redirect. `src/pages/[...slug].md.ts` (plus `llms.txt.ts` and
+  `llms-full.txt.ts`) serves the Markdown copies linked from "Copy Markdown".
 - Docs UI lives in `apps/docs/src/components`: `docs.tsx` (Spacious
   `DocsLayout` + `DocsPage`), `provider.tsx` (RootProvider, theme storage shared
   with the marketing site), `search.tsx` (static search) and `mdx.tsx`. Styling
