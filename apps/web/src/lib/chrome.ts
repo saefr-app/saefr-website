@@ -2,8 +2,8 @@
  * Site chrome shared by every page: theme preference, the fixed header's
  * scrolled state, and the footer year.
  *
- * The theme key matches Starlight so docs.saefr.app and saefr.app remember the
- * same choice across subdomains.
+ * The theme key matches the docs' next-themes storage (kept as `starlight-theme`
+ * for continuity) so docs.saefr.app and saefr.app remember the same choice.
  */
 
 const THEME_KEY = 'starlight-theme';
