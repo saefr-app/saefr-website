@@ -1,0 +1,2 @@
+/* SPA fallback for Cloudflare Pages/Workers static assets. */
+/* /index.html 200

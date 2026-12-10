@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saefr Photos — Your photos. At home.</title>
+    <meta
+      name="description"
+      content="Private, open-source photo management you can host yourself. The current Alpha supports photos on Linux, with video planned."
+    />
+    <meta name="theme-color" content="#f7f7f4" />
+    <link rel="canonical" href="https://saefr.app/" />
+    <link rel="icon" href="/brand/saefr-mark.png" type="image/png" sizes="64x64" />
+    <meta property="og:site_name" content="Saefr Photos" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Saefr Photos — Your photos. At home." />
+    <meta
+      property="og:description"
+      content="Private, open-source photo management you can host yourself. The current Alpha supports photos on Linux, with video planned."
+    />
+    <meta property="og:url" content="https://saefr.app/" />
+    <meta property="og:image" content="https://saefr.app/brand/saefr-social.jpg" />
+    <meta property="og:image:alt" content="Saefr logo over blue sky and green hills" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (() => {
+        let preference;
+        try {
+          preference = localStorage.getItem('starlight-theme');
+        } catch {}
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = ['light', 'dark'].includes(preference) ? preference : system;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
