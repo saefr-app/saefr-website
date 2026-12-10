@@ -1,0 +1,50 @@
+---
+title: Documentation
+description: Documentation for the Saefr Photos Linux Alpha.
+template: splash
+hero:
+  title: Saefr Photos documentation
+  tagline: A private, self-hosted home for your photos. Read what the Alpha does, how storage stays safe, and what to expect next.
+  actions:
+    - text: Read the overview
+      link: /overview/
+      icon: right-arrow
+    - text: Linux quickstart
+      link: /quickstart/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard
+    title="Overview"
+    href="/overview/"
+    description="What Saefr Photos does, and what you can evaluate in the current Alpha."
+  />
+  <LinkCard
+    title="Linux Quickstart"
+    href="/quickstart/"
+    description="Set up a fresh Alpha instance on an isolated ext4 volume."
+  />
+  <LinkCard
+    title="Architecture & storage safety"
+    href="/architecture/"
+    description="Follow an upload from the gallery through the API to verified storage."
+  />
+  <LinkCard
+    title="Security & administration"
+    href="/security/"
+    description="Sessions, request validation, owner isolation, and administrator operations."
+  />
+  <LinkCard
+    title="Alpha limitations"
+    href="/limitations/"
+    description="Supported media, storage requirements, and common setup failures."
+  />
+  <LinkCard
+    title="Product roadmap"
+    href="https://saefr.app/roadmap/"
+    description="See what is available now and what is planned for future milestones."
+  />
+</CardGrid>

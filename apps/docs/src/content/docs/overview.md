@@ -1,0 +1,22 @@
+---
+title: Overview
+description: Learn what Saefr Photos does and what you can evaluate in Alpha.
+---
+
+Saefr Photos is an open-source photo vault that runs on your own Linux hardware. It gives individuals and households a private web gallery with direct access to their original files.
+
+:::caution[Alpha · v0.1.0-alpha]
+Use a fresh database, an isolated ext4 volume, and disposable test media. Keep independent backups of irreplaceable photos.
+:::
+
+## Storage safety
+
+Saefr checks the configured storage identity before writing media. If the expected volume or binding cannot be verified, writes stop. Read [Architecture & storage safety](/architecture/) to see how the API, database, and physical storage interact.
+
+## Private by default
+
+Accounts use HTTP-only session cookies. Requests that modify data are checked for Origin and CSRF protection, and the API limits each account to its own photos. See [Security & administration](/security/) for the account model.
+
+## Evaluate the Alpha
+
+Follow the [Linux Quickstart](/quickstart/) to prepare a test instance. The [Alpha limitations](/limitations/) cover the supported media formats and common setup problems. The [roadmap](https://saefr.app/roadmap/) shows the planned milestones.
