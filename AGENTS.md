@@ -6,8 +6,11 @@ Working notes for coding agents in this repository.
 
 - `apps/web` — React 19 + Vite + TypeScript SPA (`saefr.app`). Routes: `/`,
   `/features/`, `/roadmap/`, `*` (404).
-- `apps/docs` — Astro + Starlight (`docs.saefr.app`). Content is in
-  `apps/docs/src/content/docs`; root-level slugs are the public URLs.
+- `apps/docs` — Astro + Fumadocs (`docs.saefr.app`), rendered with the Fumadocs
+  Spacious layout and React islands. Content is in
+  `apps/docs/src/content/docs` as `.mdx`; root-level slugs are the public URLs
+  (`/01-overview/...`). Sidebar order, folder labels and external links come from
+  the `meta.json` files, with the page list built in `src/lib/source.ts`.
 - `brand/` — canonical logos, social image, and a copy of the design tokens.
 - Each app has its own `package.json` and `package-lock.json`. Do not add a
   root workspace, Turborepo, or Nx. Root `package.json` only orchestrates with
@@ -68,9 +71,20 @@ default npm would pick up Node 22.
 - Centralise outbound URLs in `apps/web/src/data/links.ts`; docs links point at
   `https://docs.saefr.app/...`.
 - Keep animations and dialogs usable with keyboard and reduced motion.
-- Docs links are root-relative: `/overview/`, `/quickstart/`, `/architecture/`,
-  `/security/`, `/limitations/`. The roadmap link is absolute to
-  `https://saefr.app/roadmap/`.
+- Docs links are root-relative and follow the numbered sections:
+  `/01-overview/`, `/02-install/`, `/03-using-saefr/`, `/04-administration/`,
+  `/05-architecture-and-contributions/`, `/06-roadmap-and-faq/`. The older flat
+  routes (`/overview/`, `/quickstart/`, `/architecture/`, `/security/`,
+  `/limitations/`) redirect from `astro.config.mjs`. The product timeline link is
+  absolute to `https://saefr.app/roadmap/`.
+- Docs UI lives in `apps/docs/src/components`: `docs.tsx` (Spacious
+  `DocsLayout` + `DocsPage`), `provider.tsx` (RootProvider, theme storage shared
+  with the marketing site), `search.tsx` (static search) and `mdx.tsx`. Styling
+  is `src/styles/global.css` (Tailwind + Fumadocs neutral/preset) and
+  `brand.css` (Saefr palette, fonts, brand title). Use Fumadocs MDX components
+  (`<Callout>`, `<Cards>`, `<Steps>`) — not Starlight syntax. The static search
+  index is written to `/api/search.json` by `src/pages/api/search.json.ts`; keep
+  the `from` URL in `search.tsx` in sync if that route changes.
 
 ## Verification
 

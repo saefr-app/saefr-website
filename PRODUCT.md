@@ -11,7 +11,7 @@ web
 Two independent apps share one repository:
 
 - `apps/web` — React 19, Vite, TypeScript, React Router. Static SPA on `saefr.app`.
-- `apps/docs` — Astro and Starlight on `docs.saefr.app`.
+- `apps/docs` — Astro + Fumadocs on `docs.saefr.app`.
 
 Brand assets live in `brand/`. Deployment is owned by Kartik; CI only builds both apps.
 

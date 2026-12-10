@@ -8,7 +8,7 @@ The repo holds two independent apps:
 | Path        | App                       | Domain            | Stack                       |
 | ----------- | ------------------------- | ----------------- | --------------------------- |
 | `apps/web`  | Landing, features, roadmap | `saefr.app`       | React 19 + Vite + TS        |
-| `apps/docs` | Product documentation      | `docs.saefr.app`  | Astro + Starlight           |
+| `apps/docs` | Product documentation      | `docs.saefr.app`  | Astro + Fumadocs (React)    |
 
 `demo.saefr.app` and the `saefr-demo` Worker are owned by Kartik and are **not**
 built or deployed from this repo.
@@ -43,7 +43,7 @@ npm run check      # type checks both apps
 Production output:
 
 - `apps/web/dist` — static SPA. Needs the `_redirects` fallback (`index.html 200`).
-- `apps/docs/dist` — static Starlight site.
+- `apps/docs/dist` — static Fumadocs site.
 
 ## Repository layout
 
@@ -57,8 +57,12 @@ apps/
       lib/           chrome, motion, seo
       pages/         route components
       styles/        photos-landing.css (design system), marketing.css
-  docs/              Astro Starlight docs
-    src/content/docs/ overview, quickstart, architecture, security, limitations
+  docs/              Astro + Fumadocs docs (Spacious layout)
+    src/content/docs/ six numbered sections: overview, install, using, administration,
+                       architecture, roadmap & FAQ, ordered by `meta.json`
+    src/components/  Fumadocs islands: provider, docs layout, search, MDX
+    src/lib/         source loader, shared nav/git config
+    src/pages/       catch-all docs route, 404, static search endpoint
 brand/               canonical logos and design tokens
 .github/workflows/   CI builds both apps
 ```

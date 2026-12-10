@@ -759,7 +759,7 @@
       "name": "Documentation search field",
       "kind": "input",
       "refersTo": "docs-search-field",
-      "description": "Starlight search input with an accent focus border.",
+      "description": "Fumadocs search input with an accent focus border.",
       "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg><input type=\"search\" aria-label=\"Search documentation\" placeholder=\"Search\"></label>",
       "css": ".ds-search {\n  position: relative;\n  display: block;\n  width: min(24rem,100%);\n  color: var(--sl-color-gray-1, #0f172a);\n}\n.ds-search svg {\n  position: absolute;\n  inset: 50% auto auto 14px;\n  transform: translateY(-50%);\n  pointer-events: none;\n}\n.ds-search input {\n  width: 100%;\n  height: 51.2px;\n  padding: 0 56px 0 43.2px;\n  appearance: none;\n  box-sizing: border-box;\n  background: var(--sl-color-black, #fff);\n  color: var(--sl-color-white, #0f172a);\n  border: 1px solid var(--sl-color-gray-5, hsl(224, 6%, 77%));\n  border-radius: 8px;\n  font: 400 16.8px var(--sans, 'Inter Variable', system-ui, sans-serif);\n}\n.ds-search input::placeholder {\n  color: var(--sl-color-gray-3, hsl(224, 7%, 36%));\n  opacity: 1;\n}\n.ds-search input:focus {\n  border-color: var(--accent, #2563eb);\n}"
     },
@@ -798,13 +798,13 @@
   ],
   "narrative": {
     "northStar": "Photos at home",
-    "overview": "Saefr Photos uses neutral surfaces and cobalt accents to introduce a self-hosted photo library. The homepage opens with a short headline alongside an asymmetrical board of overlapping sample photos. A cobalt privacy and storage panel leads into planned features and Linux setup.\n\nMarketing and documentation share the Saefr identity, fonts, palette, and theme button. Starlight provides guide search, side navigation, and a table of contents.",
+    "overview": "Saefr Photos uses neutral surfaces and cobalt accents to introduce a self-hosted photo library. The homepage opens with a short headline alongside an asymmetrical board of overlapping sample photos. A cobalt privacy and storage panel leads into planned features and Linux setup.\n\nMarketing and documentation share the Saefr identity, fonts, palette, and theme button. Fumadocs provides guide search, side navigation, and a table of contents.",
     "keyCharacteristics": [
       "White and neutral grey surfaces in light mode, with near-black and charcoal surfaces in dark mode.",
       "Blue primary actions, selected states, links, and focus outlines.",
       "An asymmetrical photo board alongside the opening message.",
       "One cobalt privacy and storage panel with a labeled account preview.",
-      "Starlight navigation and search for product documentation."
+      "Fumadocs navigation and search for product documentation."
     ],
     "rules": [
       {
@@ -825,7 +825,7 @@
     ],
     "dos": [
       "Do pair the privacy preview with a short explanation and a documentation link.",
-      "Do use Starlight search and link Help topics directly to the relevant guides.",
+      "Do use Fumadocs search and link Help topics directly to the relevant guides.",
       "Do keep the current photo-only Alpha distinct from planned features.",
       "Do keep the shared theme button and keyboard focus visible in both themes."
     ],

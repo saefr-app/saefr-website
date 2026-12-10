@@ -1,6 +1,6 @@
 ---
 name: Saefr Photos
-description: A warm, tactile marketing site and Starlight documentation for a private self-hosted photo library.
+description: A warm, tactile marketing site and Fumadocs documentation for a private self-hosted photo library.
 colors:
   canvas: "#f7f7f4"
   surface: "#efefe9"
@@ -36,7 +36,8 @@ colors:
 
 Saefr Photos should feel like a well-kept archive: warm paper, soft clay objects,
 precise type, and one confident blue. The homepage is the reference for every
-marketing page; the docs keep their own calmer Starlight surface.
+marketing page; the docs keep Fumadocs' calmer Spacious surface, tinted with the
+same blue.
 
 ## Tokens
 
@@ -45,9 +46,11 @@ reset, font faces, light and dark tokens, header, buttons, hero track, compare
 section, lanyard CTA, sky/grass footer, and reduced-motion rules. Subpage styles
 live in `apps/web/src/styles/marketing.css` and may only compose those tokens.
 
-The docs app uses its own palette in `apps/docs/src/styles/tokens.css`, with
-Inter for text and JetBrains Mono for code. Both apps persist the theme under the
-`starlight-theme` key so the choice carries across subdomains.
+The docs app uses Fumadocs' neutral theme in `apps/docs/src/styles/global.css`,
+with Saefr blue as `--color-fd-primary` in `brand.css`, Inter for text and
+JetBrains Mono for code. Both apps persist the theme under the `starlight-theme`
+key (Fumadocs is configured with that `storageKey`) so the choice carries across
+subdomains.
 
 ## Type
 
