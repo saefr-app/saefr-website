@@ -1,33 +1,96 @@
 # Saefr Photos website
 
-Work in progress for the Saefr Photos Alpha. The website builds to static files with TypeScript, Astro 7, Starlight 0.43, and Tailwind CSS 4.
+The public website for [Saefr Photos](https://github.com/saefr-app/saefr-photos):
+a private, open-source, self-hosted photo library for Linux.
 
-## Local development
+The repo holds two independent apps:
 
-Use Node.js 24.
+| Path        | App                       | Domain            | Stack                       |
+| ----------- | ------------------------- | ----------------- | --------------------------- |
+| `apps/web`  | Landing, features, roadmap | `saefr.app`       | React 19 + Vite + TS        |
+| `apps/docs` | Product documentation      | `docs.saefr.app`  | Astro + Starlight           |
 
-```sh
-npm ci
-npm run dev
-npm run check
-npm run build
-npm run preview
+`demo.saefr.app` and the `saefr-demo` Worker are owned by Kartik and are **not**
+built or deployed from this repo.
+
+## Requirements
+
+- Node.js 24 (`apps/*/.nvmrc`)
+- npm 11
+
+## Development
+
+Install each app once:
+
+```powershell
+npm run install:all
 ```
 
-The homepage renders `PhotosLanding.astro`. The feature showcase is at `/features/`, the roadmap is at `/photos/roadmap/`, and Starlight docs live in `src/content/docs/photos/docs/`.
+Run the app you are working on:
 
-## Screenshot assets
+```powershell
+npm run dev:web    # http://localhost:5173
+npm run dev:docs   # http://localhost:4321
+```
 
-Add 1280 × 800 PNG captures in `public/screenshots/` and rebuild. The site finds each capture by its name and theme, using a labeled illustrative preview for any capture that is still missing.
+## Build and check
 
-| Showcase | Light | Dark |
-| --- | --- | --- |
-| Photo library home screen | `hero-light.png` | `hero-dark.png` |
-| Photo viewer | `viewer-light.png` | `viewer-dark.png` |
-| Upload queue | `upload-light.png` | `upload-dark.png` |
-| Trash | `trash-light.png` | `trash-dark.png` |
-| Account administration | `admin-users-light.png` | `admin-users-dark.png` |
+```powershell
+npm run build      # builds both apps in sequence
+npm run check      # type checks both apps
+```
 
-## Hosting
+Production output:
 
-Cloudflare Workers Static Assets can serve the `dist/` directory using the included Wrangler configuration. For a Git-connected Worker, set the build command to `npm run build`, the deploy command to `npx wrangler deploy`, and the preview command to `npx wrangler versions upload`. For Cloudflare Pages, use `npm run build` and `dist` as the output directory. Set Node.js 24 in either build environment. Attach the custom domain after the first deployment.
+- `apps/web/dist` — static SPA. Needs the `_redirects` fallback (`index.html 200`).
+- `apps/docs/dist` — static Starlight site.
+
+## Repository layout
+
+```text
+apps/
+  web/               React landing site
+    public/          brand + landing assets, previews
+    src/
+      components/    layout, sections, lanyard, ui
+      data/          links, features, roadmap, landing data
+      lib/           chrome, motion, seo
+      pages/         route components
+      styles/        photos-landing.css (design system), marketing.css
+  docs/              Astro Starlight docs
+    src/content/docs/ overview, quickstart, architecture, security, limitations
+brand/               canonical logos and design tokens
+.github/workflows/   CI builds both apps
+```
+
+## Design notes
+
+- `apps/web/src/styles/photos-landing.css` is the web design system: tokens,
+  reset, header, buttons, hero, compare section, CTA and footer. Subpages reuse
+  its tokens and chrome through `marketing.css`.
+- The homepage motion is a direct port of the approved prototype. It lives in
+  `apps/web/src/lib/landing-motion.ts` and mounts through `initLandingMotion()`,
+  which returns a full cleanup function for React strict mode.
+- Headline motion respects `prefers-reduced-motion`; the reduced state is fully
+  populated and static.
+- The footer CTA uses React Bits' Lanyard component
+  (`apps/web/src/components/lanyard/`): a three.js canvas badge with strap
+  physics - drag or throw to swing, click to flip. Both badges share one
+  full-bleed stage (100% width, viewport-relative height, no fixed card
+  dimensions) rather than a card-sized column, so either badge can be dragged
+  across the whole width of the screen. The canvas is `pointer-events: none`;
+  each instance listens on `window` and raycasts only its own card. The camera
+  re-frames on resize and drag/throw limits clamp the card's centre using its
+  rotated, perspective-projected footprint, so no corner can be sheared off at
+  the stage edge. Each badge hangs from a single anchor on two dark-grey straps
+  that split into a V and thread through two eyelets in the card's top edge; the
+  same label is printed on both faces so the tag reads correctly after a flip.
+  The stage and footer paddings are compact so the CTA stays one short band. It
+  lazy-loads near the viewport and falls back to the CSS/SVG badge for reduced
+  motion or no WebGL.
+- The fixed header keeps the Saefr mark on the left, a centred
+  Roadmap/Docs/GitHub nav, and the theme toggle on the right. `/roadmap` renders
+  a dated vertical timeline (current Alpha plus planned Beta and v1.0) from
+  `apps/web/src/data/roadmap.ts`, after a project-log style reference.
+- Media for demos is served from the R2 bucket; the site itself ships optimised
+  local assets in `apps/web/public/landing`.
