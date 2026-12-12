@@ -31,18 +31,24 @@ const tileStyle = (device: CaptureDevice, tile: CaptureTile) => {
 };
 
 /**
- * The 3 real demo photos the backup story animates. Laptop captures hide
- * these tiles (empty slots); travellers/HUD/slots reveal the exported
- * crops, looked up by asset id so slot i always shows hero-tile-(i+1).
+ * The 3 real demo photos the backup story animates, plus the next 3
+ * existing group photos. Laptop captures hide all 6 tiles; travellers/HUD/
+ * slots reveal the incoming crops on arrival, looked up by asset id so
+ * slot i always shows hero-tile-(i+1). The existing photos start arranged
+ * in the first row exactly where tiles 4-6 already sit in a library that
+ * lacks 1-3, then reflow right/down as each incoming photo lands
+ * (landing-motion sets their positions from the filled count).
  */
 const heroTiles = heroCaptures.heroTiles;
-const tilesFor = (device: 'laptopDark' | 'phoneDark') =>
-  heroTiles.flatMap((h) => {
+const existingTiles = heroCaptures.existingTiles;
+const tilesFor = (device: 'laptopDark' | 'phoneDark', list: typeof heroTiles) =>
+  list.flatMap((h) => {
     const t = heroCaptures.captures[device].tiles.find((x) => x.id === h.assetId);
     return t ? [t] : [];
   });
-const laptopTiles = tilesFor('laptopDark');
-const phoneTiles = tilesFor('phoneDark');
+const laptopTiles = tilesFor('laptopDark', heroTiles);
+const phoneTiles = tilesFor('phoneDark', heroTiles);
+const existingLaptopTiles = tilesFor('laptopDark', existingTiles);
 
 export default function HeroSection() {
   return (
@@ -198,6 +204,21 @@ export default function HeroSection() {
                       </span>
                       <span className="tx-source" data-ring={`laptop:${i}`} style={style} />
                     </Fragment>
+                  );
+                })}
+                {existingLaptopTiles.map((tile, i) => {
+                  const finalStyle = tileStyle('laptop', tile);
+                  return (
+                    <span
+                      key={tile.id}
+                      className="gallery-existing"
+                      data-existing={i}
+                      data-final-left={finalStyle.left}
+                      data-final-top={finalStyle.top}
+                      style={tileStyle('laptop', laptopTiles[i])}
+                    >
+                      <img src={`/landing/${existingTiles[i].file}`} alt="" draggable="false" />
+                    </span>
                   );
                 })}
               </span>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T22:25:01.393Z",
+  "generatedAt": "2026-12-12T22:31:38.434Z",
   "sourceUrl": "https://demo.saefr.app/photos",
   "screenRects": {
     "laptop": {
@@ -35,6 +35,26 @@
       "alt": "IMG_0451.jpg from the Saefr Photos demo library"
     }
   ],
+  "existingTiles": [
+    {
+      "file": "hero-tile-4.webp",
+      "assetId": "16b156a0-e175-4000-8000-000000003af6",
+      "label": "IMG_0443.jpg",
+      "alt": "IMG_0443.jpg from the Saefr Photos demo library"
+    },
+    {
+      "file": "hero-tile-5.webp",
+      "assetId": "cb4dc01d-205c-4000-8000-000000008fe8",
+      "label": "IMG_0440.jpg",
+      "alt": "IMG_0440.jpg from the Saefr Photos demo library"
+    },
+    {
+      "file": "hero-tile-6.webp",
+      "assetId": "7ece8de1-e519-4000-8000-00000000746a",
+      "label": "IMG_0415.jpg",
+      "alt": "IMG_0415.jpg from the Saefr Photos demo library"
+    }
+  ],
   "captures": {
     "laptopLight": {
       "file": "hero-laptop-light.webp",
@@ -50,7 +70,7 @@
         "width": 2208,
         "height": 1512
       },
-      "bytes": 83452,
+      "bytes": 48004,
       "tiles": [
         {
           "id": "ebf584ae-51c9-4000-8000-00000000693f",
@@ -138,7 +158,7 @@
         "width": 2208,
         "height": 1512
       },
-      "bytes": 81716,
+      "bytes": 46186,
       "tiles": [
         {
           "id": "ebf584ae-51c9-4000-8000-00000000693f",

@@ -10,11 +10,13 @@
  * strip (zero sliver below it) and the pinned strip label flips to the
  * target group. It then waits for every visible thumbnail to load.
  *
- * The first 3 tiles of that target group are the hero's "selected" photos:
- * on the laptop captures they are exported as `hero-tile-{1,2,3}.webp`
- * (cropped from the unhidden Retina screenshot) and then hidden with
- * `visibility: hidden` before the laptop screenshot, so the base laptop
- * capture shows genuinely empty slots that the hero fills on arrival.
+ * The first 3 tiles of that target group are the hero's "selected" photos;
+ * the next 3 are existing library photos. All 6 are exported as
+ * `hero-tile-{1..6}.webp` (cropped from the unhidden Retina screenshot)
+ * and, on laptop captures only, hidden with `visibility: hidden` before
+ * the screenshot — the hero overlays supply all 6, starting with the
+ * existing photos already arranged in the first row (no empty boxes, no
+ * baked duplicates) and reflowing as the incoming photos land.
  * Screenshots are taken at deviceScaleFactor 2, encoded WebP via sharp,
  * and auto-measured tile rectangles (percentages of the screenshot) are
  * written to `apps/web/src/data/hero-captures.json` for the hero overlays.
@@ -277,13 +279,17 @@ async function assertCleanTop(page, target) {
   return report;
 }
 
-/** The first 3 tiles (DOM order) of the target group = the hero's selected photos. */
+/**
+ * The first 6 tiles (DOM order) of the target group: tiles 1-3 are the
+ * hero's selected (incoming) photos; tiles 4-6 are the existing library
+ * photos the hero reflows around them (see exportHeroTiles).
+ */
 async function identifyTargetTiles(page, targetIndex) {
   const info = await page.evaluate((idx) => {
     const sections = [...document.querySelectorAll('section.photo-group')];
     const target = sections[idx];
     if (!target) throw new Error(`target group section ${idx} not found`);
-    const tiles = [...target.querySelectorAll('a.tile[data-asset-id]')].slice(0, 3).map((a) => {
+    const tiles = [...target.querySelectorAll('a.tile[data-asset-id]')].slice(0, 6).map((a) => {
       const r = a.getBoundingClientRect();
       const img = a.querySelector('img');
       return {
@@ -298,8 +304,10 @@ async function identifyTargetTiles(page, targetIndex) {
     });
     return { label: target.dataset.groupLabel, tiles };
   }, targetIndex);
-  if (info.tiles.length < 3) {
-    throw new Error(`Target group "${info.label}" has only ${info.tiles.length} tiles`);
+  if (info.tiles.length < 6) {
+    throw new Error(
+      `Target group "${info.label}" has only ${info.tiles.length} tiles (need 6: 3 incoming + 3 existing)`,
+    );
   }
   for (const t of info.tiles) {
     if (!t.loaded) throw new Error(`Target tile ${t.id} (${t.label}) not loaded`);
@@ -319,7 +327,7 @@ async function hideTargetTiles(page, ids) {
   await page.waitForTimeout(300);
 }
 
-/** Crop the 3 target tiles out of an unhidden Retina screenshot as square WebPs. */
+/** Crop the 6 group tiles out of an unhidden Retina screenshot as square WebPs (hero-tile-1..6). */
 async function exportHeroTiles(shot, tiles) {
   const exported = [];
   for (let i = 0; i < tiles.length; i++) {
@@ -406,13 +414,19 @@ async function capture(browser, base, spec) {
 
     const targetInfo = await identifyTargetTiles(page, target.index);
     let heroTiles;
+    let existingTiles;
     if (spec.exportTiles) {
       // Export from the unhidden Retina screenshot so crop/color match the
-      // gallery exactly, before the laptop slots are emptied below.
+      // gallery exactly, before the laptop tiles are hidden below.
       const unhidden = await page.screenshot({ type: 'png' });
-      heroTiles = await exportHeroTiles(unhidden, targetInfo.tiles);
+      const exported = await exportHeroTiles(unhidden, targetInfo.tiles);
+      heroTiles = exported.slice(0, 3);
+      existingTiles = exported.slice(3, 6);
     }
     if (spec.hideTargetTiles) {
+      // Hide all 6 group tiles (3 incoming + 3 existing): the hero overlays
+      // supply every one of them, starting with the existing photos already
+      // arranged in the first row, so no baked duplicates or empty boxes.
       await hideTargetTiles(page, targetInfo.tiles.map((t) => t.id));
     }
 
@@ -440,8 +454,9 @@ async function capture(browser, base, spec) {
       bytes: size,
       tiles,
       targetLabel: targetInfo.label,
-      targetTiles: targetInfo.tiles.map((t) => ({ id: t.id, label: t.label })),
-      ...(heroTiles ? { heroTiles } : {}),
+      targetTiles: targetInfo.tiles.slice(0, 3).map((t) => ({ id: t.id, label: t.label })),
+      groupTiles: targetInfo.tiles.map((t) => ({ id: t.id, label: t.label })),
+      ...(heroTiles ? { heroTiles, existingTiles } : {}),
     };
   } finally {
     await context.close();
@@ -473,11 +488,11 @@ async function main() {
   // exported them (laptop light).
   const heroSource = results.find((r) => r.heroTiles);
   if (!heroSource) throw new Error('No capture exported hero tiles');
-  const expectedIds = heroSource.targetTiles.map((t) => t.id).join(',');
+  const expectedIds = heroSource.groupTiles.map((t) => t.id).join(',');
   for (const r of results) {
-    if (r.targetTiles.map((t) => t.id).join(',') !== expectedIds) {
+    if (r.groupTiles.map((t) => t.id).join(',') !== expectedIds) {
       throw new Error(
-        `${r.key} target tiles differ: ${r.targetTiles.map((t) => t.id).join(',')} vs ${expectedIds}`,
+        `${r.key} group tiles differ: ${r.groupTiles.map((t) => t.id).join(',')} vs ${expectedIds}`,
       );
     }
   }
@@ -508,6 +523,10 @@ async function main() {
     // The 3 real demo photos the hero animates (travellers, laptop slots,
     // processing HUD). Cropped from the unhidden laptop capture.
     heroTiles: heroSource.heroTiles,
+    // The next 3 existing group photos: shown already arranged in the
+    // laptop grid before arrival, then reflowed right/down as the incoming
+    // photos land. Also cropped from the unhidden laptop capture.
+    existingTiles: heroSource.existingTiles,
     captures,
   };
   await writeFile(JSON_OUT, `${JSON.stringify(data, null, 2)}\n`);

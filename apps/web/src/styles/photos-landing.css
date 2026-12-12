@@ -627,16 +627,35 @@ body.hero-motion .hero-devices {
   pointer-events: none;
 }
 
-/* Empty slot: the laptop capture hides the 3 target tiles, so before
-   arrival the slot shows the capture's clean gallery background with a
-   subtle surface tint + border marking where the photo will land. */
+/* Incoming-photo slot: invisible until its photo arrives. Before arrival
+   the position is occupied by an existing library photo (see below), so
+   the grid looks normally arranged with no placeholder boxes. */
 .gallery-slot {
   position: absolute;
   overflow: hidden;
   border-radius: 2%;
-  background: color-mix(in srgb, var(--device-panel) 45%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--device-panel-border) 55%, transparent);
+  background: transparent;
   transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Existing library photos (tiles 4-6): rendered as overlays because the
+   laptop capture hides their baked tiles. They start in the first row
+   (positions 1-3, as in a library that lacks the incoming photos) and
+   reflow right/down as each incoming photo lands; landing-motion updates
+   left/top from the filled count and this transition animates the shift. */
+.gallery-existing {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2%;
+  transition: left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gallery-existing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .gallery-slot img {
@@ -1927,7 +1946,8 @@ body.hero-motion .hero-devices {
   }
 
   .gallery-slot,
-  .gallery-slot img {
+  .gallery-slot img,
+  .gallery-existing {
     transition: none;
   }
 

@@ -103,6 +103,42 @@ const ringEls = new Map<string, HTMLElement>();
 for (const el of document.querySelectorAll<HTMLElement>('[data-ring]')) {
   if (el.dataset.ring) ringEls.set(el.dataset.ring, el);
 }
+/* Existing library photos (group tiles 4-6) start arranged in the first
+   row; as incoming photos land they reflow right/down into their final
+   measured positions. Ordered final positions are slots 0-2 followed by
+   each existing tile's data-final-left/top. */
+const existingEls: Array<HTMLElement | null> = [0, 1, 2].map((i) =>
+  document.querySelector<HTMLElement>(`[data-existing="${i}"]`),
+);
+const positionExisting = (filledCount: number) => {
+  // Ordered measured positions P0..P5: the 3 incoming slots, then the
+  // existing tiles' final positions. Existing tile i sits at
+  // P[i + filledCount] (tile 6 wraps to the second row at filledCount 3).
+  const positions: Array<{ left: string; top: string }> = [];
+  for (let i = 0; i < 3; i++) {
+    const slot = slotEls.get(i);
+    if (slot) positions.push({ left: slot.style.left, top: slot.style.top });
+  }
+  for (const el of existingEls) {
+    if (el?.dataset.finalLeft && el?.dataset.finalTop) {
+      positions.push({ left: el.dataset.finalLeft, top: el.dataset.finalTop });
+    }
+  }
+  if (positions.length < 6) return;
+  const slot0 = slotEls.get(0);
+  existingEls.forEach((el, i) => {
+    if (!el) return;
+    const target = positions[Math.min(5, i + filledCount)];
+    el.style.left = target.left;
+    el.style.top = target.top;
+    // Width/height are uniform across the square grid; copy from a slot so
+    // the row-wrap position keeps exactly the same tile size.
+    if (slot0) {
+      el.style.width = slot0.style.width;
+      el.style.height = slot0.style.height;
+    }
+  });
+};
 
 /* -------------------------------------------------------------------------- */
 /* story timeline                                                             */
@@ -513,6 +549,10 @@ const applyStoryState = () => {
       placeTraveller(i, lane, range.t0 + (range.t1 - range.t0) * eased);
     }
   }
+
+  // Existing library photos reflow as incoming photos land (and slide
+  // back when the next backup cycle clears the slots at its press beat).
+  positionExisting(laptopFilled);
 
   // Lane activity: the upper stream only flows while the batch is outbound,
   // the lower stream only on the return. Idle otherwise.
@@ -1066,6 +1106,7 @@ const setStatic = () => {
   // Keep the captured library tiles in place; only the laptop gains the
   // processed batch.
   for (let i = 0; i < BATCH; i++) setSlot(i, true);
+  positionExisting(BATCH);
   clearRings();
   if (backupControl) {
     backupControl.classList.remove('is-pressed', 'is-running');
@@ -1112,6 +1153,7 @@ const setAnimated = () => {
     setupAnchors();
     setupVault();
     for (let i = 0; i < BATCH; i++) setSlot(i, false);
+    positionExisting(0);
     clearRings();
     if (backupControl) {
       backupControl.classList.remove('is-pressed');
