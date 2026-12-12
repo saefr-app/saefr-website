@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { LOCK_PATH, LOCK_RECT, prints, vault } from '../../data/landing';
+import { LOCK_PATH, LOCK_RECT, cloudPrint, vault } from '../../data/landing';
 
 export default function CompareSection() {
   return (
@@ -16,15 +16,12 @@ export default function CompareSection() {
                 <img className="left-cloud" src="/landing/cloud.webp" alt="" />
                 <span className="print-stack" data-print-stack>
                   <span className="print-pile">
-                    {prints.map((photo, i) => (
-                      <span
-                        className="photo-print"
-                        key={photo}
-                        style={{ '--i': i, zIndex: i + 1 } as CSSProperties}
-                      >
-                        <img src={`/landing/${photo}.webp`} alt="" />
-                      </span>
-                    ))}
+                    <span
+                      className="photo-print"
+                      style={{ '--i': 0, zIndex: 1 } as CSSProperties}
+                    >
+                      <img src={`/landing/${cloudPrint}.webp`} alt="" />
+                    </span>
                   </span>
                 </span>
                 <div className="left-lens" data-lens>

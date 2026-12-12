@@ -1,18 +1,15 @@
-/** Photos that travel phone → laptop, in order. */
-export const inbox = [
-  { photo: 'photo-1', dither: 'dither-1' },
-  { photo: 'photo-2', dither: 'dither-2' },
-  { photo: 'photo-3', dither: 'dither-3' },
-] as const;
+/**
+ * Section 2 showcase photos: real demo-library assets downloaded by
+ * scripts/capture-hero.mjs from scripts/showcase-photos.json (cloudId for
+ * the magnifying-glass print, monitorIds 1-6 row-wise for the 3x2 grid).
+ */
+export const cloudPrint = 'showcase-cloud';
 
-/** Shelf contents on the "your own devices" side. */
 export const vault: readonly (readonly string[])[] = [
-  ['photo-4', 'photo-2', 'photo-5', 'photo-6'],
-  ['photo-7', 'photo-3', 'photo-1', 'photo-4'],
-  ['photo-5', 'photo-6', 'photo-2', 'photo-3'],
+  ['showcase-monitor-1', 'showcase-monitor-4'],
+  ['showcase-monitor-2', 'showcase-monitor-5'],
+  ['showcase-monitor-3', 'showcase-monitor-6'],
 ];
-
-export const prints = ['photo-4', 'photo-5', 'photo-6', 'photo-7'] as const;
 
 export const LOCK_PATH = 'M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7';
 export const LOCK_RECT = { x: 5, y: 10.5, width: 14, height: 9.6, rx: 2.2 };

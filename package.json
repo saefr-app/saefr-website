@@ -18,6 +18,11 @@
     "preview:web": "npm --prefix apps/web run preview",
     "preview:docs": "npm --prefix apps/docs run preview",
     "sync:docs": "node scripts/sync-from-photos.mjs",
-    "sync:docs:check": "node scripts/sync-from-photos.mjs --check"
+    "sync:docs:check": "node scripts/sync-from-photos.mjs --check",
+    "capture:hero": "node scripts/capture-hero.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
   }
 }

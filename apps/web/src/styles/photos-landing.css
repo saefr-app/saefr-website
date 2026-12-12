@@ -454,6 +454,50 @@ html.theme-switching .backup-control {
   color: var(--ink);
 }
 
+/* End-of-loop brand card, driven by landing-motion.ts: fades in over the
+   laptop screen only (positioned inline with the screen rect) once per
+   cycle, holds, then fades out as the loop restarts behind it. Black card
+   in dark theme, white in light. Corner radius matches the laptop screen. */
+.laptop .device-wrap {
+  container-type: inline-size;
+}
+
+.hero-endcard {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.72% / 1.06%;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-endcard {
+  background: #fff;
+  color: #000;
+}
+
+.hero-endcard-title {
+  font-family: var(--display);
+  /* Sized to the laptop wrap (container units) so the brand always fits
+     the screen at any breakpoint; clamp is the pre-container fallback. */
+  font-size: clamp(1rem, 4vw, 3rem);
+  font-size: 10.5cqw;
+  font-weight: 780;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero-endcard-title .thin {
+  font-weight: 500;
+}
+
 .hero-sub {
   margin-top: 1.45rem;
   display: grid;
@@ -571,6 +615,42 @@ body.hero-motion .hero-devices {
   opacity: 1;
 }
 
+/* Real-UI captures layered inside the frame art's screen area. Positions
+   (left/top/width/height) come inline from screenRects in hero-captures.json;
+   only the corner radius is device-specific here. */
+.device-screen {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.device-screen--light {
+  opacity: 0;
+}
+
+[data-theme="light"] .device-screen:not(.device-screen--light) {
+  visibility: hidden;
+}
+
+[data-theme="light"] .device-screen--light {
+  opacity: 1;
+}
+
+/* Corner radii measured from the frame art's inner screen arc:
+   laptop R≈8px on a 1104×756 screen; phone R≈76px on 527×1121
+   (14.4% of width / 6.8% of height). Horizontal % is of element width,
+   vertical % of element height, so both describe the same circular arc. */
+.laptop .device-screen {
+  border-radius: 0.72% / 1.06%;
+}
+
+.phone .device-screen {
+  border-radius: 14.4% / 6.8%;
+}
+
 [data-theme="light"] .phone .device-wrap::after {
   content: "";
   position: absolute;
@@ -591,17 +671,42 @@ body.hero-motion .hero-devices {
   pointer-events: none;
 }
 
+/* Laptop overlays cover the whole visible grid, including finals that
+   extend into the partially-visible bottom row; clip them to the exact
+   screen rect (frame % from SCREEN_RECTS in capture-hero.mjs). */
+.laptop .gallery-overlay {
+  clip-path: inset(2.74% 7.4% 11.05% 7.41%);
+}
+
+/* Incoming-photo slot: invisible until its photo arrives. Before arrival
+   the position is occupied by an existing library photo (see below), so
+   the grid looks normally arranged with no placeholder boxes. */
 .gallery-slot {
   position: absolute;
   overflow: hidden;
   border-radius: 2%;
-  background: var(--device-panel);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--device-panel-border) 46%, transparent);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
-[data-theme="light"] .gallery-slot {
-  box-shadow: inset 0 0 0 1px var(--device-panel-border);
+/* Existing library photos (tiles 4-6): rendered as overlays because the
+   laptop capture hides their baked tiles. They start in the first row
+   (positions 1-3, as in a library that lacks the incoming photos) and
+   reflow right/down as each incoming photo lands; landing-motion updates
+   left/top from the filled count and this transition animates the shift. */
+.gallery-existing {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2%;
+  transition: left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gallery-existing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .gallery-slot img {
@@ -613,6 +718,15 @@ body.hero-motion .hero-devices {
   opacity: 0;
   transform: scale(1.04);
   transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Arrival: the exported real tile fades/scales in, clipped by the slot's
+   radius to match the neighbouring gallery tiles. */
+.gallery-slot.is-filled {
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--accent) 72%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
 .gallery-slot.is-filled img {
@@ -917,7 +1031,9 @@ body.hero-motion .hero-devices {
 }
 
 .hud-dither {
-  image-rendering: pixelated;
+  /* Same real tile, desaturated as the not-yet-processed preview; the
+     colour layer clips in over it as processing resolves. */
+  filter: grayscale(1) contrast(1.12);
   opacity: 0.96;
 }
 
@@ -1332,9 +1448,12 @@ body.hero-motion .hero-devices {
   gap: 3.2%;
 }
 
+/* Two rows per column share the warped plane height exactly, so the
+   3x2 monitor grid fills the screen with no clipped or empty bands. */
 .vault-thumb {
   display: block;
-  flex: 0 0 auto;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
   border-radius: 5px;
   overflow: hidden;
@@ -1346,22 +1465,6 @@ body.hero-motion .hero-devices {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.vault-thumb:nth-child(4n + 1) {
-  aspect-ratio: 4 / 3;
-}
-
-.vault-thumb:nth-child(4n + 2) {
-  aspect-ratio: 3 / 4;
-}
-
-.vault-thumb:nth-child(4n + 3) {
-  aspect-ratio: 1 / 1;
-}
-
-.vault-thumb:nth-child(4n + 4) {
-  aspect-ratio: 3 / 4;
 }
 
 @supports not (aspect-ratio: 1) {
@@ -1880,7 +1983,9 @@ body.hero-motion .hero-devices {
     opacity: 1 !important;
   }
 
-  .gallery-slot img {
+  .gallery-slot,
+  .gallery-slot img,
+  .gallery-existing {
     transition: none;
   }
 
