@@ -6,6 +6,11 @@ description: The variables in docker/.env, and how Saefr Photos binds to your lo
 All Docker Compose configuration lives in `docker/.env`, which you create from `docker/.env.example`. Don't commit `docker/.env` to version control.
 
 ## Environment Variables
+### Release
+| Variable | Default | Description |
+| --- | --- | --- |
+| `SAEFR_VERSION` | `v0.1.0-alpha` | Saefr Photos release whose prebuilt GHCR images (`ghcr.io/saefr-app/saefr-photos-server` / `-web`) the Compose stack pulls. Bump it to upgrade — see [Docker Compose](/02-install/docker-compose/). |
+
 ### Storage and Permissions
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -30,6 +35,7 @@ All Docker Compose configuration lives in `docker/.env`, which you create from `
 | `POSTGRES_USER` | `saefr` | PostgreSQL username. |
 | `POSTGRES_PASSWORD` | *(required)* | PostgreSQL password. Replace the placeholder from the example file before you start. |
 | `SAEFR_REDIS_PASSWORD` | *(required)* | Password that Redis requires (`--requirepass`). Replace the placeholder from the example file before you start. |
+| `SAEFR_METADATA_ENABLED` | `true` | Enables the BullMQ metadata worker that extracts EXIF data in the background. Set to `false` to disable it (uploads and browsing still work). |
 | `SAEFR_ADMIN_USERNAME` | `admin` | Username that `setup` gives to the first administrator account. |
 
 ## How Storage Binding Works
