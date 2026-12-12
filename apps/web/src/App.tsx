@@ -1,7 +1,6 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import SiteLayout from './components/layout/SiteLayout';
 import HomePage from './pages/HomePage';
-import NotFoundPage from './pages/NotFoundPage';
 import RoadmapPage from './pages/RoadmapPage';
 
 export default function App() {
@@ -10,7 +9,7 @@ export default function App() {
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

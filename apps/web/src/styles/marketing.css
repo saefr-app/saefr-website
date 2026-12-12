@@ -1,6 +1,6 @@
 /* ==========================================================================
    Saefr Photos — subpage styling
-   Roadmap and 404 reuse the landing design tokens and chrome.
+   Roadmap reuses the landing design tokens and chrome.
    Imported after `photos-landing.css`, never by the docs app.
    ========================================================================== */
 
@@ -24,37 +24,6 @@
 
 .page-main {
   padding-bottom: clamp(3.5rem, 7vw, 6rem);
-}
-
-.page-hero {
-  padding-top: clamp(7rem, 12vw, 9.5rem);
-  padding-bottom: clamp(2.2rem, 5vw, 3.6rem);
-}
-
-.page-title {
-  max-width: 20ch;
-  font-family: var(--display);
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.page-lede {
-  max-width: 54ch;
-  margin-top: 1.1rem;
-  color: var(--muted);
-  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
-  line-height: 1.6;
-}
-
-.page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem 1rem;
-  margin-top: 1.7rem;
 }
 
 .text-link {
@@ -398,30 +367,7 @@
   }
 }
 
-/* ---------- 404 ---------- */
-
-.notfound {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 58vh;
-}
-
-.notfound .page-title {
-  max-width: 15ch;
-}
-
 /* ---------- responsive ---------- */
-
-@media (max-width: 560px) {
-  .page-hero {
-    padding-top: 6.6rem;
-  }
-
-  .page-actions .button {
-    flex: 1 1 auto;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
