@@ -62,7 +62,7 @@ apps/
     src/components/  Fumadocs islands: provider, docs layout, search, MDX
     src/lib/         source loader, shared nav/git config
     src/pages/       catch-all docs route, 404, static search endpoint
-brand/               canonical logos and design tokens
+brand/               design tokens
 .github/workflows/   CI builds both apps
 ```
 

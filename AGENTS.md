@@ -11,7 +11,7 @@ Working notes for coding agents in this repository.
   `apps/docs/src/content/docs` as `.mdx`; root-level slugs are the public URLs
   (`/01-overview/...`). Sidebar order, folder labels and external links come from
   the `meta.json` files, with the page list built in `src/lib/source.ts`.
-- `brand/` — canonical logos, social image, and a copy of the design tokens.
+- `brand/` — a copy of the design tokens.
 - Each app has its own `package.json` and `package-lock.json`. Do not add a
   root workspace, Turborepo, or Nx. Root `package.json` only orchestrates with
   `npm --prefix`.
