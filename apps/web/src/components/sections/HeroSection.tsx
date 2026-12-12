@@ -282,6 +282,15 @@ export default function HeroSection() {
             ))}
           </svg>
         </div>
+
+        {/* End-of-loop card: motion fades this in once per cycle (black in
+            dark theme, white in light), holds the brand, then fades out
+            and the story restarts. See landing-motion.ts. */}
+        <div className="hero-endcard" data-hero-endcard aria-hidden="true">
+          <span className="hero-endcard-title">
+            Saefr <span className="thin">Photos</span>
+          </span>
+        </div>
       </div>
     </section>
   );

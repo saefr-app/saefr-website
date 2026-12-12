@@ -55,6 +55,7 @@ export function initLandingMotion(): () => void {
 const track = document.querySelector<HTMLElement>('[data-hero-track]');
 const devices = document.querySelector<HTMLElement>('[data-devices]');
 const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
+const endcardEl = document.querySelector<HTMLElement>('[data-hero-endcard]');
 const beamSvg = document.querySelector<SVGSVGElement>('[data-beam]');
 const routePath = document.querySelector<SVGPathElement>('[data-beam-route]');
 const returnPath = document.querySelector<SVGPathElement>('[data-beam-return]');
@@ -147,7 +148,8 @@ const positionExisting = (filledCount: number) => {
 /* One connected concept story, looping while the hero is pinned:
    press Backup → three photos leave the phone as one batch → laptop
    processing resolves dithered previews → the grid fills → the same assets
-   return on the lower lane and are acknowledged on the phone. */
+   return on the lower lane and are acknowledged on the phone → the
+   endcard brand card fades in/out while the story resets behind it. */
 const REVEAL_DONE = 0.56;
 
 const STORY = {
@@ -167,7 +169,9 @@ const STORY = {
   retStagger: 0.32,
   retTravel: 1.38,
   completeDur: 1.9,
-  resetDur: 0.55,
+  endcardIn: 0.55,
+  endcardHold: 1.05,
+  endcardOut: 0.55,
   idleTail: 0.35,
   fillStart: 0,
   retStart: 0,
@@ -186,8 +190,13 @@ STORY.fillStart = PROC_END + STORY.fillGap;
 const FILL_DONE = STORY.fillStart + (BATCH - 1) * STORY.fillStagger + STORY.fillDur;
 STORY.retStart = FILL_DONE + STORY.holdDur;
 const RET_END = STORY.retStart + (BATCH - 1) * STORY.retStagger + STORY.retTravel;
-const RESET_START = RET_END + STORY.completeDur;
-const CYCLE = RESET_START + STORY.resetDur + STORY.idleTail;
+/* End-of-loop brand card: fades in over the completed story, holds, then
+   fades out as the cycle restarts. The story state resets behind the
+   opaque card (ENDCARD_CLEAR = fully faded in) so no pop is visible. */
+const ENDCARD_START = RET_END + STORY.completeDur;
+const ENDCARD_CLEAR = ENDCARD_START + STORY.endcardIn;
+const ENDCARD_END = ENDCARD_CLEAR + STORY.endcardHold + STORY.endcardOut;
+const CYCLE = ENDCARD_END + STORY.idleTail;
 
 const PHASES: Array<[string, number]> = [
   ['idle', 0],
@@ -198,7 +207,8 @@ const PHASES: Array<[string, number]> = [
   ['hold', FILL_DONE],
   ['return', STORY.retStart],
   ['complete', RET_END],
-  ['reset', RESET_START],
+  ['endcard', ENDCARD_START],
+  ['reset', ENDCARD_END],
 ];
 
 const phaseAt = (t: number) => {
@@ -494,11 +504,12 @@ const applyStoryState = () => {
   if (!devices) return;
   const t = loopTime;
   const phase = phaseAt(t);
-  const resetting = t >= RESET_START;
-  /* The next backup starts at its press beat; clearing there means the
-     completed gallery survives reset and the idle tail between loops. */
+  const resetting = t >= ENDCARD_START;
+  /* The completed gallery survives until the endcard is fully opaque;
+     behind it the story resets (slots clear, existing photos slide back
+     to the front) so the fade-out reveals the initial arranged grid. */
   const atNextBackup = t >= STORY.pressStart && t < STORY.outStart;
-  if (atNextBackup) laptopGalleryHeld = false;
+  if (atNextBackup || t >= ENDCARD_CLEAR) laptopGalleryHeld = false;
   else if (t >= FILL_DONE) laptopGalleryHeld = true;
 
   let outArrived = 0;
@@ -512,7 +523,8 @@ const applyStoryState = () => {
     const outDone = t >= arriveOut(i);
     const fillDone = t >= STORY.fillStart + i * STORY.fillStagger + STORY.fillDur;
     const retDone = t >= arriveRet(i);
-    const laptopTileVisible = !atNextBackup && (laptopGalleryHeld || fillDone);
+    const laptopTileVisible =
+      !atNextBackup && t < ENDCARD_CLEAR && (laptopGalleryHeld || fillDone);
     if (outDone && !resetting) outArrived++;
     if (laptopTileVisible) laptopFilled++;
     if (retDone && !resetting) retArrived++;
@@ -551,8 +563,24 @@ const applyStoryState = () => {
   }
 
   // Existing library photos reflow as incoming photos land (and slide
-  // back when the next backup cycle clears the slots at its press beat).
+  // back behind the endcard when the cycle resets).
   positionExisting(laptopFilled);
+
+  // Endcard: fade in over the completed story, hold opaque while the
+  // story resets behind it, then fade out into the next cycle.
+  if (endcardEl) {
+    let endcardOpacity = 0;
+    if (t >= ENDCARD_START && t < ENDCARD_CLEAR) {
+      endcardOpacity = smooth(0, 1, (t - ENDCARD_START) / STORY.endcardIn);
+    } else if (t >= ENDCARD_CLEAR && t < ENDCARD_CLEAR + STORY.endcardHold) {
+      endcardOpacity = 1;
+    } else if (t >= ENDCARD_CLEAR + STORY.endcardHold && t < ENDCARD_END) {
+      endcardOpacity = 1 - smooth(0, 1, (t - ENDCARD_CLEAR - STORY.endcardHold) / STORY.endcardOut);
+    }
+    endcardEl.style.opacity = String(endcardOpacity);
+    endcardEl.style.visibility = endcardOpacity > 0 ? 'visible' : 'hidden';
+    devices.dataset.endcard = endcardOpacity.toFixed(2);
+  }
 
   // Lane activity: the upper stream only flows while the batch is outbound,
   // the lower stream only on the return. Idle otherwise.
@@ -1107,6 +1135,10 @@ const setStatic = () => {
   // processed batch.
   for (let i = 0; i < BATCH; i++) setSlot(i, true);
   positionExisting(BATCH);
+  if (endcardEl) {
+    endcardEl.style.opacity = '0';
+    endcardEl.style.visibility = 'hidden';
+  }
   clearRings();
   if (backupControl) {
     backupControl.classList.remove('is-pressed', 'is-running');
@@ -1293,7 +1325,10 @@ const phaseStarts: Record<string, number> = {
   hold: FILL_DONE + 0.35,
   return: STORY.retStart + 0.9,
   complete: RET_END + 0.35,
-  reset: RESET_START + 0.1,
+  endcard: ENDCARD_START + STORY.endcardIn + STORY.endcardHold / 2,
+  'endcard-in': ENDCARD_START + STORY.endcardIn / 2,
+  'endcard-out': ENDCARD_CLEAR + STORY.endcardHold + STORY.endcardOut / 2,
+  reset: ENDCARD_END + 0.1,
   'title-1': PROC_START + 0.3,
   'title-2': PROC_START + STORY.revealGap + 0.3,
   'title-3': PROC_START + STORY.revealGap * 2 + 0.3,
@@ -1331,6 +1366,7 @@ Object.assign(window, {
         inFlight: Number(devices?.dataset.inFlight ?? 0),
         hudTitle: devices?.dataset.hudTitle ?? '',
         phoneHudOn: !!phoneHud?.classList.contains('is-on'),
+        endcard: Number(devices?.dataset.endcard ?? 0),
       };
     },
   },

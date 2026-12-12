@@ -454,6 +454,40 @@ html.theme-switching .backup-control {
   color: var(--ink);
 }
 
+/* End-of-loop brand card, driven by landing-motion.ts: fades in over the
+   completed story once per cycle, holds, then fades out as the loop
+   restarts behind it. Black card in dark theme, white in light. */
+.hero-endcard {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-endcard {
+  background: #fff;
+  color: #000;
+}
+
+.hero-endcard-title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 780;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+.hero-endcard-title .thin {
+  font-weight: 500;
+}
+
 .hero-sub {
   margin-top: 1.45rem;
   display: grid;
