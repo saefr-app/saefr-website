@@ -32,13 +32,17 @@
  *   expanded to `<origin>/photos` (an explicit `/photos` path is kept).
  * - Never use 127.0.0.1: the demo R2 CORS allow-list covers `localhost`
  *   and `demo.saefr.app` only.
+ * - Only the 12 photos in `scripts/showcase-photos.json` are shown: the
+ *   live R2 manifest is fetched once, validated, curated (normalized
+ *   timestamps, one date group), and served to the app via route
+ *   interception. Section 2 assets are downloaded from the same manifest.
  * - Viewport sizes match the screen area inside the existing hero device
  *   frames exactly (laptop art 1296x877, screen 1104x756 at 96,24; phone art
  *   560x1146, screen 527x1121 at 17,13), so tile percentages map linearly
  *   onto the frame. See SCREEN_RECTS (percentages of each frame image).
  */
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -47,6 +51,8 @@ import sharp from 'sharp';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'apps/web/public/landing');
 const JSON_OUT = path.join(ROOT, 'apps/web/src/data/hero-captures.json');
+const SHOWCASE_PATH = path.join(ROOT, 'scripts/showcase-photos.json');
+const MEDIA_BASE = 'https://demo-media.saefr.app';
 const DSF = 2;
 
 /** Screen rect inside each frame image, in % of the frame dimensions. */
@@ -119,6 +125,108 @@ function resolveBaseUrl() {
 }
 
 const round2 = (n) => Math.round(n * 100) / 100;
+
+/** Same expansion the demo app applies: 16-char hex id -> RFC4122 v4 UUID. */
+function hexToDemoUuid(hex) {
+  const clean = String(hex).trim().toLowerCase();
+  return `${clean.slice(0, 8)}-${clean.slice(8, 12)}-4000-8000-00000000${clean.slice(12, 16)}`;
+}
+
+async function loadShowcaseConfig() {
+  const config = JSON.parse(await readFile(SHOWCASE_PATH, 'utf8'));
+  const { heroIds, cloudId, monitorIds } = config;
+  if (!Array.isArray(heroIds) || heroIds.length !== 12) {
+    throw new Error(`showcase-photos.json: heroIds must contain exactly 12 ids`);
+  }
+  if (new Set(heroIds).size !== heroIds.length) {
+    throw new Error('showcase-photos.json: heroIds contains duplicates');
+  }
+  if (!Array.isArray(monitorIds) || monitorIds.length !== 6) {
+    throw new Error('showcase-photos.json: monitorIds must contain exactly 6 ids');
+  }
+  if (!cloudId) throw new Error('showcase-photos.json: cloudId is missing');
+  for (const id of [...monitorIds, cloudId]) {
+    if (!heroIds.includes(id)) {
+      throw new Error(`showcase-photos.json: id ${id} is not in heroIds`);
+    }
+  }
+  return config;
+}
+
+/**
+ * Fetch the live R2 manifest, validate every configured id exists (in
+ * photos or trash), and build a curated manifest with ONLY the 12 hero
+ * photos in configured order. Timestamps are normalized to descending
+ * 5-minute steps from noon UTC on the newest hero photo's date, so all 12
+ * form one cohesive date group and heroIds[0..2] are tiles 1-3.
+ */
+async function fetchCuratedManifest(config) {
+  const res = await fetch(`${MEDIA_BASE}/manifest.json`);
+  if (!res.ok) throw new Error(`Failed to fetch demo manifest: HTTP ${res.status}`);
+  const manifest = await res.json();
+  const byId = new Map();
+  for (const item of [...(manifest.photos ?? []), ...(manifest.trash ?? [])]) {
+    byId.set(String(item.id), item);
+  }
+  const needed = [...new Set([...config.heroIds, config.cloudId, ...config.monitorIds])];
+  const missing = needed.filter((id) => !byId.has(id));
+  if (missing.length) {
+    throw new Error(`Showcase ids missing from ${MEDIA_BASE}/manifest.json: ${missing.join(', ')}`);
+  }
+
+  const stamps = config.heroIds.map((id) => {
+    const item = byId.get(id);
+    const t = Date.parse(item.takenAt ?? item.created_at ?? '');
+    if (!Number.isFinite(t)) throw new Error(`Showcase photo ${id} has no usable timestamp`);
+    return t;
+  });
+  const newest = new Date(Math.max(...stamps));
+  const anchor = Date.parse(`${newest.toISOString().slice(0, 10)}T12:00:00.000Z`);
+
+  const photos = config.heroIds.map((id, i) => {
+    const ts = new Date(anchor - i * 5 * 60_000).toISOString();
+    return { ...byId.get(id), takenAt: ts, created_at: ts, trashed_at: null };
+  });
+  const curated = {
+    version: manifest.version ?? 1,
+    generatedAt: new Date().toISOString(),
+    counts: { photos: photos.length, trash: 0 },
+    photos,
+    trash: [],
+  };
+  return { curated, byId };
+}
+
+function mediaUrl(item) {
+  const path = item.displayUrl || item.thumbUrl;
+  if (!path) throw new Error(`Showcase photo ${item.id} has no displayUrl/thumbUrl`);
+  return /^https?:\/\//i.test(path) ? path : `${MEDIA_BASE}/${path.replace(/^\/+/, '')}`;
+}
+
+/** Download Section 2 assets (cloud print + 3x2 monitor) resized via sharp. */
+async function downloadShowcaseAssets(config, byId) {
+  const jobs = [
+    { file: 'showcase-cloud.webp', id: config.cloudId, size: 720 },
+    ...config.monitorIds.map((id, i) => ({
+      file: `showcase-monitor-${i + 1}.webp`,
+      id,
+      size: 640,
+    })),
+  ];
+  for (const job of jobs) {
+    const item = byId.get(job.id);
+    const res = await fetch(mediaUrl(item));
+    if (!res.ok) throw new Error(`Failed to download ${job.id} (${res.status}) for ${job.file}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    const out = path.join(OUT_DIR, job.file);
+    await sharp(buf)
+      .resize(job.size, job.size, { fit: 'cover' })
+      .webp({ quality: 82, effort: 4 })
+      .toFile(out);
+    const { size } = await stat(out);
+    console.log(`${job.file}: ${job.size}x${job.size} ${(size / 1024).toFixed(1)} KB (from ${job.id})`);
+  }
+}
 
 async function waitForVisibleImages(page, timeoutMs = 30000) {
   const deadline = Date.now() + timeoutMs;
@@ -224,7 +332,19 @@ async function alignTargetGroup(page) {
     if (!heading) throw new Error('target group heading not found');
     main.scrollTop +=
       heading.getBoundingClientRect().bottom - strip.getBoundingClientRect().bottom;
-    return { label: target.dataset.groupLabel, index: targetIndex, tileCount: best };
+    // With the curated 12-photo library the whole gallery fits the
+    // viewport: it cannot scroll, so flush-at-top is the clean state
+    // (no earlier group exists that could sliver into view).
+    const stuck = Math.abs(
+      heading.getBoundingClientRect().bottom - strip.getBoundingClientRect().bottom,
+    ) > 4 && main.scrollTop === 0;
+    if (stuck) main.scrollTop = 0;
+    return {
+      label: target.dataset.groupLabel,
+      index: targetIndex,
+      tileCount: best,
+      mode: stuck ? 'top' : 'strip',
+    };
   });
 }
 
@@ -235,13 +355,15 @@ async function alignTargetGroup(page) {
  * title has not flipped to the target group.
  */
 async function assertCleanTop(page, target) {
-  await page
-    .waitForFunction(
-      (label) => document.querySelector('.strip-title')?.textContent.trim() === label,
-      target.label,
-      { timeout: 5000 },
-    )
-    .catch(() => {});
+  if (target.mode === 'strip') {
+    await page
+      .waitForFunction(
+        (label) => document.querySelector('.strip-title')?.textContent.trim() === label,
+        target.label,
+        { timeout: 5000 },
+      )
+      .catch(() => {});
+  }
   const report = await page.evaluate((targetIndex) => {
     const strip = document.querySelector('.panel-strip');
     const stripBottom = strip.getBoundingClientRect().bottom;
@@ -269,6 +391,23 @@ async function assertCleanTop(page, target) {
       `Earlier-group tile sliver below sticky header (stripBottom=${report.stripBottom}): ` +
         JSON.stringify(report.leaks),
     );
+  }
+  if (target.mode === 'top') {
+    // Flush-at-top fitted gallery: no scroll, heading visible in the body.
+    const topState = await page.evaluate(() => ({
+      scrollTop: document.querySelector('.panel-inset')?.scrollTop,
+      headingTop: document
+        .querySelector('section.photo-group h2')
+        ?.getBoundingClientRect().top,
+      stripBottom: document.querySelector('.panel-strip')?.getBoundingClientRect().bottom,
+    }));
+    if (topState.scrollTop !== 0) {
+      throw new Error(`Expected flush-at-top (scrollTop=0), got ${topState.scrollTop}`);
+    }
+    if (!(topState.headingTop >= topState.stripBottom - 1)) {
+      throw new Error(`Date heading clipped by sticky strip at flush top: ${JSON.stringify(topState)}`);
+    }
+    return report;
   }
   if (report.stripTitle !== target.label) {
     throw new Error(
@@ -353,7 +492,7 @@ async function exportHeroTiles(shot, tiles) {
   return exported;
 }
 
-async function capture(browser, base, spec) {
+async function capture(browser, base, spec, curated) {
   const params = new URLSearchParams({
     heroCapture: '1',
     theme: spec.theme,
@@ -369,9 +508,20 @@ async function capture(browser, base, spec) {
     deviceScaleFactor: DSF,
     colorScheme: spec.theme,
     reducedMotion: 'reduce',
+    timezoneId: 'UTC',
     ...spec.context,
   });
   const page = await context.newPage();
+  // Serve only the curated 12-photo manifest; the UI still loads every
+  // real WebP thumbnail/display image from demo-media.saefr.app.
+  await page.route('**/manifest.json', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify(curated),
+    }),
+  );
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
   });
@@ -413,6 +563,17 @@ async function capture(browser, base, spec) {
     if (!tiles.length) throw new Error(`No visible gallery tiles measured at ${url}`);
 
     const targetInfo = await identifyTargetTiles(page, target.index);
+    // Tiles 1-6 must be exactly heroIds[0..5] (DOM uuid = hexToDemoUuid(id)).
+    const expectedIds = curated.photos
+      .slice(0, 6)
+      .map((p) => hexToDemoUuid(p.id))
+      .join(',');
+    const actualIds = targetInfo.tiles.map((t) => t.id).join(',');
+    if (actualIds !== expectedIds) {
+      throw new Error(
+        `Group tiles are not heroIds[0..5] in order.\n  expected: ${expectedIds}\n  actual:   ${actualIds}`,
+      );
+    }
     let heroTiles;
     let existingTiles;
     if (spec.exportTiles) {
@@ -468,11 +629,15 @@ async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   await mkdir(path.dirname(JSON_OUT), { recursive: true });
 
+  const config = await loadShowcaseConfig();
+  const { curated, byId } = await fetchCuratedManifest(config);
+  await downloadShowcaseAssets(config, byId);
+
   const browser = await chromium.launch();
   const results = [];
   try {
     for (const spec of CAPTURES) {
-      const result = await capture(browser, base, spec);
+      const result = await capture(browser, base, spec, curated);
       results.push(result);
       console.log(
         `${result.key}: ${result.dimensions.width}x${result.dimensions.height} ` +
@@ -520,6 +685,8 @@ async function main() {
     // device frame via screenRect (% of the frame image): frameX =
     // screenRect.left + tile.x/100 * screenRect.width (likewise for Y/size).
     screenRects: SCREEN_RECTS,
+    // Single source of truth for the curated demo photos (scripts/showcase-photos.json).
+    showcase: config,
     // The 3 real demo photos the hero animates (travellers, laptop slots,
     // processing HUD). Cropped from the unhidden laptop capture.
     heroTiles: heroSource.heroTiles,
