@@ -5,10 +5,19 @@
  * Drives the live demo (or a local saefr-photos build) with Playwright using
  * its `?heroCapture=1` mode, which applies `theme`/`layout`/`cols` in memory
  * and hides demo-only chrome. For each device/theme it scrolls the gallery
- * to its densest date group, waits for every visible thumbnail to load, then
- * screenshots at deviceScaleFactor 2, encodes WebP via sharp, and writes
- * auto-measured tile rectangles (percentages of the screenshot) to
- * `apps/web/src/data/hero-captures.json` for the hero overlays.
+ * so the densest date group's heading bottom sits exactly at the sticky
+ * strip's bottom edge — the previous group's last tile ends behind the
+ * strip (zero sliver below it) and the pinned strip label flips to the
+ * target group. It then waits for every visible thumbnail to load.
+ *
+ * The first 3 tiles of that target group are the hero's "selected" photos:
+ * on the laptop captures they are exported as `hero-tile-{1,2,3}.webp`
+ * (cropped from the unhidden Retina screenshot) and then hidden with
+ * `visibility: hidden` before the laptop screenshot, so the base laptop
+ * capture shows genuinely empty slots that the hero fills on arrival.
+ * Screenshots are taken at deviceScaleFactor 2, encoded WebP via sharp,
+ * and auto-measured tile rectangles (percentages of the screenshot) are
+ * written to `apps/web/src/data/hero-captures.json` for the hero overlays.
  *
  * Usage:
  *   npm run capture:hero
@@ -56,6 +65,8 @@ const CAPTURES = [
     // date-grouped demo library looking sparse.)
     params: { layout: 'square', cols: '5' },
     context: {},
+    hideTargetTiles: true,
+    exportTiles: true,
   },
   {
     key: 'laptopDark',
@@ -65,6 +76,7 @@ const CAPTURES = [
     viewport: { width: 1104, height: 756 },
     params: { layout: 'square', cols: '5' },
     context: {},
+    hideTargetTiles: true,
   },
   {
     key: 'phoneLight',
@@ -178,26 +190,159 @@ async function measureTiles(page) {
   });
 }
 
-async function scrollToDensestGroup(page) {
-  await page.evaluate(() => {
-    const groups = [...document.querySelectorAll('[data-gallery-layout]')];
-    if (!groups.length) return;
-    groups.sort(
-      (a, b) =>
-        b.querySelectorAll('a.tile[data-asset-id]').length -
-        a.querySelectorAll('a.tile[data-asset-id]').length,
-    );
+/**
+ * Scroll so the densest date group's heading bottom sits exactly at the
+ * sticky strip's bottom edge. The 40px heading then sits behind the 42px
+ * strip, the previous group's last tile (whose bottom is the heading's top)
+ * ends 40px above the strip bottom — zero sliver below the strip — the
+ * target grid starts directly under the strip, and the app's pinned-label
+ * logic (heading bottom <= strip bottom + 4) flips the strip title to the
+ * target group.
+ */
+async function alignTargetGroup(page) {
+  return page.evaluate(() => {
     const main = document.querySelector('.panel-inset');
-    const target = groups[0];
-    if (main) {
-      const r = target.getBoundingClientRect();
-      const cr = main.getBoundingClientRect();
-      // Leave room for the group's date heading below the 42px sticky strip.
-      main.scrollTop += r.top - cr.top - 92;
-    } else {
-      target.scrollIntoView({ block: 'start' });
+    const strip = document.querySelector('.panel-strip');
+    const sections = [...document.querySelectorAll('section.photo-group')];
+    if (!main || !strip || !sections.length) {
+      throw new Error('gallery sections or sticky strip not found');
     }
+    let target = sections[0];
+    let targetIndex = 0;
+    let best = -1;
+    sections.forEach((s, i) => {
+      const n = s.querySelectorAll('a.tile[data-asset-id]').length;
+      if (n > best) {
+        best = n;
+        target = s;
+        targetIndex = i;
+      }
+    });
+    const heading = target.querySelector('h2');
+    if (!heading) throw new Error('target group heading not found');
+    main.scrollTop +=
+      heading.getBoundingClientRect().bottom - strip.getBoundingClientRect().bottom;
+    return { label: target.dataset.groupLabel, index: targetIndex, tileCount: best };
   });
+}
+
+/**
+ * Fail loudly if any tile from a date group earlier than the target
+ * intersects the viewport below the sticky header
+ * (tileRect.bottom > stickyHeaderBottom + 1), or if the pinned strip
+ * title has not flipped to the target group.
+ */
+async function assertCleanTop(page, target) {
+  await page
+    .waitForFunction(
+      (label) => document.querySelector('.strip-title')?.textContent.trim() === label,
+      target.label,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+  const report = await page.evaluate((targetIndex) => {
+    const strip = document.querySelector('.panel-strip');
+    const stripBottom = strip.getBoundingClientRect().bottom;
+    const sections = [...document.querySelectorAll('section.photo-group')];
+    const leaks = [];
+    sections.slice(0, targetIndex).forEach((s) => {
+      s.querySelectorAll('a.tile[data-asset-id]').forEach((a) => {
+        const r = a.getBoundingClientRect();
+        if (r.bottom > stripBottom + 1 && r.top < innerHeight && r.bottom > 0) {
+          leaks.push({ id: a.dataset.assetId, bottom: Math.round(r.bottom * 100) / 100 });
+        }
+      });
+    });
+    const heading = sections[targetIndex]?.querySelector('h2')?.getBoundingClientRect();
+    return {
+      stripBottom,
+      headingBottom: heading?.bottom,
+      stripTitle: document.querySelector('.strip-title')?.textContent.trim(),
+      leakCount: leaks.length,
+      leaks: leaks.slice(0, 5),
+    };
+  }, target.index);
+  if (report.leakCount > 0) {
+    throw new Error(
+      `Earlier-group tile sliver below sticky header (stripBottom=${report.stripBottom}): ` +
+        JSON.stringify(report.leaks),
+    );
+  }
+  if (report.stripTitle !== target.label) {
+    throw new Error(
+      `Sticky strip title is "${report.stripTitle}", expected target group "${target.label}" ` +
+        `(headingBottom=${report.headingBottom}, stripBottom=${report.stripBottom})`,
+    );
+  }
+  return report;
+}
+
+/** The first 3 tiles (DOM order) of the target group = the hero's selected photos. */
+async function identifyTargetTiles(page, targetIndex) {
+  const info = await page.evaluate((idx) => {
+    const sections = [...document.querySelectorAll('section.photo-group')];
+    const target = sections[idx];
+    if (!target) throw new Error(`target group section ${idx} not found`);
+    const tiles = [...target.querySelectorAll('a.tile[data-asset-id]')].slice(0, 3).map((a) => {
+      const r = a.getBoundingClientRect();
+      const img = a.querySelector('img');
+      return {
+        id: a.dataset.assetId,
+        label: (a.getAttribute('aria-label') || '').replace(/^Open /, ''),
+        rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+        loaded: !!img && img.complete && img.naturalWidth > 0,
+        fullyVisible:
+          r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 &&
+          r.right <= innerWidth && r.bottom <= innerHeight,
+      };
+    });
+    return { label: target.dataset.groupLabel, tiles };
+  }, targetIndex);
+  if (info.tiles.length < 3) {
+    throw new Error(`Target group "${info.label}" has only ${info.tiles.length} tiles`);
+  }
+  for (const t of info.tiles) {
+    if (!t.loaded) throw new Error(`Target tile ${t.id} (${t.label}) not loaded`);
+    if (!t.fullyVisible) throw new Error(`Target tile ${t.id} (${t.label}) not fully visible`);
+  }
+  return info;
+}
+
+/** Hide the target tiles in place (layout geometry unchanged) for laptop captures. */
+async function hideTargetTiles(page, ids) {
+  await page.evaluate((hideIds) => {
+    for (const id of hideIds) {
+      const el = document.querySelector(`a.tile[data-asset-id="${id}"]`);
+      if (el) el.style.visibility = 'hidden';
+    }
+  }, ids);
+  await page.waitForTimeout(300);
+}
+
+/** Crop the 3 target tiles out of an unhidden Retina screenshot as square WebPs. */
+async function exportHeroTiles(shot, tiles) {
+  const exported = [];
+  for (let i = 0; i < tiles.length; i++) {
+    const { rect } = tiles[i];
+    const file = `hero-tile-${i + 1}.webp`;
+    await sharp(shot)
+      .extract({
+        left: Math.round(rect.x * DSF),
+        top: Math.round(rect.y * DSF),
+        width: Math.round(rect.width * DSF),
+        height: Math.round(rect.height * DSF),
+      })
+      .resize(360, 360, { fit: 'cover' })
+      .webp({ quality: 82, effort: 4 })
+      .toFile(path.join(OUT_DIR, file));
+    exported.push({
+      file,
+      assetId: tiles[i].id,
+      label: tiles[i].label,
+      alt: `${tiles[i].label} from the Saefr Photos demo library`,
+    });
+  }
+  return exported;
 }
 
 async function capture(browser, base, spec) {
@@ -235,11 +380,12 @@ async function capture(browser, base, spec) {
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await scrollToDensestGroup(page);
+    const target = await alignTargetGroup(page);
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
     await waitForVisibleImages(page);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
+    await assertCleanTop(page, target);
 
     const state = await page.evaluate(() => ({
       theme: document.documentElement.dataset.theme,
@@ -257,6 +403,18 @@ async function capture(browser, base, spec) {
 
     const tiles = await measureTiles(page);
     if (!tiles.length) throw new Error(`No visible gallery tiles measured at ${url}`);
+
+    const targetInfo = await identifyTargetTiles(page, target.index);
+    let heroTiles;
+    if (spec.exportTiles) {
+      // Export from the unhidden Retina screenshot so crop/color match the
+      // gallery exactly, before the laptop slots are emptied below.
+      const unhidden = await page.screenshot({ type: 'png' });
+      heroTiles = await exportHeroTiles(unhidden, targetInfo.tiles);
+    }
+    if (spec.hideTargetTiles) {
+      await hideTargetTiles(page, targetInfo.tiles.map((t) => t.id));
+    }
 
     const shot = await page.screenshot({ type: 'png' });
     const meta = await sharp(shot).metadata();
@@ -281,6 +439,9 @@ async function capture(browser, base, spec) {
       dimensions: { width: meta.width, height: meta.height },
       bytes: size,
       tiles,
+      targetLabel: targetInfo.label,
+      targetTiles: targetInfo.tiles.map((t) => ({ id: t.id, label: t.label })),
+      ...(heroTiles ? { heroTiles } : {}),
     };
   } finally {
     await context.close();
@@ -307,6 +468,23 @@ async function main() {
     await browser.close();
   }
 
+  // The same 3 target tiles (same assets, same order) must be identified in
+  // every capture; the exported hero-tile crops come from the capture that
+  // exported them (laptop light).
+  const heroSource = results.find((r) => r.heroTiles);
+  if (!heroSource) throw new Error('No capture exported hero tiles');
+  const expectedIds = heroSource.targetTiles.map((t) => t.id).join(',');
+  for (const r of results) {
+    if (r.targetTiles.map((t) => t.id).join(',') !== expectedIds) {
+      throw new Error(
+        `${r.key} target tiles differ: ${r.targetTiles.map((t) => t.id).join(',')} vs ${expectedIds}`,
+      );
+    }
+  }
+  console.log(
+    `target group "${heroSource.targetLabel}": ${heroSource.heroTiles.map((h) => h.label).join(', ')}`,
+  );
+
   const captures = {};
   for (const r of results) {
     captures[r.key] = {
@@ -327,6 +505,9 @@ async function main() {
     // device frame via screenRect (% of the frame image): frameX =
     // screenRect.left + tile.x/100 * screenRect.width (likewise for Y/size).
     screenRects: SCREEN_RECTS,
+    // The 3 real demo photos the hero animates (travellers, laptop slots,
+    // processing HUD). Cropped from the unhidden laptop capture.
+    heroTiles: heroSource.heroTiles,
     captures,
   };
   await writeFile(JSON_OUT, `${JSON.stringify(data, null, 2)}\n`);

@@ -1,10 +1,3 @@
-/** Photos that travel phone → laptop, in order. */
-export const inbox = [
-  { photo: 'photo-1', dither: 'dither-1' },
-  { photo: 'photo-2', dither: 'dither-2' },
-  { photo: 'photo-3', dither: 'dither-3' },
-] as const;
-
 /** Shelf contents on the "your own devices" side. */
 export const vault: readonly (readonly string[])[] = [
   ['photo-4', 'photo-2', 'photo-5', 'photo-6'],

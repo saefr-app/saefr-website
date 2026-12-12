@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import { DEMO_URL, DOCS } from '../../data/links';
-import { inbox } from '../../data/landing';
 import heroCaptures from '../../data/hero-captures.json';
 import { ExternalLink } from '../ui/Icons';
 
@@ -25,12 +24,25 @@ const tileStyle = (device: CaptureDevice, tile: CaptureTile) => {
     top: `${r.top + (tile.y / 100) * r.height}%`,
     width: `${(tile.width / 100) * r.width}%`,
     height: `${(tile.height / 100) * r.height}%`,
-    borderRadius: '2%',
+    // Match the gallery tiles' --radius-sm (4px): 4px on a ~154px laptop
+    // tile / ~119px phone tile in the captures.
+    borderRadius: device === 'laptop' ? '2.6%' : '3.4%',
   };
 };
 
-const laptopTiles = heroCaptures.captures.laptopDark.tiles.slice(0, 3);
-const phoneTiles = heroCaptures.captures.phoneDark.tiles.slice(0, 3);
+/**
+ * The 3 real demo photos the backup story animates. Laptop captures hide
+ * these tiles (empty slots); travellers/HUD/slots reveal the exported
+ * crops, looked up by asset id so slot i always shows hero-tile-(i+1).
+ */
+const heroTiles = heroCaptures.heroTiles;
+const tilesFor = (device: 'laptopDark' | 'phoneDark') =>
+  heroTiles.flatMap((h) => {
+    const t = heroCaptures.captures[device].tiles.find((x) => x.id === h.assetId);
+    return t ? [t] : [];
+  });
+const laptopTiles = tilesFor('laptopDark');
+const phoneTiles = tilesFor('phoneDark');
 
 export default function HeroSection() {
   return (
@@ -181,7 +193,9 @@ export default function HeroSection() {
                   const style = tileStyle('laptop', tile);
                   return (
                     <Fragment key={tile.id}>
-                      <span className="gallery-slot" data-slot={i} style={style} />
+                      <span className="gallery-slot" data-slot={i} style={style}>
+                        <img src={`/landing/${heroTiles[i].file}`} alt="" draggable="false" />
+                      </span>
                       <span className="tx-source" data-ring={`laptop:${i}`} style={style} />
                     </Fragment>
                   );
@@ -196,10 +210,10 @@ export default function HeroSection() {
                   </span>
                 </div>
                 <div className="hud-queue">
-                  {inbox.map((item, i) => (
-                    <span className="hud-cell" data-hud-cell={i} key={item.photo}>
-                      <img className="hud-dither" src={`/landing/${item.dither}.png`} alt="" draggable="false" />
-                      <img className="hud-colour" src={`/landing/${item.photo}.webp`} alt="" draggable="false" />
+                  {heroTiles.map((item, i) => (
+                    <span className="hud-cell" data-hud-cell={i} key={item.file}>
+                      <img className="hud-dither" src={`/landing/${item.file}`} alt="" draggable="false" />
+                      <img className="hud-colour" src={`/landing/${item.file}`} alt="" draggable="false" />
                     </span>
                   ))}
                 </div>
@@ -222,8 +236,8 @@ export default function HeroSection() {
                 <rect data-traveller-clip x="-19.71" y="-19.71" width="39.42" height="39.42" rx="4.18" />
               </clipPath>
             </defs>
-            {inbox.map((item, i) => (
-              <g className="traveller-body" data-traveller={i} style={{ display: 'none' }} key={item.photo}>
+            {heroTiles.map((item, i) => (
+              <g className="traveller-body" data-traveller={i} style={{ display: 'none' }} key={item.file}>
                 <rect
                   className="traveller-plate"
                   data-traveller-plate
@@ -235,7 +249,7 @@ export default function HeroSection() {
                 />
                 <image
                   data-traveller-photo
-                  href={`/landing/${item.photo}.webp`}
+                  href={`/landing/${item.file}`}
                   x="-19.71"
                   y="-19.71"
                   width="39.42"
