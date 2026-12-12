@@ -57,40 +57,13 @@ flowchart TB
 
 The `database`, `redis`, and `server` services stay on internal Docker networks, so PostgreSQL and Redis are never reachable from the host interface.
 
-### Component Breakdown
-| Layer | Responsibility |
-| --- | --- |
-| Web client | SvelteKit and TypeScript provide the gallery, upload queue, settings, and Trash. In development a Vite proxy forwards API requests to the API server. |
-| Edge proxy | Caddy terminates TLS, compresses responses, serves the static UI, and proxies `/api/*` and `/health*` to the API with `Origin` and `X-Forwarded-For` preserved. |
-| API | NestJS on Fastify handles sessions, Origin/CSRF validation, media operations, and the deletion journal under `/api/v1`. |
-| PostgreSQL 18 | Stores users, sessions, owner-scoped asset metadata, deletion receipts, and storage bindings. |
-| Redis 7.4 + BullMQ | Queues metadata extraction, thumbnail work, and deletion recovery so browser requests stay fast. |
-| Native observer | A compiled C helper inspects Linux mount and filesystem identity for the `linux-ext4-v1` profile. |
+### Component Breakdown, Repository Layout & Tech Stack
 
-### Repository Layout
-```text
-saefr-photos/
-├── server/          NestJS API, background worker, operator CLIs, migrations
-├── web/             SvelteKit gallery and settings UI
-├── docker/          compose.yml, Caddy config, .env.example
-└── docs/            Documentation sources and operator runbooks
-```
-
-## Tech Stack
-- **Frontend:** SvelteKit, TypeScript, responsive light/dark themes.
-- **API:** NestJS on Fastify, Argon2id password hashing, opaque session cookies.
-- **Data:** PostgreSQL 18 for metadata and storage bindings, Redis 7.4 with BullMQ for jobs.
-- **Media:** `Sharp` for oriented `300px` bounding-box JPEG thumbnails; originals are stored byte-for-byte.
-- **Runtime:** Node.js 24, Docker Engine with Compose v2.20+, Caddy for TLS.
-- **Storage:** local `ext4` verified through the `linux-ext4-v1` binding profile.
-
-### Upload and Write Ordering
-1. The browser submits a multipart image with its session, Origin, and CSRF token.
-2. The API validates the media and checks that the configured volume and its role bindings match.
-3. The API writes the original and thumbnail before persisting asset metadata. If metadata persistence fails, the upload path cleans up the files it wrote.
-4. Background jobs extract EXIF dimensions, capture time, camera details, and GPS coordinates, then update PostgreSQL so the timeline stays accurate.
+The full as-implemented breakdown — layer responsibilities (web client, Caddy edge proxy, NestJS/Fastify API, PostgreSQL 18, Redis 7.4 + BullMQ, native storage observer), repository layout, and tech stack — is maintained upstream in [Architecture](/05-architecture-and-contributions/architecture/). The diagrams on this page stay as a visual overview; that linked reference is the source of truth.
 
 ### Media and Storage Pipeline
+
+Upload/write ordering (validate → write original + thumbnail → persist metadata → background EXIF extraction) is described in detail in [Architecture](/05-architecture-and-contributions/architecture/).
 
 ```mermaid
 flowchart TB
@@ -104,56 +77,13 @@ flowchart TB
 
 The original bytes are stored unchanged. Thumbnails are regenerated work products, so a failed job can be retried without touching the file you uploaded.
 
-An unavailable or mismatched volume blocks media writes. Test actual storage access with an authenticated upload and original read; `/health/ready` only checks PostgreSQL connectivity.
+An unavailable or mismatched volume blocks media writes; see [Storage Operations](/04-administration/storage-operations/) for the binding model.
 
 ### Trash and Deletion
-Asset lifecycle changes that require an ETag use a version precondition with `If-Match`. Trash supports restore and permanent deletion; permanent deletion commits an atomic receipt before background work removes the files, and interrupted operations remain visible under **Pending Deletions**.
+Trash supports restore and journal-gated permanent deletion. See [Architecture](/05-architecture-and-contributions/architecture/) for the `If-Match` preconditions, deletion receipts, and **Pending Deletions** retry flow.
 
 ## Local Development Setup
-### Prerequisites
-- Linux with a mounted **ext4** filesystem for the storage root, kernel 6.9 or newer.
-- Node.js 24, npm, Docker Compose v2.20+, a C compiler, and Linux UAPI headers.
-- An interactive terminal for the setup and operator CLIs.
-
-### Start Local Infrastructure & Servers
-1. Clone the repository and create your environment file:
-
-   ```sh
-   git clone https://github.com/saefr-app/saefr-photos.git
-   cd saefr-photos
-   cp docker/.env.example docker/.env
-   chmod 600 docker/.env
-   ```
-
-2. Point `SAEFR_STORAGE_ROOT` at an empty directory on a local `ext4` mount, then start PostgreSQL and Redis:
-
-   ```sh
-   docker compose -f docker/compose.yml --env-file docker/.env up -d database redis
-   ```
-
-3. Apply migrations and provision storage bindings once:
-
-   ```sh
-   docker compose -f docker/compose.yml --env-file docker/.env run --rm setup
-   ```
-
-4. Install dependencies and start the API from `server/`:
-
-   ```sh
-   cd server
-   npm ci
-   npm run start:dev
-   ```
-
-5. In another terminal, install dependencies and start the web client from `web/`:
-
-   ```sh
-   cd web
-   npm ci
-   npm run dev
-   ```
-
-6. Open the dev URL, sign in, and upload a disposable JPEG, PNG, or WebP to verify the media path end to end.
+The step-by-step local runbook — prerequisites (Linux ext4 storage root, kernel 6.9+, Node.js 24, Docker Compose), environment setup, infrastructure, migrations/storage provisioning, and starting the API and web client — is maintained upstream in [Local Setup](/05-architecture-and-contributions/local-setup/).
 
 <Callout type="warn" title="Keep development data disposable">
   Use a fresh database and empty storage directories, and never point a development checkout at a live library. Keep independent backups of irreplaceable photos.

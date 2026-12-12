@@ -1,5 +1,5 @@
 {
   "title": "Administration & Security",
-  "pages": ["administration-and-security"],
+  "pages": ["administration-and-security", "storage-operations", "database-migrations"],
   "defaultOpen": true
 }

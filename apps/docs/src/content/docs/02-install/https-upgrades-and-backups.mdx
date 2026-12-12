@@ -32,15 +32,17 @@ APP_ORIGIN=https://photos.example.com
 
 Leaving `SAEFR_TLS_DIRECTIVE=` empty turns off `tls internal`, so Caddy obtains and renews a trusted certificate automatically through ACME.
 
-## Upgrading from Source
-Alpha builds run directly from the repository source, so upgrading means pulling the latest code and rebuilding:
+## Upgrading
+Saefr Photos ships as prebuilt GHCR images, so upgrading means bumping `SAEFR_VERSION` in `docker/.env` and pulling the new images (see "Step 7: Updating" in [Docker Compose](/02-install/docker-compose/)):
 
 ```sh
-cd saefr-photos
-git pull
-docker compose -f docker/compose.yml --env-file docker/.env build
-docker compose -f docker/compose.yml --env-file docker/.env up -d
+# in docker/.env: SAEFR_VERSION=v0.1.0-alpha  (bump to the new release)
+docker compose pull
+docker compose run --rm migrate
+docker compose up -d
 ```
+
+Building from source instead of pulling images is covered in the synced [Docker Compose](/02-install/docker-compose/) guide; no `git clone` is required for the standard install.
 
 To follow the logs, or to stop the containers without removing any volumes:
 
@@ -65,6 +67,6 @@ Your PostgreSQL metadata (`db_data`), storage bindings (`config`), and stored me
 </Callout>
 
 ## Container Hardening
-- `server` and `setup` run as the non-root user `SAEFR_UID:SAEFR_GID`, with `cap_drop: [ALL]`, `no-new-privileges:true`, and a `read_only: true` root filesystem. `/tmp` is mounted as `tmpfs`.
+- `server`, `worker`, `setup`, and `migrate` run as the non-root user `SAEFR_UID:SAEFR_GID`, with `cap_drop: [ALL]`, `no-new-privileges:true`, and a `read_only: true` root filesystem. `/tmp` is mounted as `tmpfs`.
 - `docker/compose.yml` never binds the PostgreSQL or Redis ports to the host interface.
 - Redis runs with `--appendonly yes` and `--maxmemory-policy noeviction`, so queued background jobs aren't dropped when memory runs low.
