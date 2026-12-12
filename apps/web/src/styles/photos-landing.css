@@ -455,14 +455,20 @@ html.theme-switching .backup-control {
 }
 
 /* End-of-loop brand card, driven by landing-motion.ts: fades in over the
-   completed story once per cycle, holds, then fades out as the loop
-   restarts behind it. Black card in dark theme, white in light. */
+   laptop screen only (positioned inline with the screen rect) once per
+   cycle, holds, then fades out as the loop restarts behind it. Black card
+   in dark theme, white in light. Corner radius matches the laptop screen. */
+.laptop .device-wrap {
+  container-type: inline-size;
+}
+
 .hero-endcard {
   position: absolute;
-  inset: 0;
-  z-index: 60;
+  z-index: 5;
   display: grid;
   place-items: center;
+  overflow: hidden;
+  border-radius: 0.72% / 1.06%;
   background: #000;
   color: #fff;
   opacity: 0;
@@ -477,11 +483,15 @@ html.theme-switching .backup-control {
 
 .hero-endcard-title {
   font-family: var(--display);
-  font-size: clamp(3rem, 9vw, 7.5rem);
+  /* Sized to the laptop wrap (container units) so the brand always fits
+     the screen at any breakpoint; clamp is the pre-container fallback. */
+  font-size: clamp(1rem, 4vw, 3rem);
+  font-size: 10.5cqw;
   font-weight: 780;
   line-height: 0.94;
   letter-spacing: -0.06em;
   text-align: center;
+  white-space: nowrap;
 }
 
 .hero-endcard-title .thin {

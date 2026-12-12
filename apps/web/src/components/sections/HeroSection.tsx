@@ -223,6 +223,21 @@ export default function HeroSection() {
                 })}
               </span>
 
+              {/* End-of-loop card, on the laptop screen only (same rect as
+                  the screen capture): motion fades this in once per cycle
+                  (black in dark theme, white in light), holds the brand,
+                  then fades out and the story restarts. */}
+              <div
+                className="hero-endcard"
+                data-hero-endcard
+                style={screenStyle('laptop')}
+                aria-hidden="true"
+              >
+                <span className="hero-endcard-title">
+                  Saefr <span className="thin">Photos</span>
+                </span>
+              </div>
+
               <div className="laptop-hud" data-laptop-hud data-state="processing" aria-hidden="true">
                 <div className="hud-head">
                   <span className="hud-title">
@@ -281,15 +296,6 @@ export default function HeroSection() {
               </g>
             ))}
           </svg>
-        </div>
-
-        {/* End-of-loop card: motion fades this in once per cycle (black in
-            dark theme, white in light), holds the brand, then fades out
-            and the story restarts. See landing-motion.ts. */}
-        <div className="hero-endcard" data-hero-endcard aria-hidden="true">
-          <span className="hero-endcard-title">
-            Saefr <span className="thin">Photos</span>
-          </span>
         </div>
       </div>
     </section>
