@@ -1,0 +1,91 @@
+---
+title: Docker Compose (Recommended)
+description: Self-host Saefr Photos from source with the single-host Docker Compose stack.
+---
+
+The recommended way to self-host Saefr Photos is the single-host Docker Compose stack defined in `docker/compose.yml`. It builds the API and web UI from source and runs **PostgreSQL 18**, **Redis 7.4**, the **NestJS API**, and **Caddy** together behind a single HTTPS entry point.
+
+> **Prebuilt Images Are Planned.** Prebuilt container images aren't available yet. For now, Compose builds `server` (`server/Dockerfile`) and `web` (`web/Dockerfile`) directly from the repository source.
+
+## Prerequisites
+- **Linux Kernel 6.9 or Newer.** The `linux-ext4-v1` storage identity verifier relies on `FS_IOC_GETFSUUID`, which needs this kernel version.
+- **A Local `ext4` Filesystem for Storage.** Your media root must be on a local `ext4` partition. Network shares (`NFS`, `SMB/CIFS`) and other filesystems (`btrfs`, `XFS`, `ZFS`, `tmpfs`) are rejected. To check, run:
+  ```sh
+  findmnt -T /srv/saefr-photos -o TARGET,FSTYPE
+  ```
+- **Docker Engine with Compose v2.20 or Newer, and Git.**
+- **Free Ports.** `8080` (HTTP) and `8443` (HTTPS) in local mode, or `80` and `443` if you're exposing a public domain.
+
+## Step 1: Clone the Repository
+```sh
+git clone https://github.com/saefr-app/saefr-photos.git
+cd saefr-photos
+```
+
+## Step 2: Prepare the Storage Directory
+Create an empty directory on a local `ext4` mount. It should be owned by the UID and GID the containers will run as (`1000:1000` by default):
+
+```sh
+sudo mkdir -p /srv/saefr-photos
+sudo chown -R 1000:1000 /srv/saefr-photos
+sudo chmod 700 /srv/saefr-photos
+findmnt -T /srv/saefr-photos -o TARGET,FSTYPE   # must report ext4
+```
+
+<Callout type="warn" title="Start with an empty directory">
+  For a fresh installation, the directory must be empty. Don't point it at an existing photo library or at a developer `storage/` folder.
+</Callout>
+
+## Step 3: Configure `docker/.env`
+Copy the example environment file and replace the placeholder secrets:
+
+```sh
+cp docker/.env.example docker/.env
+chmod 600 docker/.env
+$EDITOR docker/.env
+```
+
+At a minimum, change these three values:
+
+- `POSTGRES_PASSWORD`: a strong, random database password.
+- `SAEFR_REDIS_PASSWORD`: a strong, random Redis password.
+- `APP_ORIGIN`: must match the URL in your browser exactly, including the scheme and port. The default is `https://localhost:8443`.
+
+If you're on Fedora or RHEL with SELinux enforcing, also set `SAEFR_STORAGE_MOUNT_OPTS=rw,Z`.
+
+## Step 4: Run the One-Time Setup
+Build the images and run the interactive `setup` profile from a real terminal:
+
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env run --rm setup
+```
+
+Setup does four things:
+
+1. Applies any pending PostgreSQL database migrations.
+2. Creates `originals/` and `thumbnails/` (with `chmod 700`) inside the storage mount.
+3. Provisions fresh `linux-ext4-v1` storage bindings and saves them to `/config/storage.env`.
+4. Asks you to enter the password for the initial administrator account (`admin` by default), twice, with hidden input.
+
+<Callout title="Needs an interactive terminal">
+  Don't pipe stdin or stdout into `setup`. The storage and account tools need a real TTY to confirm your password.
+</Callout>
+
+## Step 5: Start the Stack
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env up -d
+```
+
+Open `https://localhost:8443` in your browser and sign in with the `SAEFR_ADMIN_USERNAME` value and the password you chose during setup.
+
+Local mode uses Caddy's internal certificate authority, so your browser will show a self-signed certificate warning on your first visit. To get rid of it, trust Caddy's root certificate or configure a public domain.
+
+## Step 6: Check That Everything Is Healthy
+```sh
+docker compose -f docker/compose.yml --env-file docker/.env ps
+curl -k https://localhost:8443/health
+curl -k https://localhost:8443/health/ready
+```
+
+- `/health` confirms that the API process is responding.
+- `/health/ready` confirms that the API can reach PostgreSQL.

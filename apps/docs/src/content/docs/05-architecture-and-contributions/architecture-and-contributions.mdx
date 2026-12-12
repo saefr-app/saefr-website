@@ -1,0 +1,184 @@
+---
+title: Architecture & Contributions
+description: How the Saefr Photos services, storage bindings and background queue fit together, plus how to develop and contribute.
+---
+
+Saefr Photos is a small, deliberately boring stack: a static web client, one API process, PostgreSQL for metadata, Redis for background jobs, and Caddy for TLS. Everything runs on your hardware, and nothing calls out to a third party.
+
+## System Architecture
+
+Only the `web` service publishes ports. Everything else stays on internal Docker networks.
+
+```mermaid
+%%{init: {"themeVariables": {"lineColor": "#64748b", "edgeLabelBackground": "transparent"}}}%%
+flowchart TB
+  classDef browser fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+  classDef edge fill:#dbeafe,stroke:#2563eb,stroke-width:1px,color:#1e3a8a
+  classDef app fill:#2563eb,stroke:#1d4ed8,stroke-width:1px,color:#ffffff
+  classDef data fill:#dcfce7,stroke:#66dc13,stroke-width:1px,color:#14532d
+
+  Browser["Browser<br/>SvelteKit UI"]
+
+  subgraph Edge["Edge Proxy"]
+    Caddy["Caddy<br/>TLS, static UI, proxy"]
+  end
+
+  subgraph App["Application"]
+    API["NestJS on Fastify<br/>/api/v1"]
+    Worker["BullMQ worker"]
+  end
+
+  subgraph Data["Data and Storage"]
+    PG[("PostgreSQL 18")]
+    Redis[("Redis 7.4")]
+    Storage[("ext4 storage")]
+  end
+
+  Browser -->|HTTPS| Caddy
+  Caddy -->|"/api/*"| API
+  API -->|metadata| PG
+  API -->|jobs| Redis
+  API -->|files| Storage
+  Redis -->|jobs| Worker
+  Worker -->|metadata| PG
+  Worker -->|thumbnails| Storage
+
+  class Browser browser
+  class Caddy edge
+  class API,Worker app
+  class PG,Redis,Storage data
+
+  style Edge fill:none,stroke:#94a3b8,stroke-width:1px,stroke-dasharray:5 5
+  style App fill:none,stroke:#94a3b8,stroke-width:1px,stroke-dasharray:5 5
+  style Data fill:none,stroke:#94a3b8,stroke-width:1px,stroke-dasharray:5 5
+
+  linkStyle default stroke:#64748b,stroke-width:1.5px
+```
+
+The `database`, `redis`, and `server` services stay on internal Docker networks, so PostgreSQL and Redis are never reachable from the host interface.
+
+### Component Breakdown
+| Layer | Responsibility |
+| --- | --- |
+| Web client | SvelteKit and TypeScript provide the gallery, upload queue, settings, and Trash. In development a Vite proxy forwards API requests to the API server. |
+| Edge proxy | Caddy terminates TLS, compresses responses, serves the static UI, and proxies `/api/*` and `/health*` to the API with `Origin` and `X-Forwarded-For` preserved. |
+| API | NestJS on Fastify handles sessions, Origin/CSRF validation, media operations, and the deletion journal under `/api/v1`. |
+| PostgreSQL 18 | Stores users, sessions, owner-scoped asset metadata, deletion receipts, and storage bindings. |
+| Redis 7.4 + BullMQ | Queues metadata extraction, thumbnail work, and deletion recovery so browser requests stay fast. |
+| Native observer | A compiled C helper inspects Linux mount and filesystem identity for the `linux-ext4-v1` profile. |
+
+### Repository Layout
+```text
+saefr-photos/
+├── server/          NestJS API, background worker, operator CLIs, migrations
+├── web/             SvelteKit gallery and settings UI
+├── docker/          compose.yml, Caddy config, .env.example
+└── docs/            Documentation sources and operator runbooks
+```
+
+## Tech Stack
+- **Frontend:** SvelteKit, TypeScript, responsive light/dark themes.
+- **API:** NestJS on Fastify, Argon2id password hashing, opaque session cookies.
+- **Data:** PostgreSQL 18 for metadata and storage bindings, Redis 7.4 with BullMQ for jobs.
+- **Media:** `Sharp` for oriented `300px` bounding-box JPEG thumbnails; originals are stored byte-for-byte.
+- **Runtime:** Node.js 24, Docker Engine with Compose v2.20+, Caddy for TLS.
+- **Storage:** local `ext4` verified through the `linux-ext4-v1` binding profile.
+
+### Upload and Write Ordering
+1. The browser submits a multipart image with its session, Origin, and CSRF token.
+2. The API validates the media and checks that the configured volume and its role bindings match.
+3. The API writes the original and thumbnail before persisting asset metadata. If metadata persistence fails, the upload path cleans up the files it wrote.
+4. Background jobs extract EXIF dimensions, capture time, camera details, and GPS coordinates, then update PostgreSQL so the timeline stays accurate.
+
+### Media and Storage Pipeline
+
+```mermaid
+flowchart TB
+  Upload["Browser upload<br/>JPEG, PNG, WebP"] --> Validate["API validates bytes<br/>and storage binding"]
+  Validate --> Write["Writes original<br/>and thumbnail"]
+  Write --> Record["Persists asset metadata"]
+  Record --> Queue["Enqueues BullMQ job"]
+  Queue --> Extract["Worker extracts<br/>EXIF and GPS"]
+  Extract --> Timeline["Timeline updated<br/>in PostgreSQL"]
+```
+
+The original bytes are stored unchanged. Thumbnails are regenerated work products, so a failed job can be retried without touching the file you uploaded.
+
+An unavailable or mismatched volume blocks media writes. Test actual storage access with an authenticated upload and original read; `/health/ready` only checks PostgreSQL connectivity.
+
+### Trash and Deletion
+Asset lifecycle changes that require an ETag use a version precondition with `If-Match`. Trash supports restore and permanent deletion; permanent deletion commits an atomic receipt before background work removes the files, and interrupted operations remain visible under **Pending Deletions**.
+
+## Local Development Setup
+### Prerequisites
+- Linux with a mounted **ext4** filesystem for the storage root, kernel 6.9 or newer.
+- Node.js 24, npm, Docker Compose v2.20+, a C compiler, and Linux UAPI headers.
+- An interactive terminal for the setup and operator CLIs.
+
+### Start Local Infrastructure & Servers
+1. Clone the repository and create your environment file:
+
+   ```sh
+   git clone https://github.com/saefr-app/saefr-photos.git
+   cd saefr-photos
+   cp docker/.env.example docker/.env
+   chmod 600 docker/.env
+   ```
+
+2. Point `SAEFR_STORAGE_ROOT` at an empty directory on a local `ext4` mount, then start PostgreSQL and Redis:
+
+   ```sh
+   docker compose -f docker/compose.yml --env-file docker/.env up -d database redis
+   ```
+
+3. Apply migrations and provision storage bindings once:
+
+   ```sh
+   docker compose -f docker/compose.yml --env-file docker/.env run --rm setup
+   ```
+
+4. Install dependencies and start the API from `server/`:
+
+   ```sh
+   cd server
+   npm ci
+   npm run start:dev
+   ```
+
+5. In another terminal, install dependencies and start the web client from `web/`:
+
+   ```sh
+   cd web
+   npm ci
+   npm run dev
+   ```
+
+6. Open the dev URL, sign in, and upload a disposable JPEG, PNG, or WebP to verify the media path end to end.
+
+<Callout type="warn" title="Keep development data disposable">
+  Use a fresh database and empty storage directories, and never point a development checkout at a live library. Keep independent backups of irreplaceable photos.
+</Callout>
+
+## Contributing to Saefr Photos
+Contributions are welcome: bug reports, documentation fixes, and focused pull requests alike.
+
+### Branching & PR Workflow
+- Fork the repository and branch from the current default branch; keep one logical change per branch.
+- Match the surrounding code style and keep user-facing copy in plain, calm language.
+- Describe the change, the user impact, and how you verified it in the pull request.
+- Link the issue or discussion the change addresses when one exists.
+
+### Required Verification Checks
+Before opening a pull request, run the project's verification commands for the areas you touched:
+
+- **Server:** type checks and tests from `server/`.
+- **Web:** type checks and the production build from `web/`.
+- **Docs:** a docs build when you edit Markdown, so broken links and frontmatter surface early.
+
+If a check cannot run in your environment, say so in the pull request instead of silently skipping it.
+
+### Data Safety Guidelines for Contributors
+- **Never Commit Secrets.** `docker/.env`, generated storage bindings, and TLS material stay out of version control.
+- **Never Run Destructive Volume Commands on Shared Data.** `docker compose down -v` destroys `db_data`, `redis_data`, `config`, and `caddy_data`.
+- **Preserve Storage Markers.** `.saefr-storage.json` files and the `config` volume are part of the storage identity check; deleting them fails closed.
+- **Use Disposable Media in Tests.** Do not test against real personal libraries, and pause writes before snapshotting for backups.

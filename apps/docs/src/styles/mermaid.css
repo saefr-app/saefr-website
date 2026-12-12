@@ -1,0 +1,78 @@
+/* Mermaid diagrams sit in a quiet, theme-aware frame in the docs prose. */
+.fd-mermaid {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background: var(--color-fd-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.fd-mermaid[data-state='loading'] {
+  min-height: 12rem;
+}
+
+.fd-mermaid-svg {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fd-mermaid-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Arrow labels sit directly on the diagram surface, without a theme chip. */
+.fd-mermaid-svg .labelBkg {
+  background-color: transparent !important;
+}
+
+/* Keep group names and edge labels readable on the light card in light mode. */
+.fd-mermaid-svg .cluster-label span,
+.fd-mermaid-svg .edgeLabel span,
+.fd-mermaid-svg .edgeLabel p {
+  color: #64748b !important;
+}
+
+/* On the dark card, lift the same text and the arrows out of the background. */
+.dark .fd-mermaid-svg .cluster-label span,
+.dark .fd-mermaid-svg .edgeLabel span,
+.dark .fd-mermaid-svg .edgeLabel p {
+  color: #cbd5e1 !important;
+}
+
+.dark .fd-mermaid-svg .flowchart-link {
+  stroke: #94a3b8 !important;
+}
+
+.dark .fd-mermaid-svg marker path {
+  fill: #94a3b8 !important;
+  stroke: #94a3b8 !important;
+}
+
+/* Before hydration (or with JavaScript disabled), show the diagram source. */
+.fd-mermaid-source {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+  color: var(--color-fd-muted-foreground);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fd-mermaid-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-fd-error, #b91c1c);
+}
+
+@media (max-width: 640px) {
+  .fd-mermaid {
+    padding: 0.875rem;
+  }
+}

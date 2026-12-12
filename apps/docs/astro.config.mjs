@@ -1,0 +1,37 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import fumadocs from '@fumadocs/astro';
+import { remarkMdxMermaid } from '@fumadocs/satteri/remark-mdx-mermaid';
+import tailwindcss from '@tailwindcss/vite';
+
+const site = 'https://docs.saefr.app';
+
+export default defineConfig({
+  site,
+  output: 'static',
+  // Fumadocs generates links without a trailing slash (`/01-overview/about`).
+  // `ignore` lets both those links and the older `/…/` URLs resolve, so the
+  // sidebar never lands on a 404.
+  trailingSlash: 'ignore',
+  // Old flat routes from the first docs release, kept alive for bookmarks.
+  redirects: {
+    '/overview': '/01-overview/what-is-saefr-photos/',
+    '/quickstart': '/02-install/docker-compose/',
+    '/architecture': '/05-architecture-and-contributions/architecture-and-contributions/',
+    '/security': '/04-administration/administration-and-security/',
+    '/limitations': '/06-roadmap-and-faq/roadmap-and-faq/',
+  },
+  vite: { plugins: [tailwindcss()] },
+  integrations: [
+    fumadocs({
+      // Docs live at the site root, so the existing URLs keep working.
+      collections: {
+        docs: { dir: 'src/content/docs' },
+      },
+      components: './src/components/mdx.tsx',
+      // ```mermaid blocks become <Mermaid chart="…" />, which renders
+      // client-side and follows the light/dark theme.
+      mdastPlugins: [remarkMdxMermaid()],
+    }),
+  ],
+});

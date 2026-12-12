@@ -1,0 +1,31 @@
+---
+title: What Is Saefr Photos?
+description: A private, open-source, self-hosted photo library that runs on hardware you own.
+---
+
+> **Bringing the Personal Photo Album Back Home.**
+
+Saefr Photos is a private, open-source photo library that you host yourself. It's built to run on the hardware you already have, from an older laptop to a dedicated home server.
+
+<Callout title="Alpha release">
+  Saefr Photos is currently an Alpha build. Keep separate backups of any photos you can't replace while you try early releases.
+</Callout>
+
+## Why We Built Saefr
+Not long ago, a photograph was something you could hold. You printed it, put it in an album, and kept that album at home. Today, most people's photos, including the most personal ones of the people closest to them, sit on servers owned by someone else.
+
+We're a team of computer engineers, and we treat privacy as a requirement from day one, not something to add later. Saefr Photos exists to give you a personal photo album again, on hardware you own and control, without handing your memories to a third party.
+
+## Core Principles
+- **Runs on Modest Hardware.** Saefr is built to stay lean and predictable. It works on an older laptop or a low-power home machine as well as on a dedicated homelab server.
+- **Originals Are Preserved.** JPEG, PNG, and WebP uploads are validated when they arrive and stored byte for byte in your storage directory, next to the generated thumbnails and extracted metadata.
+- **Owner Isolation.** Every item in the library belongs to the account that uploaded it. Administrator accounts can't browse or stream another user's photos.
+- **No Cloud Dependency.** Saefr has no third-party analytics or telemetry, and it doesn't need any external API to view or manage your library. Planned AI features, such as facial recognition, are designed to run on your own hardware.
+- **Deletion You Can Undo, Then Verify.** Removing a photo moves it to Trash first. Permanent deletion goes through a verified deletion journal and a background queue, so a failure partway through is recorded and can be retried instead of quietly damaging your library.
+
+## Who It's For
+- **Self-Hosters** who want a lightweight, privacy-focused photo library they can run on their own laptop or home server.
+- **Open-Source Contributors** interested in TypeScript and NestJS, PostgreSQL, Redis and BullMQ, SvelteKit, Docker self-hosting, mobile sync, or local ML inference.
+
+## Open-Source License
+Saefr Photos is open source under the GNU AGPL-3.0 license.

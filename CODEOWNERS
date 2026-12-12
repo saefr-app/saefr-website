@@ -1,0 +1,6 @@
+# Default owners for everything in the repo.
+* @saefr-app/maintainers
+
+# Deploy configuration and infrastructure are owned by Kartik.
+/.github/workflows/ @saefr-app/maintainers
+/apps/web/public/_redirects @saefr-app/maintainers

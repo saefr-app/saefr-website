@@ -1,0 +1,70 @@
+---
+title: Roadmap & FAQ
+description: What's planned after Alpha, answers to common questions about privacy, hardware, and setup, and how to reach the Saefr team.
+---
+
+## Roadmap
+Once the Alpha foundation is released, the next milestones are deeper organization, shared family spaces, mobile backup, and private local intelligence. None of them will change the principle that you own your data and keep it private.
+
+### Organization and Lifecycle
+- **30-Day Trash Expiry.** Items left in **Trash** are cleaned up automatically after 30 days.
+- **Libraries.** Group photos into separate libraries, each with its own structure.
+- **Family Album.** A shared space where photos you explicitly add are visible to everyone taking part. Each person's personal library stays isolated and visible only to them.
+
+### Discovery, Media, and Platform Support
+- **Map View.** Browse photos by location on a map, using the raw GPS coordinates that Alpha already collects and stores privately.
+- **Video Support.** Video uploads, metadata handling, and playback in the viewer.
+- **Mobile Auto-Backup App.** Connect your phone to your self-hosted machine, such as a laptop or home server, and automatically back up new photos and videos over your network.
+- **Local AI and Smart Search.** Facial recognition and smarter search that run entirely on your own hardware, through a local Python inference service.
+- **More Operating Systems and Filesystems.** Official self-hosting support beyond Linux and `ext4` in later releases.
+- **Better Support for Low-End Devices.** Ongoing memory and processing optimizations, so Saefr Photos runs reliably on older and more resource-constrained hardware.
+
+---
+
+## Frequently Asked Questions
+### Privacy and Data Ownership
+**Does Saefr Photos Make Remote Cloud Calls or Collect My Data?**
+
+No. The application doesn't call any remote cloud service, and it doesn't track, collect, or access user data. Your photos, thumbnails, metadata, and accounts stay on your own hardware. One thing to be aware of: if you set up automatic HTTPS with a public domain, Caddy contacts Let's Encrypt to obtain and renew your certificate.
+
+**Can the Server Administrator View My Private Photos?**
+
+No. Administrators can create, list, and disable user accounts, but they can never browse, stream, or otherwise access another user's private media. Photos you upload are visible only to your own signed-in sessions. When Family Album ships, only the photos you explicitly add to it will be visible to family members, and your personal library stays private.
+
+**Does Saefr Change or Compress My Original Photos?**
+
+No. Original `JPEG`, `PNG`, and `WebP` uploads are stored byte for byte in `originals/`. Saefr generates separate JPEG thumbnails, up to `300px`, to keep the gallery fast.
+
+### System Specs and Hardware
+**What Do I Need to Run the Alpha?**
+
+- **Operating System:** Linux with **Kernel 6.9 or Newer**, and a local **`ext4`** mount for the photo storage directory.
+- **Minimum Hardware:** `2 vCPUs` and `1–2 GB RAM` for a modest personal setup.
+- **Recommended Hardware:** `2–4 vCPUs` and `4+ GB RAM`, for smoother concurrent thumbnailing and metadata extraction.
+- **Storage:** Enough local `ext4` space for your original photos, plus roughly 5–15% for thumbnails and database indexes.
+- **Software:** Docker Engine with Compose `v2.20` or newer. For local development, you'll need Node.js `24`, PostgreSQL `18`, and Redis `7.4` instead.
+
+We're also working on making Saefr Photos run well on lower-end and older self-hosted devices.
+
+**Why Does the Alpha Require Local `ext4` Instead of NFS or `btrfs`?**
+
+The Alpha supports one storage identity check, `linux-ext4-v1` (`FS_IOC_GETFSUUID`). It lets the server prove that the expected storage mount is attached before it serves, stores, or permanently deletes any media. Each additional filesystem needs its own verification before we can support it.
+
+### Setup and Troubleshooting
+**Why Does My Browser Warn About a Certificate at `https://localhost:8443`?**
+
+In local mode, Caddy issues a self-signed TLS certificate from its internal CA (`tls internal`), so this warning is expected on your first visit. You can continue past it on a local setup, trust Caddy's root certificate, or switch to a custom domain with automatic Let's Encrypt HTTPS.
+
+**Why Are Logins or Uploads Rejected with an Origin or CSRF Error?**
+
+Saefr checks `APP_ORIGIN` exactly on state-changing requests. Make sure `APP_ORIGIN` in `docker/.env` matches the scheme, hostname, and port in your browser's address bar, for example `https://localhost:8443`.
+
+**Setup Fails with Storage Permission Errors on Fedora or RHEL.**
+
+Confirm that the host directory is owned by `SAEFR_UID:SAEFR_GID` (`1000:1000` by default). Then set `SAEFR_STORAGE_MOUNT_OPTS=rw,Z` in `docker/.env` so SELinux relabels the bind mount.
+
+---
+
+## Support and Contact
+- **Bug Reports, Feature Ideas, and Source Code:** Open an issue or discussion on GitHub at [`saefr-app/saefr-photos`](https://github.com/saefr-app/saefr-photos).
+- **Email:** Reach the team at `hello@saefr.app`.

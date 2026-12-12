@@ -1,42 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T05:32:51.120Z",
+  "generatedAt": "2026-12-03T05:37:52.050Z",
   "title": "Design System: Saefr Photos",
   "extensions": {
     "colorMeta": {
-      "accent": {
-        "role": "primary",
-        "displayName": "Cobalt",
-        "canonical": "#2459d7",
-        "tonalRamp": [
-          "oklch(15% 0.2017 263.5)",
-          "oklch(26% 0.2017 263.5)",
-          "oklch(38% 0.2017 263.5)",
-          "oklch(49% 0.2017 263.5)",
-          "oklch(61% 0.2017 263.5)",
-          "oklch(72% 0.2017 263.5)",
-          "oklch(84% 0.2017 263.5)",
-          "oklch(95% 0.2017 263.5)"
-        ]
-      },
-      "accent-hover": {
-        "role": "primary",
-        "displayName": "Cobalt Hover",
-        "canonical": "#1949bc",
-        "tonalRamp": [
-          "oklch(15% 0.1882 263.5)",
-          "oklch(26% 0.1882 263.5)",
-          "oklch(38% 0.1882 263.5)",
-          "oklch(49% 0.1882 263.5)",
-          "oklch(61% 0.1882 263.5)",
-          "oklch(72% 0.1882 263.5)",
-          "oklch(84% 0.1882 263.5)",
-          "oklch(95% 0.1882 263.5)"
-        ]
-      },
-      "on-accent": {
-        "role": "primary",
-        "displayName": "White on Cobalt",
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
         "canonical": "#fff",
         "tonalRamp": [
           "oklch(15% 0.0000 0)",
@@ -49,244 +19,19 @@
           "oklch(95% 0.0000 0)"
         ]
       },
-      "accent-ink": {
-        "role": "primary",
-        "displayName": "Accent Ink",
-        "canonical": "#184ab8",
-        "tonalRamp": [
-          "oklch(15% 0.1819 262.9)",
-          "oklch(26% 0.1819 262.9)",
-          "oklch(38% 0.1819 262.9)",
-          "oklch(49% 0.1819 262.9)",
-          "oklch(61% 0.1819 262.9)",
-          "oklch(72% 0.1819 262.9)",
-          "oklch(84% 0.1819 262.9)",
-          "oklch(95% 0.1819 262.9)"
-        ]
-      },
-      "accent-soft": {
-        "role": "primary",
-        "displayName": "Accent Soft",
-        "canonical": "#e8efff",
-        "tonalRamp": [
-          "oklch(15% 0.0228 266.9)",
-          "oklch(26% 0.0228 266.9)",
-          "oklch(38% 0.0228 266.9)",
-          "oklch(49% 0.0228 266.9)",
-          "oklch(61% 0.0228 266.9)",
-          "oklch(72% 0.0228 266.9)",
-          "oklch(84% 0.0228 266.9)",
-          "oklch(95% 0.0228 266.9)"
-        ]
-      },
-      "accent-ink-dark": {
-        "role": "primary",
-        "displayName": "Accent Ink (dark)",
-        "canonical": "#a8c2ff",
-        "tonalRamp": [
-          "oklch(15% 0.0911 266.5)",
-          "oklch(26% 0.0911 266.5)",
-          "oklch(38% 0.0911 266.5)",
-          "oklch(49% 0.0911 266.5)",
-          "oklch(61% 0.0911 266.5)",
-          "oklch(72% 0.0911 266.5)",
-          "oklch(84% 0.0911 266.5)",
-          "oklch(95% 0.0911 266.5)"
-        ]
-      },
-      "accent-soft-dark": {
-        "role": "primary",
-        "displayName": "Accent Soft (dark)",
-        "canonical": "#22375a",
-        "tonalRamp": [
-          "oklch(15% 0.0676 260.1)",
-          "oklch(26% 0.0676 260.1)",
-          "oklch(38% 0.0676 260.1)",
-          "oklch(49% 0.0676 260.1)",
-          "oklch(61% 0.0676 260.1)",
-          "oklch(72% 0.0676 260.1)",
-          "oklch(84% 0.0676 260.1)",
-          "oklch(95% 0.0676 260.1)"
-        ]
-      },
-      "amber": {
-        "role": "secondary",
-        "displayName": "Alpha Amber",
-        "canonical": "#875209",
-        "tonalRamp": [
-          "oklch(15% 0.1048 66.4)",
-          "oklch(26% 0.1048 66.4)",
-          "oklch(38% 0.1048 66.4)",
-          "oklch(49% 0.1048 66.4)",
-          "oklch(61% 0.1048 66.4)",
-          "oklch(72% 0.1048 66.4)",
-          "oklch(84% 0.1048 66.4)",
-          "oklch(95% 0.1048 66.4)"
-        ]
-      },
-      "amber-soft": {
-        "role": "secondary",
-        "displayName": "Alpha Amber Tint",
-        "canonical": "#fff1d6",
-        "tonalRamp": [
-          "oklch(15% 0.0384 83.8)",
-          "oklch(26% 0.0384 83.8)",
-          "oklch(38% 0.0384 83.8)",
-          "oklch(49% 0.0384 83.8)",
-          "oklch(61% 0.0384 83.8)",
-          "oklch(72% 0.0384 83.8)",
-          "oklch(84% 0.0384 83.8)",
-          "oklch(95% 0.0384 83.8)"
-        ]
-      },
-      "amber-dark": {
-        "role": "secondary",
-        "displayName": "Alpha Amber (dark)",
-        "canonical": "#ffcf86",
-        "tonalRamp": [
-          "oklch(15% 0.1057 77.2)",
-          "oklch(26% 0.1057 77.2)",
-          "oklch(38% 0.1057 77.2)",
-          "oklch(49% 0.1057 77.2)",
-          "oklch(61% 0.1057 77.2)",
-          "oklch(72% 0.1057 77.2)",
-          "oklch(84% 0.1057 77.2)",
-          "oklch(95% 0.1057 77.2)"
-        ]
-      },
-      "amber-soft-dark": {
-        "role": "secondary",
-        "displayName": "Alpha Amber Tint (dark)",
-        "canonical": "#3d2f20",
-        "tonalRamp": [
-          "oklch(15% 0.0322 68.2)",
-          "oklch(26% 0.0322 68.2)",
-          "oklch(38% 0.0322 68.2)",
-          "oklch(49% 0.0322 68.2)",
-          "oklch(61% 0.0322 68.2)",
-          "oklch(72% 0.0322 68.2)",
-          "oklch(84% 0.0322 68.2)",
-          "oklch(95% 0.0322 68.2)"
-        ]
-      },
-      "green": {
-        "role": "secondary",
-        "displayName": "Available Feature Green",
-        "canonical": "#176448",
-        "tonalRamp": [
-          "oklch(15% 0.0865 163.9)",
-          "oklch(26% 0.0865 163.9)",
-          "oklch(38% 0.0865 163.9)",
-          "oklch(49% 0.0865 163.9)",
-          "oklch(61% 0.0865 163.9)",
-          "oklch(72% 0.0865 163.9)",
-          "oklch(84% 0.0865 163.9)",
-          "oklch(95% 0.0865 163.9)"
-        ]
-      },
-      "green-dark": {
-        "role": "secondary",
-        "displayName": "Available Feature Green (dark)",
-        "canonical": "#9be0c5",
-        "tonalRamp": [
-          "oklch(15% 0.0792 168.1)",
-          "oklch(26% 0.0792 168.1)",
-          "oklch(38% 0.0792 168.1)",
-          "oklch(49% 0.0792 168.1)",
-          "oklch(61% 0.0792 168.1)",
-          "oklch(72% 0.0792 168.1)",
-          "oklch(84% 0.0792 168.1)",
-          "oklch(95% 0.0792 168.1)"
-        ]
-      },
-      "red": {
-        "role": "secondary",
-        "displayName": "Verification Failure Red",
-        "canonical": "#a53c3a",
-        "tonalRamp": [
-          "oklch(15% 0.1394 24.6)",
-          "oklch(26% 0.1394 24.6)",
-          "oklch(38% 0.1394 24.6)",
-          "oklch(49% 0.1394 24.6)",
-          "oklch(61% 0.1394 24.6)",
-          "oklch(72% 0.1394 24.6)",
-          "oklch(84% 0.1394 24.6)",
-          "oklch(95% 0.1394 24.6)"
-        ]
-      },
-      "red-soft": {
-        "role": "secondary",
-        "displayName": "Verification Failure Tint",
-        "canonical": "#ffebea",
-        "tonalRamp": [
-          "oklch(15% 0.0219 21.0)",
-          "oklch(26% 0.0219 21.0)",
-          "oklch(38% 0.0219 21.0)",
-          "oklch(49% 0.0219 21.0)",
-          "oklch(61% 0.0219 21.0)",
-          "oklch(72% 0.0219 21.0)",
-          "oklch(84% 0.0219 21.0)",
-          "oklch(95% 0.0219 21.0)"
-        ]
-      },
-      "red-dark": {
-        "role": "secondary",
-        "displayName": "Verification Failure Red (dark)",
-        "canonical": "#ffabab",
-        "tonalRamp": [
-          "oklch(15% 0.0993 19.4)",
-          "oklch(26% 0.0993 19.4)",
-          "oklch(38% 0.0993 19.4)",
-          "oklch(49% 0.0993 19.4)",
-          "oklch(61% 0.0993 19.4)",
-          "oklch(72% 0.0993 19.4)",
-          "oklch(84% 0.0993 19.4)",
-          "oklch(95% 0.0993 19.4)"
-        ]
-      },
-      "red-soft-dark": {
-        "role": "secondary",
-        "displayName": "Verification Failure Tint (dark)",
-        "canonical": "#482a33",
-        "tonalRamp": [
-          "oklch(15% 0.0465 0.6)",
-          "oklch(26% 0.0465 0.6)",
-          "oklch(38% 0.0465 0.6)",
-          "oklch(49% 0.0465 0.6)",
-          "oklch(61% 0.0465 0.6)",
-          "oklch(72% 0.0465 0.6)",
-          "oklch(84% 0.0465 0.6)",
-          "oklch(95% 0.0465 0.6)"
-        ]
-      },
-      "canvas": {
-        "role": "neutral",
-        "displayName": "Canvas",
-        "canonical": "#f9fafc",
-        "tonalRamp": [
-          "oklch(15% 0.0029 264.5)",
-          "oklch(26% 0.0029 264.5)",
-          "oklch(38% 0.0029 264.5)",
-          "oklch(49% 0.0029 264.5)",
-          "oklch(61% 0.0029 264.5)",
-          "oklch(72% 0.0029 264.5)",
-          "oklch(84% 0.0029 264.5)",
-          "oklch(95% 0.0029 264.5)"
-        ]
-      },
       "surface": {
         "role": "neutral",
         "displayName": "Surface",
-        "canonical": "#f0f4fa",
+        "canonical": "#f5f7fb",
         "tonalRamp": [
-          "oklch(15% 0.0091 258.3)",
-          "oklch(26% 0.0091 258.3)",
-          "oklch(38% 0.0091 258.3)",
-          "oklch(49% 0.0091 258.3)",
-          "oklch(61% 0.0091 258.3)",
-          "oklch(72% 0.0091 258.3)",
-          "oklch(84% 0.0091 258.3)",
-          "oklch(95% 0.0091 258.3)"
+          "oklch(15% 0.0057 264.5)",
+          "oklch(26% 0.0057 264.5)",
+          "oklch(38% 0.0057 264.5)",
+          "oklch(49% 0.0057 264.5)",
+          "oklch(61% 0.0057 264.5)",
+          "oklch(72% 0.0057 264.5)",
+          "oklch(84% 0.0057 264.5)",
+          "oklch(95% 0.0057 264.5)"
         ]
       },
       "elevated": {
@@ -304,289 +49,608 @@
           "oklch(95% 0.0000 0)"
         ]
       },
+      "footer": {
+        "role": "neutral",
+        "displayName": "Footer",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "oklch(15% 0.0034 247.9)",
+          "oklch(26% 0.0034 247.9)",
+          "oklch(38% 0.0034 247.9)",
+          "oklch(49% 0.0034 247.9)",
+          "oklch(61% 0.0034 247.9)",
+          "oklch(72% 0.0034 247.9)",
+          "oklch(84% 0.0034 247.9)",
+          "oklch(95% 0.0034 247.9)"
+        ]
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#131e33",
+        "canonical": "#0f172a",
         "tonalRamp": [
-          "oklch(15% 0.0437 262.5)",
-          "oklch(26% 0.0437 262.5)",
-          "oklch(38% 0.0437 262.5)",
-          "oklch(49% 0.0437 262.5)",
-          "oklch(61% 0.0437 262.5)",
-          "oklch(72% 0.0437 262.5)",
-          "oklch(84% 0.0437 262.5)",
-          "oklch(95% 0.0437 262.5)"
+          "oklch(15% 0.0398 265.8)",
+          "oklch(26% 0.0398 265.8)",
+          "oklch(38% 0.0398 265.8)",
+          "oklch(49% 0.0398 265.8)",
+          "oklch(61% 0.0398 265.8)",
+          "oklch(72% 0.0398 265.8)",
+          "oklch(84% 0.0398 265.8)",
+          "oklch(95% 0.0398 265.8)"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Muted",
-        "canonical": "#4a596f",
+        "canonical": "#475569",
         "tonalRamp": [
-          "oklch(15% 0.0406 257.9)",
-          "oklch(26% 0.0406 257.9)",
-          "oklch(38% 0.0406 257.9)",
-          "oklch(49% 0.0406 257.9)",
-          "oklch(61% 0.0406 257.9)",
-          "oklch(72% 0.0406 257.9)",
-          "oklch(84% 0.0406 257.9)",
-          "oklch(95% 0.0406 257.9)"
+          "oklch(15% 0.0374 257.3)",
+          "oklch(26% 0.0374 257.3)",
+          "oklch(38% 0.0374 257.3)",
+          "oklch(49% 0.0374 257.3)",
+          "oklch(61% 0.0374 257.3)",
+          "oklch(72% 0.0374 257.3)",
+          "oklch(84% 0.0374 257.3)",
+          "oklch(95% 0.0374 257.3)"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Line",
-        "canonical": "#dce3ee",
+        "canonical": "#e2e8f0",
         "tonalRamp": [
-          "oklch(15% 0.0168 259.4)",
-          "oklch(26% 0.0168 259.4)",
-          "oklch(38% 0.0168 259.4)",
-          "oklch(49% 0.0168 259.4)",
-          "oklch(61% 0.0168 259.4)",
-          "oklch(72% 0.0168 259.4)",
-          "oklch(84% 0.0168 259.4)",
-          "oklch(95% 0.0168 259.4)"
+          "oklch(15% 0.0126 255.5)",
+          "oklch(26% 0.0126 255.5)",
+          "oklch(38% 0.0126 255.5)",
+          "oklch(49% 0.0126 255.5)",
+          "oklch(61% 0.0126 255.5)",
+          "oklch(72% 0.0126 255.5)",
+          "oklch(84% 0.0126 255.5)",
+          "oklch(95% 0.0126 255.5)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.2152 262.9)",
+          "oklch(26% 0.2152 262.9)",
+          "oklch(38% 0.2152 262.9)",
+          "oklch(49% 0.2152 262.9)",
+          "oklch(61% 0.2152 262.9)",
+          "oklch(72% 0.2152 262.9)",
+          "oklch(84% 0.2152 262.9)",
+          "oklch(95% 0.2152 262.9)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "oklch(15% 0.2172 264.4)",
+          "oklch(26% 0.2172 264.4)",
+          "oklch(38% 0.2172 264.4)",
+          "oklch(49% 0.2172 264.4)",
+          "oklch(61% 0.2172 264.4)",
+          "oklch(72% 0.2172 264.4)",
+          "oklch(84% 0.2172 264.4)",
+          "oklch(95% 0.2172 264.4)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Accent Ink",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "oklch(15% 0.2172 264.4)",
+          "oklch(26% 0.2172 264.4)",
+          "oklch(38% 0.2172 264.4)",
+          "oklch(49% 0.2172 264.4)",
+          "oklch(61% 0.2172 264.4)",
+          "oklch(72% 0.2172 264.4)",
+          "oklch(84% 0.2172 264.4)",
+          "oklch(95% 0.2172 264.4)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Soft",
+        "canonical": "#eff6ff",
+        "tonalRamp": [
+          "oklch(15% 0.0142 254.6)",
+          "oklch(26% 0.0142 254.6)",
+          "oklch(38% 0.0142 254.6)",
+          "oklch(49% 0.0142 254.6)",
+          "oklch(61% 0.0142 254.6)",
+          "oklch(72% 0.0142 254.6)",
+          "oklch(84% 0.0142 254.6)",
+          "oklch(95% 0.0142 254.6)"
+        ]
+      },
+      "highlight": {
+        "role": "primary",
+        "displayName": "Highlight",
+        "canonical": "#eef4ff",
+        "tonalRamp": [
+          "oklch(15% 0.0161 262.8)",
+          "oklch(26% 0.0161 262.8)",
+          "oklch(38% 0.0161 262.8)",
+          "oklch(49% 0.0161 262.8)",
+          "oklch(61% 0.0161 262.8)",
+          "oklch(72% 0.0161 262.8)",
+          "oklch(84% 0.0161 262.8)",
+          "oklch(95% 0.0161 262.8)"
+        ]
+      },
+      "highlight-line": {
+        "role": "primary",
+        "displayName": "Highlight Line",
+        "canonical": "#bfdbfe",
+        "tonalRamp": [
+          "oklch(15% 0.0571 254.1)",
+          "oklch(26% 0.0571 254.1)",
+          "oklch(38% 0.0571 254.1)",
+          "oklch(49% 0.0571 254.1)",
+          "oklch(61% 0.0571 254.1)",
+          "oklch(72% 0.0571 254.1)",
+          "oklch(84% 0.0571 254.1)",
+          "oklch(95% 0.0571 254.1)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.2152 262.9)",
+          "oklch(26% 0.2152 262.9)",
+          "oklch(38% 0.2152 262.9)",
+          "oklch(49% 0.2152 262.9)",
+          "oklch(61% 0.2152 262.9)",
+          "oklch(72% 0.2152 262.9)",
+          "oklch(84% 0.2152 262.9)",
+          "oklch(95% 0.2152 262.9)"
         ]
       },
       "canvas-dark": {
         "role": "neutral",
         "displayName": "Canvas (dark)",
-        "canonical": "#101724",
+        "canonical": "#0a0a0b",
         "tonalRamp": [
-          "oklch(15% 0.0282 262.4)",
-          "oklch(26% 0.0282 262.4)",
-          "oklch(38% 0.0282 262.4)",
-          "oklch(49% 0.0282 262.4)",
-          "oklch(61% 0.0282 262.4)",
-          "oklch(72% 0.0282 262.4)",
-          "oklch(84% 0.0282 262.4)",
-          "oklch(95% 0.0282 262.4)"
+          "oklch(15% 0.0021 286.1)",
+          "oklch(26% 0.0021 286.1)",
+          "oklch(38% 0.0021 286.1)",
+          "oklch(49% 0.0021 286.1)",
+          "oklch(61% 0.0021 286.1)",
+          "oklch(72% 0.0021 286.1)",
+          "oklch(84% 0.0021 286.1)",
+          "oklch(95% 0.0021 286.1)"
         ]
       },
       "surface-dark": {
         "role": "neutral",
         "displayName": "Surface (dark)",
-        "canonical": "#172233",
+        "canonical": "#111113",
         "tonalRamp": [
-          "oklch(15% 0.0361 258.9)",
-          "oklch(26% 0.0361 258.9)",
-          "oklch(38% 0.0361 258.9)",
-          "oklch(49% 0.0361 258.9)",
-          "oklch(61% 0.0361 258.9)",
-          "oklch(72% 0.0361 258.9)",
-          "oklch(84% 0.0361 258.9)",
-          "oklch(95% 0.0361 258.9)"
+          "oklch(15% 0.0041 286.0)",
+          "oklch(26% 0.0041 286.0)",
+          "oklch(38% 0.0041 286.0)",
+          "oklch(49% 0.0041 286.0)",
+          "oklch(61% 0.0041 286.0)",
+          "oklch(72% 0.0041 286.0)",
+          "oklch(84% 0.0041 286.0)",
+          "oklch(95% 0.0041 286.0)"
         ]
       },
       "elevated-dark": {
         "role": "neutral",
         "displayName": "Elevated (dark)",
-        "canonical": "#1b283d",
+        "canonical": "#161618",
         "tonalRamp": [
-          "oklch(15% 0.0431 259.7)",
-          "oklch(26% 0.0431 259.7)",
-          "oklch(38% 0.0431 259.7)",
-          "oklch(49% 0.0431 259.7)",
-          "oklch(61% 0.0431 259.7)",
-          "oklch(72% 0.0431 259.7)",
-          "oklch(84% 0.0431 259.7)",
-          "oklch(95% 0.0431 259.7)"
+          "oklch(15% 0.0039 286.0)",
+          "oklch(26% 0.0039 286.0)",
+          "oklch(38% 0.0039 286.0)",
+          "oklch(49% 0.0039 286.0)",
+          "oklch(61% 0.0039 286.0)",
+          "oklch(72% 0.0039 286.0)",
+          "oklch(84% 0.0039 286.0)",
+          "oklch(95% 0.0039 286.0)"
+        ]
+      },
+      "footer-dark": {
+        "role": "neutral",
+        "displayName": "Footer (dark)",
+        "canonical": "#0e0e10",
+        "tonalRamp": [
+          "oklch(15% 0.0042 285.9)",
+          "oklch(26% 0.0042 285.9)",
+          "oklch(38% 0.0042 285.9)",
+          "oklch(49% 0.0042 285.9)",
+          "oklch(61% 0.0042 285.9)",
+          "oklch(72% 0.0042 285.9)",
+          "oklch(84% 0.0042 285.9)",
+          "oklch(95% 0.0042 285.9)"
         ]
       },
       "ink-dark": {
         "role": "neutral",
         "displayName": "Ink (dark)",
-        "canonical": "#eff4ff",
+        "canonical": "#f5f5f7",
         "tonalRamp": [
-          "oklch(15% 0.0157 266.3)",
-          "oklch(26% 0.0157 266.3)",
-          "oklch(38% 0.0157 266.3)",
-          "oklch(49% 0.0157 266.3)",
-          "oklch(61% 0.0157 266.3)",
-          "oklch(72% 0.0157 266.3)",
-          "oklch(84% 0.0157 266.3)",
-          "oklch(95% 0.0157 266.3)"
+          "oklch(15% 0.0027 286.4)",
+          "oklch(26% 0.0027 286.4)",
+          "oklch(38% 0.0027 286.4)",
+          "oklch(49% 0.0027 286.4)",
+          "oklch(61% 0.0027 286.4)",
+          "oklch(72% 0.0027 286.4)",
+          "oklch(84% 0.0027 286.4)",
+          "oklch(95% 0.0027 286.4)"
         ]
       },
       "muted-dark": {
         "role": "neutral",
         "displayName": "Muted (dark)",
-        "canonical": "#b7c4da",
+        "canonical": "#a1a1aa",
         "tonalRamp": [
-          "oklch(15% 0.0341 261.0)",
-          "oklch(26% 0.0341 261.0)",
-          "oklch(38% 0.0341 261.0)",
-          "oklch(49% 0.0341 261.0)",
-          "oklch(61% 0.0341 261.0)",
-          "oklch(72% 0.0341 261.0)",
-          "oklch(84% 0.0341 261.0)",
-          "oklch(95% 0.0341 261.0)"
+          "oklch(15% 0.0129 286.1)",
+          "oklch(26% 0.0129 286.1)",
+          "oklch(38% 0.0129 286.1)",
+          "oklch(49% 0.0129 286.1)",
+          "oklch(61% 0.0129 286.1)",
+          "oklch(72% 0.0129 286.1)",
+          "oklch(84% 0.0129 286.1)",
+          "oklch(95% 0.0129 286.1)"
         ]
       },
       "line-dark": {
         "role": "neutral",
         "displayName": "Line (dark)",
-        "canonical": "#35445c",
+        "canonical": "#26262a",
         "tonalRamp": [
-          "oklch(15% 0.0456 259.6)",
-          "oklch(26% 0.0456 259.6)",
-          "oklch(38% 0.0456 259.6)",
-          "oklch(49% 0.0456 259.6)",
-          "oklch(61% 0.0456 259.6)",
-          "oklch(72% 0.0456 259.6)",
-          "oklch(84% 0.0456 259.6)",
-          "oklch(95% 0.0456 259.6)"
+          "oklch(15% 0.0073 285.9)",
+          "oklch(26% 0.0073 285.9)",
+          "oklch(38% 0.0073 285.9)",
+          "oklch(49% 0.0073 285.9)",
+          "oklch(61% 0.0073 285.9)",
+          "oklch(72% 0.0073 285.9)",
+          "oklch(84% 0.0073 285.9)",
+          "oklch(95% 0.0073 285.9)"
         ]
       },
-      "panel-bg": {
-        "displayName": "Panel Background",
-        "role": "neutral",
-        "canonical": "#101d31",
-        "tonalRamp": [
-          "oklch(15% 0.0431 258.7)",
-          "oklch(26% 0.0431 258.7)",
-          "oklch(38% 0.0431 258.7)",
-          "oklch(49% 0.0431 258.7)",
-          "oklch(61% 0.0431 258.7)",
-          "oklch(72% 0.0431 258.7)",
-          "oklch(84% 0.0431 258.7)",
-          "oklch(95% 0.0431 258.7)"
-        ]
-      },
-      "panel-bar": {
-        "displayName": "Panel Bar",
-        "role": "neutral",
-        "canonical": "#142338",
-        "tonalRamp": [
-          "oklch(15% 0.0450 257.0)",
-          "oklch(26% 0.0450 257.0)",
-          "oklch(38% 0.0450 257.0)",
-          "oklch(49% 0.0450 257.0)",
-          "oklch(61% 0.0450 257.0)",
-          "oklch(72% 0.0450 257.0)",
-          "oklch(84% 0.0450 257.0)",
-          "oklch(95% 0.0450 257.0)"
-        ]
-      },
-      "panel-ink": {
-        "displayName": "Panel Ink",
-        "role": "neutral",
-        "canonical": "#f1f6ff",
-        "tonalRamp": [
-          "oklch(15% 0.0132 262.4)",
-          "oklch(26% 0.0132 262.4)",
-          "oklch(38% 0.0132 262.4)",
-          "oklch(49% 0.0132 262.4)",
-          "oklch(61% 0.0132 262.4)",
-          "oklch(72% 0.0132 262.4)",
-          "oklch(84% 0.0132 262.4)",
-          "oklch(95% 0.0132 262.4)"
-        ]
-      },
-      "panel-muted": {
-        "displayName": "Panel Muted",
-        "role": "neutral",
-        "canonical": "#b7c7df",
-        "tonalRamp": [
-          "oklch(15% 0.0381 258.4)",
-          "oklch(26% 0.0381 258.4)",
-          "oklch(38% 0.0381 258.4)",
-          "oklch(49% 0.0381 258.4)",
-          "oklch(61% 0.0381 258.4)",
-          "oklch(72% 0.0381 258.4)",
-          "oklch(84% 0.0381 258.4)",
-          "oklch(95% 0.0381 258.4)"
-        ]
-      },
-      "panel-line": {
-        "displayName": "Panel Line",
-        "role": "neutral",
-        "canonical": "#344762",
-        "tonalRamp": [
-          "oklch(15% 0.0520 257.2)",
-          "oklch(26% 0.0520 257.2)",
-          "oklch(38% 0.0520 257.2)",
-          "oklch(49% 0.0520 257.2)",
-          "oklch(61% 0.0520 257.2)",
-          "oklch(72% 0.0520 257.2)",
-          "oklch(84% 0.0520 257.2)",
-          "oklch(95% 0.0520 257.2)"
-        ]
-      },
-      "panel-accent": {
-        "displayName": "Panel Accent",
+      "accent-dark": {
         "role": "primary",
-        "canonical": "#a7c7ff",
+        "displayName": "Accent (dark)",
+        "canonical": "#3b82f6",
         "tonalRamp": [
-          "oklch(15% 0.0866 261.5)",
-          "oklch(26% 0.0866 261.5)",
-          "oklch(38% 0.0866 261.5)",
-          "oklch(49% 0.0866 261.5)",
-          "oklch(61% 0.0866 261.5)",
-          "oklch(72% 0.0866 261.5)",
-          "oklch(84% 0.0866 261.5)",
-          "oklch(95% 0.0866 261.5)"
+          "oklch(15% 0.1880 259.8)",
+          "oklch(26% 0.1880 259.8)",
+          "oklch(38% 0.1880 259.8)",
+          "oklch(49% 0.1880 259.8)",
+          "oklch(61% 0.1880 259.8)",
+          "oklch(72% 0.1880 259.8)",
+          "oklch(84% 0.1880 259.8)",
+          "oklch(95% 0.1880 259.8)"
         ]
       },
-      "panel-active": {
-        "displayName": "Panel Active",
+      "accent-hover-dark": {
+        "role": "primary",
+        "displayName": "Accent Hover (dark)",
+        "canonical": "#60a5fa",
+        "tonalRamp": [
+          "oklch(15% 0.1434 254.6)",
+          "oklch(26% 0.1434 254.6)",
+          "oklch(38% 0.1434 254.6)",
+          "oklch(49% 0.1434 254.6)",
+          "oklch(61% 0.1434 254.6)",
+          "oklch(72% 0.1434 254.6)",
+          "oklch(84% 0.1434 254.6)",
+          "oklch(95% 0.1434 254.6)"
+        ]
+      },
+      "on-accent-dark": {
+        "role": "primary",
+        "displayName": "On Accent (dark)",
+        "canonical": "#0a0a0b",
+        "tonalRamp": [
+          "oklch(15% 0.0021 286.1)",
+          "oklch(26% 0.0021 286.1)",
+          "oklch(38% 0.0021 286.1)",
+          "oklch(49% 0.0021 286.1)",
+          "oklch(61% 0.0021 286.1)",
+          "oklch(72% 0.0021 286.1)",
+          "oklch(84% 0.0021 286.1)",
+          "oklch(95% 0.0021 286.1)"
+        ]
+      },
+      "accent-ink-dark": {
+        "role": "primary",
+        "displayName": "Accent Ink (dark)",
+        "canonical": "#75aaff",
+        "tonalRamp": [
+          "oklch(15% 0.1362 259.5)",
+          "oklch(26% 0.1362 259.5)",
+          "oklch(38% 0.1362 259.5)",
+          "oklch(49% 0.1362 259.5)",
+          "oklch(61% 0.1362 259.5)",
+          "oklch(72% 0.1362 259.5)",
+          "oklch(84% 0.1362 259.5)",
+          "oklch(95% 0.1362 259.5)"
+        ]
+      },
+      "accent-soft-dark": {
+        "role": "primary",
+        "displayName": "Accent Soft (dark)",
+        "canonical": "#172238",
+        "tonalRamp": [
+          "oklch(15% 0.0447 263.3)",
+          "oklch(26% 0.0447 263.3)",
+          "oklch(38% 0.0447 263.3)",
+          "oklch(49% 0.0447 263.3)",
+          "oklch(61% 0.0447 263.3)",
+          "oklch(72% 0.0447 263.3)",
+          "oklch(84% 0.0447 263.3)",
+          "oklch(95% 0.0447 263.3)"
+        ]
+      },
+      "highlight-dark": {
+        "role": "primary",
+        "displayName": "Highlight (dark)",
+        "canonical": "#161618",
+        "tonalRamp": [
+          "oklch(15% 0.0039 286.0)",
+          "oklch(26% 0.0039 286.0)",
+          "oklch(38% 0.0039 286.0)",
+          "oklch(49% 0.0039 286.0)",
+          "oklch(61% 0.0039 286.0)",
+          "oklch(72% 0.0039 286.0)",
+          "oklch(84% 0.0039 286.0)",
+          "oklch(95% 0.0039 286.0)"
+        ]
+      },
+      "highlight-line-dark": {
+        "role": "primary",
+        "displayName": "Highlight Line (dark)",
+        "canonical": "#2a416a",
+        "tonalRamp": [
+          "oklch(15% 0.0763 261.3)",
+          "oklch(26% 0.0763 261.3)",
+          "oklch(38% 0.0763 261.3)",
+          "oklch(49% 0.0763 261.3)",
+          "oklch(61% 0.0763 261.3)",
+          "oklch(72% 0.0763 261.3)",
+          "oklch(84% 0.0763 261.3)",
+          "oklch(95% 0.0763 261.3)"
+        ]
+      },
+      "focus-dark": {
+        "role": "primary",
+        "displayName": "Focus (dark)",
+        "canonical": "#75aaff",
+        "tonalRamp": [
+          "oklch(15% 0.1362 259.5)",
+          "oklch(26% 0.1362 259.5)",
+          "oklch(38% 0.1362 259.5)",
+          "oklch(49% 0.1362 259.5)",
+          "oklch(61% 0.1362 259.5)",
+          "oklch(72% 0.1362 259.5)",
+          "oklch(84% 0.1362 259.5)",
+          "oklch(95% 0.1362 259.5)"
+        ]
+      },
+      "docs-sidebar-dark": {
         "role": "neutral",
-        "canonical": "#233955",
+        "displayName": "Docs Sidebar (dark)",
+        "canonical": "#141416",
         "tonalRamp": [
-          "oklch(15% 0.0570 255.0)",
-          "oklch(26% 0.0570 255.0)",
-          "oklch(38% 0.0570 255.0)",
-          "oklch(49% 0.0570 255.0)",
-          "oklch(61% 0.0570 255.0)",
-          "oklch(72% 0.0570 255.0)",
-          "oklch(84% 0.0570 255.0)",
-          "oklch(95% 0.0570 255.0)"
+          "oklch(15% 0.0040 286.0)",
+          "oklch(26% 0.0040 286.0)",
+          "oklch(38% 0.0040 286.0)",
+          "oklch(49% 0.0040 286.0)",
+          "oklch(61% 0.0040 286.0)",
+          "oklch(72% 0.0040 286.0)",
+          "oklch(84% 0.0040 286.0)",
+          "oklch(95% 0.0040 286.0)"
         ]
       },
-      "panel-ok": {
-        "displayName": "Panel OK",
-        "role": "secondary",
-        "canonical": "#9be6ca",
+      "archive-board": {
+        "role": "neutral",
+        "displayName": "Archive Board",
+        "canonical": "#e5edff",
         "tonalRamp": [
-          "oklch(15% 0.0843 168.9)",
-          "oklch(26% 0.0843 168.9)",
-          "oklch(38% 0.0843 168.9)",
-          "oklch(49% 0.0843 168.9)",
-          "oklch(61% 0.0843 168.9)",
-          "oklch(72% 0.0843 168.9)",
-          "oklch(84% 0.0843 168.9)",
-          "oklch(95% 0.0843 168.9)"
+          "oklch(15% 0.0258 266.6)",
+          "oklch(26% 0.0258 266.6)",
+          "oklch(38% 0.0258 266.6)",
+          "oklch(49% 0.0258 266.6)",
+          "oklch(61% 0.0258 266.6)",
+          "oklch(72% 0.0258 266.6)",
+          "oklch(84% 0.0258 266.6)",
+          "oklch(95% 0.0258 266.6)"
         ]
       },
-      "panel-stop": {
-        "displayName": "Panel Stop",
-        "role": "secondary",
-        "canonical": "#ffbbb1",
+      "archive-board-line": {
+        "role": "neutral",
+        "displayName": "Archive Board Line",
+        "canonical": "#c5d7fa",
         "tonalRamp": [
-          "oklch(15% 0.0805 28.3)",
-          "oklch(26% 0.0805 28.3)",
-          "oklch(38% 0.0805 28.3)",
-          "oklch(49% 0.0805 28.3)",
-          "oklch(61% 0.0805 28.3)",
-          "oklch(72% 0.0805 28.3)",
-          "oklch(84% 0.0805 28.3)",
-          "oklch(95% 0.0805 28.3)"
+          "oklch(15% 0.0523 263.7)",
+          "oklch(26% 0.0523 263.7)",
+          "oklch(38% 0.0523 263.7)",
+          "oklch(49% 0.0523 263.7)",
+          "oklch(61% 0.0523 263.7)",
+          "oklch(72% 0.0523 263.7)",
+          "oklch(84% 0.0523 263.7)",
+          "oklch(95% 0.0523 263.7)"
+        ]
+      },
+      "archive-print": {
+        "role": "neutral",
+        "displayName": "Archive Print",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "archive-print-ink": {
+        "role": "neutral",
+        "displayName": "Archive Print Ink",
+        "canonical": "#16356a",
+        "tonalRamp": [
+          "oklch(15% 0.0998 260.4)",
+          "oklch(26% 0.0998 260.4)",
+          "oklch(38% 0.0998 260.4)",
+          "oklch(49% 0.0998 260.4)",
+          "oklch(61% 0.0998 260.4)",
+          "oklch(72% 0.0998 260.4)",
+          "oklch(84% 0.0998 260.4)",
+          "oklch(95% 0.0998 260.4)"
+        ]
+      },
+      "archive-board-dark": {
+        "role": "neutral",
+        "displayName": "Archive Board (dark)",
+        "canonical": "#181c26",
+        "tonalRamp": [
+          "oklch(15% 0.0204 267.8)",
+          "oklch(26% 0.0204 267.8)",
+          "oklch(38% 0.0204 267.8)",
+          "oklch(49% 0.0204 267.8)",
+          "oklch(61% 0.0204 267.8)",
+          "oklch(72% 0.0204 267.8)",
+          "oklch(84% 0.0204 267.8)",
+          "oklch(95% 0.0204 267.8)"
+        ]
+      },
+      "archive-board-line-dark": {
+        "role": "neutral",
+        "displayName": "Archive Board Line (dark)",
+        "canonical": "#2b3851",
+        "tonalRamp": [
+          "oklch(15% 0.0475 263.0)",
+          "oklch(26% 0.0475 263.0)",
+          "oklch(38% 0.0475 263.0)",
+          "oklch(49% 0.0475 263.0)",
+          "oklch(61% 0.0475 263.0)",
+          "oklch(72% 0.0475 263.0)",
+          "oklch(84% 0.0475 263.0)",
+          "oklch(95% 0.0475 263.0)"
+        ]
+      },
+      "archive-print-dark": {
+        "role": "neutral",
+        "displayName": "Archive Print (dark)",
+        "canonical": "#282b31",
+        "tonalRamp": [
+          "oklch(15% 0.0118 264.4)",
+          "oklch(26% 0.0118 264.4)",
+          "oklch(38% 0.0118 264.4)",
+          "oklch(49% 0.0118 264.4)",
+          "oklch(61% 0.0118 264.4)",
+          "oklch(72% 0.0118 264.4)",
+          "oklch(84% 0.0118 264.4)",
+          "oklch(95% 0.0118 264.4)"
+        ]
+      },
+      "archive-print-ink-dark": {
+        "role": "neutral",
+        "displayName": "Archive Print Ink (dark)",
+        "canonical": "#d9e6ff",
+        "tonalRamp": [
+          "oklch(15% 0.0369 263.6)",
+          "oklch(26% 0.0369 263.6)",
+          "oklch(38% 0.0369 263.6)",
+          "oklch(49% 0.0369 263.6)",
+          "oklch(61% 0.0369 263.6)",
+          "oklch(72% 0.0369 263.6)",
+          "oklch(84% 0.0369 263.6)",
+          "oklch(95% 0.0369 263.6)"
+        ]
+      },
+      "privacy-cobalt": {
+        "role": "primary",
+        "displayName": "Privacy Cobalt",
+        "canonical": "#1645c5",
+        "tonalRamp": [
+          "oklch(15% 0.2049 264.1)",
+          "oklch(26% 0.2049 264.1)",
+          "oklch(38% 0.2049 264.1)",
+          "oklch(49% 0.2049 264.1)",
+          "oklch(61% 0.2049 264.1)",
+          "oklch(72% 0.2049 264.1)",
+          "oklch(84% 0.2049 264.1)",
+          "oklch(95% 0.2049 264.1)"
+        ]
+      },
+      "privacy-copy": {
+        "role": "primary",
+        "displayName": "Privacy Copy",
+        "canonical": "#ebf1ff",
+        "tonalRamp": [
+          "oklch(15% 0.0199 267.3)",
+          "oklch(26% 0.0199 267.3)",
+          "oklch(38% 0.0199 267.3)",
+          "oklch(49% 0.0199 267.3)",
+          "oklch(61% 0.0199 267.3)",
+          "oklch(72% 0.0199 267.3)",
+          "oklch(84% 0.0199 267.3)",
+          "oklch(95% 0.0199 267.3)"
+        ]
+      },
+      "privacy-caption": {
+        "role": "primary",
+        "displayName": "Privacy Caption",
+        "canonical": "#e2ebff",
+        "tonalRamp": [
+          "oklch(15% 0.0288 266.4)",
+          "oklch(26% 0.0288 266.4)",
+          "oklch(38% 0.0288 266.4)",
+          "oklch(49% 0.0288 266.4)",
+          "oklch(61% 0.0288 266.4)",
+          "oklch(72% 0.0288 266.4)",
+          "oklch(84% 0.0288 266.4)",
+          "oklch(95% 0.0288 266.4)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Marketing page headlines."
+        "purpose": "Main marketing headlines."
       },
       "headline": {
         "displayName": "Headline",
         "purpose": "Marketing section headings."
       },
+      "archive-display": {
+        "displayName": "Archive headline",
+        "purpose": "Short two-line homepage headline."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Compact feature headings."
+        "purpose": "Planned feature and download card headings."
       },
       "body": {
         "displayName": "Body",
@@ -596,38 +660,56 @@
         "displayName": "Action",
         "purpose": "Button labels."
       },
-      "label": {
-        "displayName": "Technical label",
-        "purpose": "Version and release markers."
+      "release": {
+        "displayName": "Release",
+        "purpose": "Project status and version in the release pill."
       },
-      "landing-display": {
-        "displayName": "Homepage display",
-        "purpose": "Homepage product headline."
+      "mono": {
+        "displayName": "Technical text",
+        "purpose": "Documentation code and file metadata."
+      },
+      "privacy-display": {
+        "displayName": "Privacy feature headline",
+        "purpose": "Display heading within the cobalt gallery panel."
       }
     },
-    "shadows": [],
-    "motion": [
+    "shadows": [
       {
-        "name": "Mounted volume trace",
-        "value": ".62s cubic-bezier(.18, .8, .22, 1)",
-        "purpose": "Draws the allowed signal once when reduced motion is off."
+        "name": "Product frame",
+        "value": "0 22px 65px rgb(30 64 175 / .13), 0 2px 9px rgb(15 23 42 / .07)",
+        "purpose": "Separates the product frame from the light background."
+      },
+      {
+        "name": "Product frame (dark)",
+        "value": "0 24px 65px rgb(0 0 0 / .48)",
+        "purpose": "Separates the product frame from the dark background."
+      },
+      {
+        "name": "Archive print",
+        "value": "0 10px 26px rgb(13 22 42 / .2)",
+        "purpose": "Separates the overlapping sample photos on the archive board."
       }
     ],
+    "motion": [],
     "breakpoints": [
       {
-        "name": "Tablet gutters",
+        "name": "Archive hero tightens",
         "value": "900px"
       },
       {
-        "name": "Homepage layout and navigation stack",
-        "value": "768px"
+        "name": "Marketing navigation switches to drawer",
+        "value": "800px"
       },
       {
-        "name": "Simulation controls and upload flow stack",
-        "value": "600px"
+        "name": "Planned feature grid becomes two columns",
+        "value": "740px"
       },
       {
-        "name": "Mobile gutters and single-column scope",
+        "name": "Archive hero and privacy panel stack",
+        "value": "650px"
+      },
+      {
+        "name": "Compact preview chrome and single-column Download",
         "value": "510px"
       }
     ]
@@ -637,118 +719,119 @@
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Filled setup action for the Linux Quickstart.",
-      "html": "<a class=\"ds-primary\" href=\"/photos/docs/quickstart/\">Get started <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
-      "css": ".ds-primary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: .55rem;\n  min-height: 2.85rem;\n  box-sizing: border-box;\n  padding: .69rem 1.06rem;\n  border: 1px solid transparent;\n  border-radius: .55rem;\n  font: 650 .92rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n  text-decoration: none;\n  white-space: nowrap;\n  background: var(--accent, #2459d7);\n  color: #fff;\n}\n.ds-primary:hover {\n  background: #1949bc;\n}\n.ds-primary:focus-visible {\n  outline: 2px solid var(--focus, #2459d7);\n  outline-offset: 4px;\n}"
+      "description": "Blue setup action on the homepage.",
+      "html": "<a class=\"ds-button ds-primary\" href=\"/#download\">Get started <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .74rem 1.16rem; min-height: 3rem; border: 1px solid transparent; border-radius: .7rem; font-size: .93rem; font-weight: 650; white-space: nowrap; }\n.ds-button { box-sizing: border-box; font-family: var(--sans, 'Inter Variable', system-ui, sans-serif); line-height: 1.6; text-decoration: none; }\n.ds-button:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 4px; }\n.ds-primary { color: var(--on-accent, #fff); background: var(--accent, #2563eb); }\n.ds-primary:hover { background: var(--accent-hover, #1d4ed8); }"
     },
     {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Outlined action for an adjacent destination such as GitHub.",
-      "html": "<a class=\"ds-secondary\" href=\"#github\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6m-8 0-6 6 6 6m6-14-4 16\"/></svg> View on GitHub</a>",
-      "css": ".ds-secondary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: .55rem;\n  min-height: 2.85rem;\n  box-sizing: border-box;\n  padding: .69rem 1.06rem;\n  border: 1px solid transparent;\n  border-radius: .55rem;\n  font: 650 .92rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n  text-decoration: none;\n  white-space: nowrap;\n  background: var(--elevated, #fff);\n  color: var(--ink, #131e33);\n  border: 1px solid var(--line, #dce3ee);\n}\n.ds-secondary:hover {\n  border-color: var(--accent-ink, #184ab8);\n}\n.ds-secondary:focus-visible {\n  outline: 2px solid var(--focus, #2459d7);\n  outline-offset: 4px;\n}"
+      "description": "Neutral action for a supporting destination.",
+      "html": "<a class=\"ds-button ds-secondary\" href=\"https://github.com/saefr-app/saefr-photos\">View on GitHub</a>",
+      "css": ".ds-button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .74rem 1.16rem; min-height: 3rem; border: 1px solid transparent; border-radius: .7rem; font-size: .93rem; font-weight: 650; white-space: nowrap; }\n.ds-button { box-sizing: border-box; font-family: var(--sans, 'Inter Variable', system-ui, sans-serif); line-height: 1.6; text-decoration: none; }\n.ds-button:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 4px; }\n.ds-secondary { color: var(--canvas, #fff); background: var(--ink, #0f172a); }\n.ds-secondary:hover { background: var(--muted, #475569); }\n:host-context([data-theme='dark']) .ds-secondary { color: var(--ink, #0f172a); background: var(--elevated, #fff); border-color: var(--line, #e2e8f0); }\n:host-context([data-theme='dark']) .ds-secondary:hover { background: var(--surface, #f5f7fb); border-color: var(--muted, #475569); }"
     },
     {
-      "name": "Icon control",
+      "name": "Navigation icon button",
       "kind": "button",
       "refersTo": "button-icon",
-      "description": "Bordered icon-only control used to open the mobile navigation.",
-      "html": "<button type=\"button\" class=\"ds-menu\" aria-label=\"Open navigation\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg></button>",
-      "css": ".ds-menu {\n  background: var(--elevated, #fff);\n  color: var(--ink, #131e33);\n  border: 1px solid var(--line, #dce3ee);\n  border-radius: .55rem;\n  min-width: 2.5rem;\n  min-height: 2.5rem;\n  display: inline-grid;\n  place-items: center;\n  cursor: pointer;\n}\n.ds-menu:focus-visible {\n  outline: 2px solid var(--focus, #2459d7);\n  outline-offset: 4px;\n}"
+      "description": "Bordered icon control that opens mobile navigation.",
+      "html": "<button class=\"ds-icon-button\" type=\"button\" aria-label=\"Open navigation\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg></button>",
+      "css": ".ds-icon-button { border: 1px solid var(--line, #e2e8f0); background: var(--elevated, #fff); border-radius: .65rem; width: 2.55rem; height: 2.55rem; display: inline-grid; place-items: center; }\n.ds-icon-button { box-sizing: border-box; cursor: pointer; color: var(--ink, #0f172a); }\n.ds-icon-button:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 4px; }"
     },
     {
-      "name": "Theme selector",
-      "kind": "input",
-      "refersTo": "theme-selector",
-      "description": "Native selector for Auto, Light, and Dark.",
-      "html": "<label class=\"ds-theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M12 17v4m-4 0h8\"/></svg><select aria-label=\"Color theme\"><option>Auto</option><option>Light</option><option>Dark</option></select></label>",
-      "css": ".ds-theme {\n  display: inline-flex;\n  align-items: center;\n  gap: .25rem;\n  padding: .15rem .4rem;\n  color: var(--muted, #4a596f);\n  border: 1px solid var(--line, #dce3ee);\n  border-radius: .5rem;\n}\n.ds-theme select {\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: .82rem var(--sans, 'Inter Variable', system-ui, sans-serif);\n  min-height: 2rem;\n  cursor: pointer;\n}\n.ds-theme option {\n  background: var(--elevated, #fff);\n  color: var(--ink, #131e33);\n}\n.ds-theme select:focus-visible {\n  outline: 2px solid var(--focus, #2459d7);\n  outline-offset: 4px;\n}"
+      "name": "Theme button",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Shared moon and sun button for switching between light and dark themes.",
+      "html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-label=\"Switch color theme\"><svg class=\"ds-theme-moon\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.003.803.401\"/></svg><svg class=\"ds-theme-sun\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42\"/></svg></button>",
+      "css": ".ds-theme-toggle {\n    width: 2.55rem;\n    height: 2.55rem;\n    display: inline-grid;\n    place-items: center;\n    flex: none;\n    cursor: pointer;\n    background: var(--elevated, #fff);\n    color: var(--ink, #0f172a);\n    border: 1px solid var(--line, #e2e8f0);\n    border-radius: .65rem;\n  }\n  .ds-theme-toggle:hover { background: var(--surface, #f5f7fb); color: var(--accent-ink, #1d4ed8); }\n  .ds-theme-toggle:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 3px; }\n  .ds-theme-sun, :host-context([data-theme='dark']) .ds-theme-moon { display: none; }\n  :host-context([data-theme='dark']) .ds-theme-sun { display: block; }"
     },
     {
       "name": "Navigation links",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Desktop links with an Accent Ink current-page state.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#docs\">Docs</a><a href=\"#roadmap\" aria-current=\"page\">Roadmap</a><a href=\"#github\">GitHub</a></nav>",
-      "css": ".ds-nav {\n  display: flex;\n  align-items: center;\n  gap: 1.65rem;\n}\n.ds-nav a {\n  padding: .5rem 0;\n  color: var(--muted, #4a596f);\n  font: 600 .9rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n  text-decoration: none;\n}\n.ds-nav a:hover,.ds-nav [aria-current=\"page\"] {\n  color: var(--accent-ink, #184ab8);\n}\n.ds-nav a:focus-visible {\n  outline: 2px solid var(--focus, #2459d7);\n  outline-offset: 4px;\n}"
+      "description": "Centered desktop links using blue for hover and current-page state.",
+      "html": "<nav class=\"ds-desktop-nav\" aria-label=\"Main navigation\"><a href=\"/#features\">Features</a><a href=\"/photos/roadmap/\" aria-current=\"page\">Roadmap</a><a href=\"/help/\">Help</a><a href=\"https://github.com/saefr-app/saefr-photos\">GitHub</a></nav>",
+      "css": ".ds-desktop-nav { gap: clamp(1rem, 2.5vw, 2.25rem); }\n.ds-desktop-nav a { padding-block: .6rem; font-size: .92rem; font-weight: 570; color: var(--muted, #475569); }\n.ds-desktop-nav { display: flex; align-items: center; font-family: var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-desktop-nav a { text-decoration: none; }\n.ds-desktop-nav a:hover, .ds-desktop-nav a[aria-current='page'] { color: var(--accent-ink, #1d4ed8); }\n.ds-desktop-nav a:focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 4px; }"
     },
     {
       "name": "Documentation search field",
       "kind": "input",
       "refersTo": "docs-search-field",
-      "description": "Starlight search input with an accent focus border.",
+      "description": "Fumadocs search input with an accent focus border.",
       "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg><input type=\"search\" aria-label=\"Search documentation\" placeholder=\"Search\"></label>",
-      "css": ".ds-search {\n  position: relative;\n  display: block;\n  width: min(24rem,100%);\n  color: var(--sl-color-gray-1, #131e33);\n}\n.ds-search svg {\n  position: absolute;\n  inset: 50% auto auto 14px;\n  transform: translateY(-50%);\n  pointer-events: none;\n}\n.ds-search input {\n  width: 100%;\n  height: 51.2px;\n  padding: 0 56px 0 43.2px;\n  appearance: none;\n  box-sizing: border-box;\n  background: var(--sl-color-black, #fff);\n  color: var(--sl-color-white, #131e33);\n  border: 1px solid var(--sl-color-gray-5, hsl(224, 6%, 77%));\n  border-radius: 8px;\n  font: 400 16.8px var(--sans, 'Inter Variable', system-ui, sans-serif);\n}\n.ds-search input::placeholder {\n  color: var(--sl-color-gray-3, hsl(224, 7%, 36%));\n  opacity: 1;\n}\n.ds-search input:focus {\n  border-color: var(--accent, #2459d7);\n}"
+      "css": ".ds-search {\n  position: relative;\n  display: block;\n  width: min(24rem,100%);\n  color: var(--sl-color-gray-1, #0f172a);\n}\n.ds-search svg {\n  position: absolute;\n  inset: 50% auto auto 14px;\n  transform: translateY(-50%);\n  pointer-events: none;\n}\n.ds-search input {\n  width: 100%;\n  height: 51.2px;\n  padding: 0 56px 0 43.2px;\n  appearance: none;\n  box-sizing: border-box;\n  background: var(--sl-color-black, #fff);\n  color: var(--sl-color-white, #0f172a);\n  border: 1px solid var(--sl-color-gray-5, hsl(224, 6%, 77%));\n  border-radius: 8px;\n  font: 400 16.8px var(--sans, 'Inter Variable', system-ui, sans-serif);\n}\n.ds-search input::placeholder {\n  color: var(--sl-color-gray-3, hsl(224, 7%, 36%));\n  opacity: 1;\n}\n.ds-search input:focus {\n  border-color: var(--accent, #2563eb);\n}"
     },
     {
-      "name": "Alpha release marker",
+      "name": "Release pill",
       "kind": "chip",
       "refersTo": "release-pill",
-      "description": "Amber monospace version marker with a status dot.",
+      "description": "Blue pill with the current release version.",
       "html": "<span class=\"ds-release\"><i aria-hidden=\"true\"></i>v0.1.0-alpha</span>",
-      "css": ".ds-release {\n  display: inline-flex;\n  align-items: center;\n  gap: .45rem;\n  padding: .25rem .56rem;\n  border-radius: 99px;\n  background: var(--amber-soft, #fff1d6);\n  color: var(--amber, #875209);\n  font: 600 .76rem/1.45 var(--mono, 'JetBrains Mono Variable', ui-monospace, monospace);\n  white-space: nowrap;\n}\n.ds-release i {\n  width: .4rem;\n  height: .4rem;\n  border-radius: 50%;\n  background: currentColor;\n}"
+      "css": ".ds-release { display: inline-flex; align-items: center; gap: .43rem; padding: .28rem .65rem; width: fit-content; border-radius: 99px; background: var(--accent-soft, #eff6ff); color: var(--accent-ink, #1d4ed8); font: 650 .78rem/1.45 var(--sans, 'Inter Variable', system-ui, sans-serif); white-space: nowrap; }\n.ds-release i { width: .38rem; height: .38rem; border-radius: 50%; background: currentColor; }"
     },
     {
-      "name": "Upload sequence and failure branch",
+      "name": "Product preview",
       "kind": "custom",
-      "refersTo": "upload-failure",
-      "description": "Ordered upload steps with a tinted branch from drive verification.",
-      "html": "<div class=\"ds-flow-preview\"><figure class=\"ds-upload-flow\"><ol aria-label=\"Upload steps\"><li><div class=\"ds-flow-symbol\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z\"/><path d=\"M14 2v6h6M4 18l4-4 4 4 3-3 5 5\"/><circle cx=\"10\" cy=\"10\" r=\"1\"/></svg><svg class=\"ds-flow-arrow\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></div><h3>Submit the photo</h3><p>The SvelteKit gallery sends the image to the API.</p></li><li><div class=\"ds-flow-symbol\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-3-11 2 2 4-4\"/></svg><svg class=\"ds-flow-arrow\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></div><h3>Verify the drive</h3><p>The NestJS API checks the ext4 volume and its binding markers.</p><div class=\"ds-flow-stop\"><strong>If verification fails</strong><span>The upload stops before writing media or recording the asset.</span></div></li><li><div class=\"ds-flow-symbol\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\"/><path d=\"M6 18h.01M10 18h.01M4.9 4.8 2 14h20l-2.9-9.2A2 2 0 0 0 17.2 3H6.8a2 2 0 0 0-1.9 1.8Z\"/></svg><svg class=\"ds-flow-arrow\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></div><h3>Save the media</h3><p>The API writes the original and thumbnail to the verified drive.</p></li><li><div class=\"ds-flow-symbol\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0\"/></svg></div><h3>Record the asset</h3><p>PostgreSQL stores the photo’s metadata after the media write succeeds.</p></li></ol></figure></div>",
-      "css": ".ds-flow-preview {\n  container-type: inline-size;\n  color: var(--ink, #131e33);\n  font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n}\n.ds-upload-flow, .ds-upload-flow ol, .ds-upload-flow p, .ds-upload-flow h3 { margin: 0; }\n.ds-upload-flow h3 { font-size: 1.12rem; line-height: 1.13; letter-spacing: -.035em; }\n.ds-upload-flow li > p { color: var(--muted, #4a596f); }\n.ds-upload-flow {\n  margin-top: 2rem;\n}\n\n.ds-upload-flow ol {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: clamp(.8rem, 2.5vw, 1.8rem);\n  padding: 0;\n  list-style: none;\n}\n\n.ds-flow-symbol {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  color: var(--accent-ink, #184ab8);\n  position: relative;\n  margin-bottom: .75rem;\n  padding-bottom: .7rem;\n  border-bottom: 1px solid var(--line, #dce3ee);\n}\n\n.ds-flow-arrow {\n  position: absolute;\n  right: 0;\n  bottom: -9px;\n  background: var(--canvas, #f9fafc);\n}\n\n.ds-upload-flow li > p {\n  font-size: .93rem;\n  margin-top: .35rem;\n}\n\n.ds-flow-stop {\n  position: relative;\n  display: grid;\n  gap: .25rem;\n  margin-top: 1.2rem;\n  border: 1px solid var(--red, #a53c3a);\n  border-radius: .5rem;\n  background: var(--red-soft, #ffebea);\n  color: var(--red, #a53c3a);\n  font-size: .83rem;\n  padding: .58rem .7rem;\n}\n\n.ds-flow-stop::before {\n  content: '';\n  position: absolute;\n  inset: -.8rem auto auto .85rem;\n  height: .8rem;\n  border-left: 1px dashed var(--red, #a53c3a);\n}\n@container (max-width: 600px) {\n  .ds-upload-flow ol { grid-template-columns: 1fr; gap: 1.3rem; }\n  .ds-upload-flow ol > li { padding-left: 2.12rem; position: relative; }\n  .ds-flow-symbol { position: absolute; inset: 0 auto 0 0; margin: 0; padding: 0; border: 0; align-items: start; }\n  .ds-flow-arrow { display: none; }\n  .ds-flow-stop { max-width: 24rem; }\n}"
+      "refersTo": "product-preview",
+      "description": "Browser frame with the CSS fallback for account administration and an illustrative caption.",
+      "html": "<figure class=\"ds-product-preview\">\n  <div class=\"ds-preview-frame\" aria-hidden=\"true\">\n    <div class=\"ds-preview-chrome\"><i></i><i></i><i></i><span>Account administration</span><small>Illustrative preview</small></div>\n    <div class=\"ds-preview-viewport\"><div class=\"ds-preview-app\">\n      <aside class=\"ds-preview-sidebar\">\n        <div class=\"ds-preview-brand\">Saefr Photos</div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg><span>Photos</span></div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18m-16 0 1 14h12l1-14m-9 4v6m4-6v6m-6-10V3h8v3\"/></svg><span>Trash</span></div>\n        <div class=\"ds-preview-nav ds-selected\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg><span>Settings</span></div>\n      </aside>\n      <div class=\"ds-preview-content\"><div class=\"ds-preview-toolbar\"><b>User management</b><span class=\"ds-preview-action\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg> Add user</span></div><ul class=\"ds-preview-list\"><li><span class=\"ds-preview-avatar\">A</span><span>Alex<small>Administrator</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">M</span><span>Morgan<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">J</span><span>Jamie<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li></ul></div>\n    </div></div>\n  </div>\n  <figcaption>Illustrative product preview</figcaption>\n</figure>",
+      "css": ".ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13), 0 2px 9px rgb(15 23 42 / .07)); }\n.ds-preview-viewport { display: grid; }\n.ds-preview-app { display: grid; grid-template-columns: 24% minmax(0, 1fr); aspect-ratio: 16 / 10; font-size: .78rem; line-height: 1.35; min-width: 0; }\n.ds-preview-sidebar { min-width: 0; background: var(--surface, #f5f7fb); border-right: 1px solid var(--line, #e2e8f0); padding: .78rem .56rem; }\n.ds-preview-brand { display: flex; gap: .38rem; align-items: center; font-size: .69rem; font-weight: 720; margin: 0 0 .75rem; white-space: nowrap; }\n.ds-preview-nav { min-height: 1.85rem; display: flex; align-items: center; gap: .4rem; color: var(--muted, #475569); font-size: .68rem; font-weight: 550; padding: .35rem .4rem; border-radius: .32rem; }\n.ds-preview-nav.ds-selected { color: var(--accent-ink, #1d4ed8); background: var(--accent-soft, #eff6ff); }\n.ds-preview-content { min-height: 0; min-width: 0; padding: clamp(.6rem, 2vw, 1.3rem); overflow: hidden; }\n.ds-preview-toolbar { min-height: 1.8rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }\n.ds-preview-toolbar b { font-size: clamp(.9rem, 1.7vw, 1.15rem); letter-spacing: -.025em; }\n.ds-preview-action { display: flex; align-items: center; gap: .3rem; white-space: nowrap; padding: .36rem .5rem; background: var(--accent, #2563eb); color: var(--on-accent, #fff); border-radius: .32rem; font-size: .63rem; font-weight: 680; }\n.ds-product-preview figcaption { font-size: .76rem; color: var(--muted, #475569); margin-top: .75rem; }\n.ds-preview-list { display: grid; list-style: none; padding: 0; margin-top: .62rem; }\n.ds-preview-list li { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .48rem; align-items: center; border-bottom: 1px solid var(--line, #e2e8f0); padding: .44rem 0; font-size: .73rem; font-weight: 620; }\n.ds-preview-list small { display: block; color: var(--muted, #475569); font-size: .62rem; font-weight: 510; }\n.ds-preview-list li img { width: 1.95rem; height: 1.95rem; object-fit: cover; border-radius: .27rem; }\n.ds-preview-list li > svg { color: var(--accent-ink, #1d4ed8); }\n.ds-preview-avatar { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; background: var(--accent-soft, #eff6ff); color: var(--accent-ink, #1d4ed8); border-radius: 50%; font-size: .75rem; }\n.ds-product-preview { margin: 0; max-width: 37rem; color: var(--ink, #0f172a); font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-preview-list { margin-bottom: 0; }\n.ds-preview-app, .ds-preview-app * { box-sizing: border-box; }\n@media (max-width: 510px) {\n  .ds-preview-app { grid-template-columns: 13% minmax(0, 1fr); }\n  .ds-preview-sidebar { padding: .48rem .24rem; }\n  .ds-preview-brand { overflow: hidden; color: transparent; }\n  .ds-preview-nav { justify-content: center; padding-inline: 0; }\n  .ds-preview-nav span { display: none; }\n}\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n@media (max-width: 510px) {\n  .ds-preview-chrome > small { font-size: .59rem; }\n}"
     },
     {
-      "name": "Gallery preview",
+      "name": "Archive photo board",
       "kind": "custom",
-      "refersTo": "gallery-frame",
-      "description": "Labeled browser frame with a 16:10 gallery wireframe.",
-      "html": "<figure class=\"ds-gallery\"><div class=\"ds-frame\"><div class=\"ds-browser\" aria-hidden=\"true\"><div class=\"ds-dots\"><i></i><i></i><i></i></div><span><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V6a5 5 0 0 1 10 0v5m-5 4v3\"/></svg> localhost:5173/photos</span></div><div class=\"ds-mock\" aria-hidden=\"true\"><aside class=\"ds-sidebar\"><strong>Saefr Photos</strong><div class=\"ds-selected\">Photos</div><div>Trash</div><div>Settings</div></aside><div class=\"ds-gallery-main\"><div class=\"ds-toolbar\"><b>Photos</b><span>Upload</span></div><div class=\"ds-tiles\"><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg></div></div></div></div></div><figcaption><span>Gallery wireframe</span><span>Hero Alpha</span></figcaption></figure>",
-      "css": ".ds-gallery {\n  margin: 0;\n  font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n  max-width: 37rem;\n}\n.ds-frame {\n  background: var(--elevated, #fff);\n  color: var(--ink, #131e33);\n  border: 1px solid var(--line, #dce3ee);\n  overflow: hidden;\n  border-radius: .9rem;\n}\n.ds-browser {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  min-height: 2.5rem;\n  background: var(--surface, #f0f4fa);\n  border-bottom: 1px solid var(--line, #dce3ee);\n}\n.ds-dots {\n  display: flex;\n  gap: .28rem;\n  margin-left: .75rem;\n}\n.ds-dots i {\n  width: .4rem;\n  height: .4rem;\n  border-radius: 50%;\n  background: var(--muted, #4a596f);\n  opacity: .42;\n}\n.ds-browser span {\n  display: flex;\n  align-items: center;\n  gap: .35rem;\n  padding: .16rem .5rem;\n  border-radius: .3rem;\n  background: var(--canvas, #f9fafc);\n  color: var(--muted, #4a596f);\n  font: .65rem var(--mono, 'JetBrains Mono Variable', ui-monospace, monospace);\n}\n.ds-mock {\n  display: grid;\n  grid-template-columns: 26% minmax(0,1fr);\n  aspect-ratio: 16/10;\n}\n.ds-sidebar {\n  min-width: 0;\n  padding: .85rem .55rem;\n  background: var(--surface, #f0f4fa);\n  color: var(--muted, #4a596f);\n  border-right: 1px solid var(--line, #dce3ee);\n  font-size: .65rem;\n}\n.ds-sidebar strong {\n  color: var(--ink, #131e33);\n  display: block;\n  margin-bottom: .65rem;\n}\n.ds-sidebar div {\n  padding: .25rem .35rem;\n}\n.ds-sidebar .ds-selected {\n  background: var(--accent-soft, #e8efff);\n  color: var(--accent-ink, #184ab8);\n  border-radius: .35rem;\n}\n.ds-gallery-main {\n  display: grid;\n  grid-template-rows: auto minmax(0,1fr);\n  min-height: 0;\n  padding: .75rem;\n  gap: .7rem;\n}\n.ds-toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  line-height: 1.2;\n}\n.ds-toolbar span {\n  padding: .32rem .54rem;\n  background: var(--accent, #2459d7);\n  color: #fff;\n  border-radius: .3rem;\n  font-size: .65rem;\n}\n.ds-tiles {\n  display: grid;\n  grid-template-columns: repeat(3,minmax(0,1fr));\n  grid-template-rows: 1fr .9fr;\n  gap: .4rem;\n}\n.ds-tiles div {\n  display: grid;\n  place-items: center;\n  min-width: 0;\n  background: var(--surface, #f0f4fa);\n  border: 1px solid var(--line, #dce3ee);\n  border-radius: .3rem;\n  color: var(--muted, #4a596f);\n}\n.ds-tiles div:nth-child(3n+1) {\n  background: color-mix(in srgb,var(--accent-soft, #e8efff) 88%,var(--surface, #f0f4fa));\n}\n.ds-tiles div:nth-child(2),.ds-tiles div:nth-child(6) {\n  background: color-mix(in srgb,var(--accent-soft, #e8efff) 48%,var(--surface, #f0f4fa));\n}\n.ds-tiles svg {\n  opacity: .7;\n  width: clamp(1rem,3vw,1.6rem);\n}\n.ds-gallery figcaption {\n  display: flex;\n  justify-content: space-between;\n  gap: 1rem;\n  margin-top: .65rem;\n  color: var(--muted, #4a596f);\n  font-size: .74rem;\n}"
+      "refersTo": "archive-board",
+      "description": "Three overlapping sample prints on the theme-specific library board.",
+      "html": "<figure class=\"ds-archive-stage\"><div class=\"ds-archive-board\" aria-hidden=\"true\"><div class=\"ds-archive-board-label\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg> Photo library</div><div class=\"ds-archive-print ds-print-family\"><img src=\"/previews/family-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></div><div class=\"ds-archive-print ds-print-dog\"><img src=\"/previews/dog-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></div><div class=\"ds-archive-print ds-print-table\"><img src=\"/previews/table-small.webp\" width=\"240\" height=\"240\" alt=\"\" loading=\"lazy\"></div><div class=\"ds-archive-library-label\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"13\" width=\"20\" height=\"8\" rx=\"2\"/><path d=\"m2 13 4-9h12l4 9M6 17h.01m4 0h.01\"/></svg> On your own server</div></div><figcaption>Illustrative library · Sample photos</figcaption></figure>",
+      "css": ".ds-archive-stage {\n  --board: #e5edff;\n  --board-line: #c5d7fa;\n  --print: #fff;\n  --print-ink: #16356a;\n  min-width: 0;\n}\n\n:host-context([data-theme='dark']) .ds-archive-stage {\n  --board: #181c26;\n  --board-line: #2b3851;\n  --print: #282b31;\n  --print-ink: #d9e6ff;\n}\n\n.ds-archive-board {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  min-width: 0;\n  aspect-ratio: 1.31;\n  background: var(--board);\n  border-radius: clamp(1.2rem, 4vw, 2.5rem);\n}\n\n.ds-archive-board::before, .ds-archive-board::after {\n  content: '';\n  position: absolute;\n  z-index: -1;\n  inset: 10% -26% -35% 14%;\n  border: 1px solid var(--board-line);\n  border-radius: 50%;\n  pointer-events: none;\n}\n\n.ds-archive-board::after { inset: 4% -32% -43% 8%; }\n.ds-archive-board-label, .ds-archive-library-label { display: flex; align-items: center; position: absolute; gap: .4rem; color: var(--print-ink); font-size: .75rem; font-weight: 680; }\n.ds-archive-board-label { top: 5.6%; left: 7%; }\n.ds-archive-library-label { right: 6.5%; bottom: 6%; }\n.ds-archive-print { position: absolute; background: var(--print); padding: clamp(.24rem, .65vw, .55rem); border-radius: .7rem; box-shadow: 0 10px 26px rgb(13 22 42 / .2); }\n.ds-archive-print img { width: 100%; height: 100%; object-fit: cover; border-radius: .37rem; }\n.ds-print-family { inset: 13.3% 25% 12% 6.5%; transform: rotate(-3deg); }\n.ds-print-family img { object-position: center 43%; }\n.ds-print-dog { inset: 16.5% 5.9% 36% 66%; transform: rotate(7deg); }\n.ds-print-table { inset: 64% 27.5% 5.5% 46%; transform: rotate(-6deg); }\n.ds-archive-capture { width: 100%; height: auto; border-radius: 1rem; box-shadow: var(--preview-shadow); }\n.ds-archive-stage figcaption { color: var(--muted, #475569); margin-top: .66rem; text-align: right; font-size: .75rem; }\n.ds-archive-stage { margin: 0; max-width: 42rem; font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-archive-print { box-sizing: border-box; }\n.ds-archive-print img { display: block; }\n@media (max-width: 650px) {\n  .ds-archive-library-label { display: none; }\n  .ds-archive-board-label { font-size: .64rem; }\n}"
     },
     {
-      "name": "Storage simulation",
-      "kind": "custom",
-      "refersTo": "storage-simulation",
-      "description": "Dark drive-state panel with native radios, a configured volume diagram, and a labeled write outcome.",
-      "html": "<div class=\"ds-storage-preview\"><div class=\"ds-storage-demo\" id=\"storage\">\n  <div class=\"ds-demo-header\">\n    <h2><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\"/><path d=\"M6 18h.01M10 18h.01M4.9 4.8 2 14h20l-2.9-9.2A2 2 0 0 0 17.2 3H6.8a2 2 0 0 0-1.9 1.8Z\"/></svg> Storage write simulation</h2>\n    <span class=\"ds-demo-file\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z\"/><path d=\"M14 2v6h6M4 18l4-4 4 4 3-3 5 5\"/><circle cx=\"10\" cy=\"10\" r=\"1\"/></svg> photo.jpg</span>\n  </div>\n  <fieldset>\n    <legend class=\"ds-sr-only\">Drive connection</legend>\n    <input type=\"radio\" name=\"storage-state\" id=\"ds-drive-mounted\" checked />\n    <input type=\"radio\" name=\"storage-state\" id=\"ds-drive-missing\" />\n    <div class=\"ds-demo-controls\">\n      <p>Choose a drive state</p>\n      <div class=\"ds-demo-tabs\">\n        <label for=\"ds-drive-mounted\"><span class=\"ds-demo-radio\" aria-hidden=\"true\"></span> Drive mounted</label>\n        <label for=\"ds-drive-missing\"><span class=\"ds-demo-radio\" aria-hidden=\"true\"></span> Drive missing</label>\n      </div>\n    </div>\n    <div class=\"ds-demo-volume\" aria-hidden=\"true\">\n      <svg class=\"ds-volume-drawing\" viewBox=\"0 0 260 114\" fill=\"none\">\n        <path class=\"ds-volume-wiring\" d=\"M0 57h50l16-16h18m92 0h18l16 16h50M46 71h14l10-10h14m92 0h14l10 10h14M83 89H69l-8 8H43m134-8h14l8 8h18\" />\n        <path class=\"ds-volume-wiring\" d=\"M54 26h12l11 11h7m92 0h7l11-11h12\" />\n        <circle cx=\"43\" cy=\"97\" r=\"2.5\" class=\"ds-volume-terminal\" />\n        <circle cx=\"217\" cy=\"97\" r=\"2.5\" class=\"ds-volume-terminal\" />\n        <circle cx=\"54\" cy=\"26\" r=\"2.5\" class=\"ds-volume-terminal\" />\n        <circle cx=\"206\" cy=\"26\" r=\"2.5\" class=\"ds-volume-terminal\" />\n        <rect class=\"ds-volume-shell\" x=\"84\" y=\"12\" width=\"92\" height=\"90\" rx=\"9\" />\n        <rect class=\"ds-volume-inset\" x=\"93\" y=\"21\" width=\"74\" height=\"72\" rx=\"5\" />\n        <circle class=\"ds-volume-platter\" cx=\"126\" cy=\"51\" r=\"19\" />\n        <circle class=\"ds-volume-wiring\" cx=\"126\" cy=\"51\" r=\"11\" />\n        <circle class=\"ds-volume-terminal\" cx=\"126\" cy=\"51\" r=\"3\" />\n        <path class=\"ds-volume-arm\" d=\"m151 76-12-19-9-3m16 23h10m-54 5h21\" />\n        <path class=\"ds-volume-signal\" d=\"M0 57h50l16-16h18\" pathLength=\"100\" />\n        <path class=\"ds-volume-signal ds-outgoing\" d=\"M176 41h18l16 16h50\" pathLength=\"100\" />\n      </svg>\n      <span>Configured volume</span>\n      <code>linux-ext4-v1</code>\n    </div>\n    <div class=\"ds-demo-result\">\n      <div class=\"ds-demo-state ds-mounted\">\n        <span class=\"ds-demo-status\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg> Write allowed</span>\n        <p>Saefr verifies the volume and accepts the upload.</p>\n      </div>\n      <div class=\"ds-demo-state ds-missing\">\n        <span class=\"ds-demo-status\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm0-14v4m0 4h.01\"/></svg> Write blocked</span>\n        <p>Volume verification fails. Saefr stops before writing the file.</p>\n      </div>\n    </div>\n  </fieldset>\n  <a class=\"ds-demo-trace\" href=\"#upload-flow\">Follow the upload through the system <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m7 7 10 10M17 7v10H7\"/></svg></a>\n</div></div>",
-      "css": ".ds-storage-preview {\n  container-type: inline-size;\n  font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif);\n}\n.ds-storage-demo, .ds-storage-demo * { box-sizing: border-box; }\n.ds-storage-demo h2, .ds-storage-demo p { margin: 0; }\n.ds-storage-demo a { text-decoration: none; }\n.ds-storage-demo svg { flex: none; }\n.ds-sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }\n.ds-demo-trace:hover { text-decoration: underline; text-underline-offset: .23em; }\n.ds-demo-trace:focus-visible { outline: 2px solid var(--panel-accent); }\n.ds-storage-demo {\n  --panel-bg: #101d31;\n  --panel-bar: #142338;\n  --panel-ink: #f1f6ff;\n  --panel-muted: #b7c7df;\n  --panel-line: #344762;\n  --panel-accent: #a7c7ff;\n  --panel-active: #233955;\n  --panel-ok: #9be6ca;\n  --panel-stop: #ffbbb1;\n  --signal: var(--panel-ok);\n  color-scheme: dark;\n  color: var(--panel-ink);\n  background: var(--panel-bg);\n  border: 1px solid var(--panel-line);\n  border-radius: .95rem;\n  overflow: clip;\n}\n\n.ds-storage-demo:has(#ds-drive-missing:checked) {\n  --signal: var(--panel-stop);\n}\n\n.ds-demo-header,\n.ds-demo-trace {\n  padding-inline: clamp(.9rem, 2.6vw, 1.8rem);\n  background: var(--panel-bar);\n  min-height: 3rem;\n}\n\n.ds-demo-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: .6rem;\n  border-bottom: 1px solid var(--panel-line);\n}\n\n.ds-demo-header h2,\n.ds-demo-file,\n.ds-demo-trace {\n  display: flex;\n  align-items: center;\n  gap: .5rem;\n}\n\n.ds-demo-header h2 {\n  font-size: .95rem;\n  font-weight: 670;\n  letter-spacing: -.015em;\n}\n\n.ds-demo-header h2 svg {\n  color: var(--panel-accent);\n}\n\n.ds-demo-file {\n  color: var(--panel-muted);\n  font: .73rem var(--mono, 'JetBrains Mono Variable', ui-monospace, monospace);\n}\n\n.ds-storage-demo fieldset {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);\n  align-items: stretch;\n  border: 0;\n  margin: 0;\n  padding: 0;\n  min-inline-size: 0;\n}\n\n.ds-storage-demo input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  opacity: 0;\n}\n\n.ds-demo-controls,\n.ds-demo-result {\n  align-self: center;\n  padding: clamp(1rem, 2.6vw, 1.8rem);\n}\n\n.ds-demo-controls p,\n.ds-demo-volume span {\n  color: var(--panel-muted);\n  font-size: .84rem;\n  font-weight: 570;\n}\n\n.ds-demo-tabs {\n  display: grid;\n  gap: .45rem;\n  margin-top: .7rem;\n}\n\n.ds-demo-tabs label {\n  display: flex;\n  align-items: center;\n  gap: .6rem;\n  min-height: 2.75rem;\n  padding: .4rem .65rem;\n  border: 1px solid var(--panel-line);\n  border-radius: .44rem;\n  font-size: .86rem;\n  font-weight: 620;\n  cursor: pointer;\n}\n\n.ds-demo-tabs label:hover {\n  border-color: var(--panel-accent);\n}\n\n.ds-demo-radio {\n  display: grid;\n  flex: none;\n  width: .88rem;\n  height: .88rem;\n  place-items: center;\n  border: 1px solid var(--panel-muted);\n  border-radius: 50%;\n}\n\n.ds-demo-radio::after {\n  content: '';\n  width: .37rem;\n  height: .37rem;\n  background: var(--signal);\n  border-radius: 50%;\n  visibility: hidden;\n}\n\n#ds-drive-mounted:checked ~ .ds-demo-controls [for='ds-drive-mounted'],\n#ds-drive-missing:checked ~ .ds-demo-controls [for='ds-drive-missing'] {\n  background: var(--panel-active);\n  border-color: var(--signal);\n}\n\n#ds-drive-mounted:checked ~ .ds-demo-controls [for='ds-drive-mounted'] .ds-demo-radio::after,\n#ds-drive-missing:checked ~ .ds-demo-controls [for='ds-drive-missing'] .ds-demo-radio::after {\n  visibility: visible;\n}\n\n#ds-drive-mounted:focus-visible ~ .ds-demo-controls [for='ds-drive-mounted'],\n#ds-drive-missing:focus-visible ~ .ds-demo-controls [for='ds-drive-missing'] {\n  outline: 2px solid var(--panel-accent);\n  outline-offset: 3px;\n}\n\n.ds-demo-volume {\n  display: grid;\n  align-content: center;\n  justify-items: center;\n  gap: .14rem;\n  min-width: 0;\n  padding: 1rem .6rem 1.25rem;\n  border-inline: 1px solid var(--panel-line);\n  background: var(--panel-bar);\n}\n\n.ds-volume-drawing {\n  width: min(100%, 17.5rem);\n  margin-bottom: .1rem;\n}\n\n.ds-volume-shell,\n.ds-volume-inset,\n.ds-volume-platter {\n  fill: var(--panel-bg);\n  stroke: var(--panel-accent);\n}\n\n.ds-volume-inset { fill: var(--panel-bar); stroke: var(--panel-line); }\n.ds-volume-platter { stroke-opacity: .75; }\n.ds-volume-wiring { stroke: #7794bb; stroke-width: 1; }\n.ds-volume-terminal { fill: #7794bb; }\n.ds-volume-arm { stroke: var(--panel-accent); stroke-linecap: round; stroke-width: 1.5; }\n.ds-volume-signal { stroke: var(--signal); stroke-width: 2; stroke-dasharray: 100; }\n\n#ds-drive-missing:checked ~ .ds-demo-volume .ds-outgoing {\n  visibility: hidden;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  #ds-drive-mounted:checked ~ .ds-demo-volume .ds-volume-signal {\n    animation: ds-trace-volume .62s cubic-bezier(.18, .8, .22, 1) both;\n  }\n  @keyframes ds-trace-volume {\n    from { stroke-dashoffset: 100; }\n    to { stroke-dashoffset: 0; }\n  }\n}\n\n.ds-demo-volume code {\n  color: var(--panel-accent);\n  font: .72rem var(--mono, 'JetBrains Mono Variable', ui-monospace, monospace);\n}\n\n.ds-demo-state { display: none; }\n#ds-drive-mounted:checked ~ .ds-demo-result .ds-mounted,\n#ds-drive-missing:checked ~ .ds-demo-result .ds-missing { display: block; }\n\n.ds-demo-status {\n  display: flex;\n  align-items: center;\n  gap: .52rem;\n  color: var(--signal);\n  font-size: clamp(1rem, 2vw, 1.46rem);\n  font-weight: 720;\n  letter-spacing: -.03em;\n  line-height: 1.2;\n}\n\n.ds-demo-state p {\n  margin-top: .55rem;\n  color: var(--panel-muted);\n  font-size: .9rem;\n  max-width: 28ch;\n}\n\n.ds-demo-trace {\n  border-top: 1px solid var(--panel-line);\n  width: 100%;\n  justify-content: space-between;\n  color: var(--panel-accent);\n  font-size: .86rem;\n  font-weight: 640;\n}\n\n.ds-demo-trace:focus-visible {\n  outline-color: var(--panel-accent);\n  outline-offset: -4px;\n}\n\n@container (max-width: 600px) {\n  .ds-storage-demo fieldset {\n    grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);\n  }\n\n  .ds-demo-controls {\n    grid-column: 1 / -1;\n    padding: .8rem;\n    border-bottom: 1px solid var(--panel-line);\n  }\n\n  .ds-demo-tabs {\n    grid-template-columns: 1fr 1fr;\n    margin-top: .45rem;\n  }\n\n  .ds-demo-tabs label { padding-inline: .45rem; gap: .38rem; }\n  .ds-demo-volume { padding: .75rem .25rem; border-inline-start: 0; }\n  .ds-demo-result { padding: .6rem .8rem; }\n  .ds-demo-status { gap: .36rem; }\n  .ds-demo-status svg { width: 19px; }\n  .ds-demo-state p { line-height: 1.45; font-size: .84rem; }\n  .ds-demo-volume span { font-size: .74rem; }\n  .ds-demo-volume code { font-size: .68rem; }\n  .ds-demo-file { font-size: .66rem; }\n  .ds-demo-file svg { display: none; }\n}"
+      "name": "Privacy and storage feature",
+      "kind": "card",
+      "refersTo": "privacy-feature",
+      "description": "The cobalt section highlights account isolation and verified Linux storage.",
+      "html": "<article class=\"ds-privacy-feature\"><div class=\"ds-privacy-feature-copy\"><h3>Separate libraries. Verified storage.</h3><p>Give household members their own accounts and private libraries.</p><a class=\"ds-feature-link\" href=\"/photos/docs/security/\">Read about privacy and access</a></div><figure class=\"ds-product-preview\">\n  <div class=\"ds-preview-frame\" aria-hidden=\"true\">\n    <div class=\"ds-preview-chrome\"><i></i><i></i><i></i><span>Account administration</span><small>Illustrative preview</small></div>\n    <div class=\"ds-preview-viewport\"><div class=\"ds-preview-app\">\n      <aside class=\"ds-preview-sidebar\">\n        <div class=\"ds-preview-brand\">Saefr Photos</div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m21 15-5-5L5 21\"/></svg><span>Photos</span></div>\n        <div class=\"ds-preview-nav\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18m-16 0 1 14h12l1-14m-9 4v6m4-6v6m-6-10V3h8v3\"/></svg><span>Trash</span></div>\n        <div class=\"ds-preview-nav ds-selected\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg><span>Settings</span></div>\n      </aside>\n      <div class=\"ds-preview-content\"><div class=\"ds-preview-toolbar\"><b>User management</b><span class=\"ds-preview-action\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg> Add user</span></div><ul class=\"ds-preview-list\"><li><span class=\"ds-preview-avatar\">A</span><span>Alex<small>Administrator</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">M</span><span>Morgan<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li><li><span class=\"ds-preview-avatar\">J</span><span>Jamie<small>Member</small></span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h.01m8 0h.01m8 0h.01\"/></svg></li></ul></div>\n    </div></div>\n  </div>\n  <figcaption>Illustrative product preview</figcaption>\n</figure></article>",
+      "css": ".ds-privacy-feature {\n  display: grid;\n  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);\n  gap: clamp(1.25rem, 5vw, 4.5rem);\n  align-items: center;\n  padding: clamp(1.4rem, 4.7vw, 4.8rem);\n  background: #1645c5;\n  color: #fff;\n  border-radius: clamp(1.15rem, 3.6vw, 2rem);\n}\n\n.ds-privacy-feature-copy h3 { font-size: clamp(2.4rem, 4.8vw, 4.55rem); max-width: 11ch; }\n.ds-privacy-feature-copy p { margin-top: .92rem; max-width: 32ch; color: #ebf1ff; font-size: 1.05rem; }\n.ds-privacy-feature .ds-product-preview { color: var(--ink, #0f172a); }\n.ds-privacy-feature .ds-product-preview figcaption { color: #e2ebff; }\n.ds-feature-link { display: inline-flex; align-items: center; gap: .45rem; color: #fff; font-weight: 650; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .3em; }\n.ds-feature-link:focus-visible { outline-color: #fff; }\n.ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow); }\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n.ds-product-preview figcaption { font-size: .75rem; color: var(--muted, #475569); margin-top: .66rem; }\n.ds-privacy-feature { font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-privacy-feature h3 { margin: 0; line-height: 1.1; font-weight: 680; letter-spacing: -.04em; }\n.ds-privacy-feature figure { margin: 0; }\n.ds-privacy-feature .ds-preview-frame { box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13)); }\n.ds-feature-photo { width: 100%; aspect-ratio: 16/10; }\n.ds-feature-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.ds-feature-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }\n@media (max-width: 650px) {\n  .ds-privacy-feature { grid-template-columns: 1fr; gap: 1.5rem; }\n}\n.ds-product-preview { min-width: 0; position: relative; text-align: left; }\n.ds-preview-frame { overflow: hidden; border-radius: 1rem; background: var(--elevated, #fff); outline: 1px solid var(--line, #e2e8f0); box-shadow: var(--preview-shadow, 0 22px 65px rgb(30 64 175 / .13), 0 2px 9px rgb(15 23 42 / .07)); }\n.ds-preview-viewport { display: grid; }\n.ds-preview-app { display: grid; grid-template-columns: 24% minmax(0, 1fr); aspect-ratio: 16 / 10; font-size: .78rem; line-height: 1.35; min-width: 0; }\n.ds-preview-sidebar { min-width: 0; background: var(--surface, #f5f7fb); border-right: 1px solid var(--line, #e2e8f0); padding: .78rem .56rem; }\n.ds-preview-brand { display: flex; gap: .38rem; align-items: center; font-size: .69rem; font-weight: 720; margin: 0 0 .75rem; white-space: nowrap; }\n.ds-preview-nav { min-height: 1.85rem; display: flex; align-items: center; gap: .4rem; color: var(--muted, #475569); font-size: .68rem; font-weight: 550; padding: .35rem .4rem; border-radius: .32rem; }\n.ds-preview-nav.ds-selected { color: var(--accent-ink, #1d4ed8); background: var(--accent-soft, #eff6ff); }\n.ds-preview-content { min-height: 0; min-width: 0; padding: clamp(.6rem, 2vw, 1.3rem); overflow: hidden; }\n.ds-preview-toolbar { min-height: 1.8rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }\n.ds-preview-toolbar b { font-size: clamp(.9rem, 1.7vw, 1.15rem); letter-spacing: -.025em; }\n.ds-preview-action { display: flex; align-items: center; gap: .3rem; white-space: nowrap; padding: .36rem .5rem; background: var(--accent, #2563eb); color: var(--on-accent, #fff); border-radius: .32rem; font-size: .63rem; font-weight: 680; }\n.ds-product-preview figcaption { font-size: .76rem; color: var(--muted, #475569); margin-top: .75rem; }\n.ds-preview-list { display: grid; list-style: none; padding: 0; margin-top: .62rem; }\n.ds-preview-list li { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .48rem; align-items: center; border-bottom: 1px solid var(--line, #e2e8f0); padding: .44rem 0; font-size: .73rem; font-weight: 620; }\n.ds-preview-list small { display: block; color: var(--muted, #475569); font-size: .62rem; font-weight: 510; }\n.ds-preview-list li img { width: 1.95rem; height: 1.95rem; object-fit: cover; border-radius: .27rem; }\n.ds-preview-list li > svg { color: var(--accent-ink, #1d4ed8); }\n.ds-preview-avatar { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; background: var(--accent-soft, #eff6ff); color: var(--accent-ink, #1d4ed8); border-radius: 50%; font-size: .75rem; }\n.ds-product-preview { margin: 0; max-width: 37rem; color: var(--ink, #0f172a); font: 1rem/1.6 var(--sans, 'Inter Variable', system-ui, sans-serif); }\n.ds-preview-list { margin-bottom: 0; }\n.ds-preview-app, .ds-preview-app * { box-sizing: border-box; }\n@media (max-width: 510px) {\n  .ds-preview-app { grid-template-columns: 13% minmax(0, 1fr); }\n  .ds-preview-sidebar { padding: .48rem .24rem; }\n  .ds-preview-brand { overflow: hidden; color: transparent; }\n  .ds-preview-nav { justify-content: center; padding-inline: 0; }\n  .ds-preview-nav span { display: none; }\n}\n.ds-preview-chrome { min-height: 2.15rem; display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: .31rem; padding: .48rem .85rem; color: var(--muted, #475569); background: var(--surface, #f5f7fb); border-bottom: 1px solid var(--line, #e2e8f0); }\n.ds-preview-chrome i { width: .36rem; height: .36rem; background: var(--muted, #475569); border-radius: 50%; opacity: .45; }\n.ds-preview-chrome > span { font-size: .66rem; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }\n.ds-preview-chrome > small { font-size: .65rem; font-weight: 580; white-space: nowrap; }\n@media (max-width: 510px) {\n  .ds-preview-chrome > small { font-size: .59rem; }\n}"
     }
   ],
   "narrative": {
-    "northStar": "Cool-slate developer tool",
-    "overview": "Saefr Photos uses a cool-slate developer-tool palette, compact controls, and enough open space to read the page in sections. The dark drive-state simulation is the homepage’s opening demonstration. A labeled gallery wireframe and an upload sequence with a failure branch explain the rest of the workflow.\n\nMarketing and documentation share color roles, a type pairing, and a theme preference. Marketing uses generous section spacing and fluid headings. Documentation retains Starlight’s reading layout and navigation.",
+    "northStar": "Photos at home",
+    "overview": "Saefr Photos uses neutral surfaces and cobalt accents to introduce a self-hosted photo library. The homepage opens with a short headline alongside an asymmetrical board of overlapping sample photos. A cobalt privacy and storage panel leads into planned features and Linux setup.\n\nMarketing and documentation share the Saefr identity, fonts, palette, and theme button. Fumadocs provides guide search, side navigation, and a table of contents.",
     "keyCharacteristics": [
-      "Cool slate surfaces, cobalt actions, and subdued borders.",
-      "Inter for prose and navigation, with JetBrains Mono for technical labels and code.",
-      "A dark storage simulation with a labeled result for each drive state.",
-      "A labeled gallery wireframe, ruled workflow list, and branching upload sequence.",
-      "Light and dark palettes with matching semantic roles."
+      "White and neutral grey surfaces in light mode, with near-black and charcoal surfaces in dark mode.",
+      "Blue primary actions, selected states, links, and focus outlines.",
+      "An asymmetrical photo board alongside the opening message.",
+      "One cobalt privacy and storage panel with a labeled account preview.",
+      "Fumadocs navigation and search for product documentation."
     ],
     "rules": [
       {
-        "name": "The Status Rule",
-        "body": "Pair semantic color with a visible label and, for the storage simulation, a status icon.",
+        "name": "The Accent Rule",
+        "body": "Use blue for actions, selection, links, and brief emphasis. Reserve full-strength cobalt for the privacy feature.",
         "section": "colors"
       },
       {
-        "name": "The Technical Type Rule",
-        "body": "Use monospace for values a reader may recognize or copy, such as version strings, addresses, and commands.",
-        "section": "typography"
+        "name": "The Preview Depth Rule",
+        "body": "Use soft shadows for overlapping prints and standalone product frames. Use surface color and thin rules for supporting cards.",
+        "section": "elevation"
       },
       {
-        "name": "The Surface Rule",
-        "body": "Use the surface tone and a thin border to mark a section or container boundary.",
-        "section": "elevation"
+        "name": "The Capture Rule",
+        "body": "Label illustrative previews and distinguish them from authentic screenshots.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do use the shared light and dark semantic roles across marketing and documentation.",
-      "Do label wireframes and simulations where they appear.",
-      "Do retain a visible keyboard outline on controls and links."
+      "Do pair the privacy preview with a short explanation and a documentation link.",
+      "Do use Fumadocs search and link Help topics directly to the relevant guides.",
+      "Do keep the current photo-only Alpha distinct from planned features.",
+      "Do keep the shared theme button and keyboard focus visible in both themes."
     ],
     "donts": [
-      "Don't use red, green, or amber as a replacement for a written status.",
-      "Don't present placeholders as captured product screens."
+      "Don't present a CSS-built example or its sample photos as a product screenshot.",
+      "Don't style planned features as available downloads."
     ]
   }
 }

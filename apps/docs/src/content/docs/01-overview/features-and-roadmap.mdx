@@ -1,0 +1,35 @@
+---
+title: Features & Roadmap
+description: What Saefr Photos can do today, and what's planned next.
+---
+
+Saefr Photos is currently in Alpha. This build concentrates on the fundamentals: dependable local storage, background metadata processing, private multi-user access, and a clean web interface.
+
+## Current Features
+### Library, Timeline, and Viewing
+- **Gallery Grids.** Switch between a uniform `1:1` square grid and a grid that keeps each photo's original aspect ratio, laid out along a timeline.
+- **Timeline Grouping.** Photos are grouped by date using the capture timestamp stored in the file. If a photo doesn't have one, Saefr uses the upload time instead.
+- **Photo Viewer.** A full-screen dark viewer with wheel and pinch zoom, a panel for photo details and metadata, original-file download, and a one-click move to Trash.
+- **Themes.** Light, Dark, or System (`Auto`), on both desktop and mobile web.
+
+### Uploads, Thumbnails, and the Background Queue
+- **Web Uploads.** Drag and drop files or use the file picker to queue several at once. `JPEG`, `PNG`, and `WebP` are supported, up to `20 MiB` per file.
+- **Originals and Thumbnails.** Saefr validates each file at the byte level and uses `Sharp` to generate an orientation-corrected JPEG thumbnail that fits within `300px`. Your original file isn't modified.
+- **Background Metadata Extraction.** A **Redis + BullMQ** worker reads image dimensions and the capture date and time (`EXIF`) after each upload. This keeps the timeline accurate without slowing uploads down.
+- **Bound Local Storage.** `originals/` and `thumbnails/` are kept separate and checked against the storage bindings recorded in PostgreSQL.
+
+### Trash and Permanent Deletion
+- **Reversible Trash.** Move photos to Trash and restore them to your library whenever you like.
+- **Verified Permanent Delete.** When you delete from Trash, Saefr first writes an atomic entry to a deletion journal, then removes the stored original and thumbnail. If an operation is interrupted, its **Pending Deletions** receipt lets you inspect it or retry it.
+
+### Accounts, Security, and Administration
+- **Session-Based Authentication.** Cookie-backed sessions with CSRF and Origin checks, a required password change at first sign-in, and the ability to revoke individual sessions across browsers.
+- **User Administration.** Administrators can create accounts, manage roles, and disable access. They can't read another user's private media.
+- **Self-Hosted Stack.** **PostgreSQL 18** and **Redis 7.4** run under Docker Compose, alongside a **NestJS / Fastify** API, a **BullMQ** worker, and a static **SvelteKit** web UI.
+
+## Roadmap
+Planned work includes the items below. The full list is on the Roadmap and FAQ page.
+
+- **Mobile Auto-Backup App.** Connect your phone to your self-hosted machine, such as a laptop or home server, and automatically back up new photos and videos over your network.
+- **Local AI and Smart Search.** Facial recognition and smarter search that run privately on your own hardware through a dedicated Python inference service.
+- **Video Support and Albums.** Video ingestion and playback, plus richer ways to organize albums.
