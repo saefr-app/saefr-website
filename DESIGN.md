@@ -43,7 +43,7 @@ same blue.
 
 The web design system is `apps/web/src/styles/photos-landing.css`. It owns the
 reset, font faces, light and dark tokens, header, buttons, hero track, compare
-section, lanyard CTA, sky/grass footer, and reduced-motion rules. Subpage styles
+section, CTA, sky/grass footer, and reduced-motion rules. Subpage styles
 live in `apps/web/src/styles/marketing.css` and may only compose those tokens.
 
 The docs app uses Fumadocs' neutral theme in `apps/docs/src/styles/global.css`,
@@ -77,17 +77,10 @@ marketing copy to two lines where possible and avoid exclamation marks.
   pinned device rig advances, then the compare section takes over.
 - The compare section is a two-panel split with a thin centre rule. On mobile it
   stacks vertically.
-- The CTA hangs two interactive ID badges built with React Bits' Lanyard
-  component (canvas/WebGL strap physics): drag or throw to swing, click to flip.
-  Both badges share one compact, full-bleed stage (100% width, a shorter
-  viewport-relative height, no fixed card dimensions), so a badge can be dragged
-  across the whole width of the screen and stays above the sky. Each card hangs
-  from a single anchor on two dark-grey straps that split into a V and pass
-  through two eyelets; the same label is printed on both faces so a flip still
-  reads. They sit above a full-bleed blue sky, a white house-cloud landmark, and
-  a green grass card holding the footer links, with compact vertical padding.
-- Subpages use the same header and footer, with a `page-main` wrapper and
-  `page-hero` top padding to clear the fixed header.
+- The CTA sits above a full-bleed blue sky, a white house-cloud landmark, and a
+  green grass card holding the footer links, with compact vertical padding.
+- Subpages use the same header and footer, with a `page-main` wrapper and the
+  roadmap hero padding to clear the fixed header.
 
 ## Shape and depth
 
@@ -132,7 +125,7 @@ euphemisms. Never imply the Alpha is production-ready.
 
 - Reuse the landing tokens, `.wrap`, `.button`, `.eyebrow`, header, and footer.
 - Keep the paper canvas and the single blue accent.
-- Keep the CTA lanyard badges interactive, with the static fallback intact.
+- Keep the CTA and footer compact and readable.
 - Label illustrative previews and keep Alpha limits visible.
 - Test light, dark, mobile, and reduced-motion states before shipping.
 - Keep focus rings, the skip link, and theme labels accessible.
