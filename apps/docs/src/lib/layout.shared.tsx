@@ -6,10 +6,8 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <span className="saefr-brand">
-          <img src="/brand/saefr-mark.png" alt="" width={22} height={22} />
-          <span>
-            Saefr <span className="saefr-brand__muted">Photos</span>
-          </span>
+          <span className="saefr-brand__name">Saefr</span>
+          <span className="saefr-brand__muted">Photos</span>
         </span>
       ),
       url: '/',

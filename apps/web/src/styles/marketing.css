@@ -1,6 +1,6 @@
 /* ==========================================================================
    Saefr Photos — subpage styling
-   Features, roadmap and 404 reuse the landing design tokens and chrome.
+   Roadmap and 404 reuse the landing design tokens and chrome.
    Imported after `photos-landing.css`, never by the docs app.
    ========================================================================== */
 
@@ -57,28 +57,6 @@
   margin-top: 1.7rem;
 }
 
-.release-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.42rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--elevated);
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.release-pill i {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -103,476 +81,6 @@
 
 .text-link:hover svg {
   transform: translateX(2px);
-}
-
-/* ---------- feature rows ---------- */
-
-.feature-list {
-  padding-top: clamp(0.5rem, 1.5vw, 1.5rem);
-}
-
-.feature-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  padding-block: clamp(2.6rem, 5vw, 4.6rem);
-  border-top: 1px solid var(--line);
-}
-
-.feature-row--flip .feature-copy {
-  order: 2;
-}
-
-.feature-copy h2 {
-  font-family: var(--display);
-  font-size: clamp(1.85rem, 3.4vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-}
-
-.feature-copy p {
-  max-width: 44ch;
-  margin-top: 0.9rem;
-  color: var(--muted);
-}
-
-.feature-index {
-  display: block;
-  margin-bottom: 0.85rem;
-  color: var(--muted);
-  font-family: var(--display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.feature-visual {
-  min-width: 0;
-}
-
-/* ---------- preview windows ---------- */
-
-.preview-window {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 1.15rem;
-  background: var(--elevated);
-  box-shadow: var(--shadow-soft);
-}
-
-.preview-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 55%, var(--elevated));
-}
-
-.preview-dots {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.preview-dots span {
-  width: 0.48rem;
-  height: 0.48rem;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-
-.preview-caption {
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.preview-badge {
-  margin-left: auto;
-  padding: 0.14rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--elevated);
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.preview-body {
-  padding: 0.85rem;
-  background: var(--surface);
-}
-
-.preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.preview-grid--four {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.preview-grid img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 0.45rem;
-}
-
-.preview-tile {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.45rem;
-}
-
-.preview-tile img {
-  display: block;
-}
-
-.preview-tile.is-trashed img {
-  filter: grayscale(0.85) opacity(0.55);
-}
-
-.preview-tile-chip {
-  position: absolute;
-  top: 0.4rem;
-  left: 0.4rem;
-  padding: 0.12rem 0.42rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.preview-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
-}
-
-.preview-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.26rem 0.58rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--elevated);
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.preview-chip--solid {
-  border-color: transparent;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.preview-chip--quiet {
-  border-style: dashed;
-  background: transparent;
-}
-
-.preview-meta {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
-}
-
-.preview-dropzone {
-  display: grid;
-  place-items: center;
-  gap: 0.3rem;
-  padding: 1.35rem 1rem;
-  border: 1px dashed var(--line-strong);
-  border-radius: 0.75rem;
-  background: var(--elevated);
-  text-align: center;
-}
-
-.preview-drop-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 0.2rem;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.preview-dropzone strong {
-  font-family: var(--display);
-  font-size: 0.98rem;
-}
-
-.preview-dropzone > span:last-child {
-  color: var(--muted);
-  font-size: 0.76rem;
-}
-
-.preview-upload-row {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.7rem;
-}
-
-.preview-thumb {
-  flex: none;
-  width: 3rem;
-  height: 3rem;
-  overflow: hidden;
-  border-radius: 0.45rem;
-}
-
-.preview-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.preview-upload-info {
-  display: grid;
-  flex: 1;
-  gap: 0.4rem;
-  min-width: 0;
-}
-
-.preview-upload-label {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.preview-track {
-  height: 0.38rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--line);
-}
-
-.preview-track > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-}
-
-.preview-accounts {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.preview-accounts li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 0.65rem;
-  background: var(--elevated);
-}
-
-.preview-accounts li > svg {
-  flex: none;
-  color: var(--muted);
-}
-
-.preview-avatar {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.preview-account-copy {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.preview-account-copy strong {
-  font-family: var(--display);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.preview-account-copy span {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.7rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.preview-drive {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 0.65rem;
-  background: var(--elevated);
-}
-
-.preview-drive-icon {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.55rem;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.preview-drive-copy {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-
-.preview-drive-copy strong {
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.preview-drive-copy span {
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-
-.preview-drive-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: auto;
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.preview-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
-  margin: 0.65rem 0 0;
-}
-
-.preview-stats > div {
-  padding: 0.55rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 0.55rem;
-  background: var(--elevated);
-}
-
-.preview-stats dt {
-  color: var(--muted);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.preview-stats dd {
-  margin: 0.16rem 0 0;
-  font-family: var(--display);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-/* ---------- storage + next bands ---------- */
-
-.storage-band {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  padding: clamp(1.6rem, 4vw, 3rem);
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: var(--surface);
-}
-
-.storage-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  margin-bottom: 1rem;
-  border-radius: 0.7rem;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.storage-copy h2 {
-  margin-top: 0.45rem;
-  font-family: var(--display);
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-.storage-copy > p:not(.eyebrow) {
-  max-width: 44ch;
-  margin-top: 0.8rem;
-  color: var(--muted);
-}
-
-.storage-copy .text-link {
-  margin-top: 1.1rem;
-}
-
-.next-band {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
-  margin-top: clamp(2rem, 4vw, 3.2rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--line);
-}
-
-.next-band h2 {
-  margin-top: 0.4rem;
-  font-family: var(--display);
-  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-}
-
-.next-band .page-lede {
-  margin-top: 0.7rem;
-}
-
-.next-band .page-actions {
-  margin-top: 0;
 }
 
 /* ---------- roadmap ---------- */
@@ -603,6 +111,10 @@
 .roadmap-timeline {
   --rail: 9rem;
   --rail-gap: 2.4rem;
+  /* Centre the date chip on the card heading: card padding + half the h2 line box - half the chip. */
+  --chip-top: calc(
+    clamp(1.3rem, 2.4vw, 2rem) + clamp(1.4rem, 2.6vw, 1.95rem) * 0.525 - 0.835rem
+  );
   position: relative;
   max-width: 60rem;
   margin: 0 auto;
@@ -610,14 +122,14 @@
   list-style: none;
 }
 
-/* One continuous rail behind every dated node. */
+/* One continuous rail behind every dated node, starting at the first dot. */
 .roadmap-timeline::before {
   content: "";
   position: absolute;
-  top: 0.55rem;
+  top: calc(var(--chip-top) + 0.4rem + 5px);
   bottom: 2.6rem;
-  left: var(--rail);
-  width: 1px;
+  left: calc(var(--rail) - 1.5px);
+  width: 3px;
   background: var(--line);
 }
 
@@ -631,7 +143,7 @@
 .roadmap-entry::after {
   content: "";
   position: absolute;
-  top: 0.45rem;
+  top: calc(var(--chip-top) + 0.4rem);
   left: calc(var(--rail) - 5px);
   width: 10px;
   height: 10px;
@@ -648,7 +160,7 @@
 
 .roadmap-period {
   position: absolute;
-  top: 0;
+  top: var(--chip-top);
   left: 0;
   display: flex;
   justify-content: flex-end;
@@ -680,12 +192,11 @@
   padding: clamp(1.3rem, 2.4vw, 2rem);
   border: 1px solid var(--line);
   border-radius: 1.15rem;
-  background: var(--elevated);
+  background: var(--roadmap-card-bg);
 }
 
-.roadmap-entry.is-current .roadmap-card {
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
-  box-shadow: var(--shadow-soft);
+[data-theme="dark"] .roadmap-card {
+  border: 0;
 }
 
 .roadmap-card-head {
@@ -696,13 +207,14 @@
   gap: 0.9rem 1.2rem;
 }
 
-.roadmap-kicker {
-  margin-bottom: 0.35rem;
+.roadmap-version {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.38rem;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .roadmap-card h2 {
@@ -711,13 +223,6 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-}
-
-.roadmap-subtitle {
-  margin-top: 0.28rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 600;
 }
 
 .roadmap-card-tools {
@@ -749,19 +254,17 @@
 .roadmap-toggle {
   display: inline-grid;
   place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  background: var(--canvas);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .roadmap-toggle:hover {
   color: var(--ink);
-  border-color: var(--line-strong);
-  background: var(--elevated);
 }
 
 .roadmap-toggle svg {
@@ -808,23 +311,18 @@
 }
 
 .roadmap-points li {
-  position: relative;
-  padding-left: 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
   color: var(--muted);
   font-size: 0.96rem;
   line-height: 1.55;
 }
 
-.roadmap-points li::before {
-  content: "";
-  position: absolute;
-  top: 0.62em;
-  left: 0;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.7;
+.roadmap-point-dot {
+  flex: none;
+  margin-top: 0.3em;
+  color: var(--accent);
 }
 
 .roadmap-points b {
@@ -850,6 +348,32 @@
   text-align: center;
 }
 
+.roadmap-cta {
+  max-width: 60rem;
+  margin: clamp(2.4rem, 4.6vw, 3.8rem) auto 0;
+  text-align: center;
+}
+
+.roadmap-cta-title {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.roadmap-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+.roadmap-page {
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
 @media (max-width: 760px) {
   .roadmap-timeline {
     --rail: 1.05rem;
@@ -857,7 +381,7 @@
   }
 
   .roadmap-timeline::before {
-    top: 0.35rem;
+    top: calc(0.3rem + 5px);
     bottom: 1.4rem;
   }
 
@@ -889,25 +413,6 @@
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 900px) {
-  .feature-row,
-  .storage-band {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .feature-row--flip .feature-copy {
-    order: 0;
-  }
-
-  .feature-copy p {
-    max-width: none;
-  }
-
-  .feature-visual {
-    order: 2;
-  }
-}
-
 @media (max-width: 560px) {
   .page-hero {
     padding-top: 6.6rem;
@@ -915,18 +420,6 @@
 
   .page-actions .button {
     flex: 1 1 auto;
-  }
-
-  .preview-meta {
-    margin-left: 0;
-  }
-
-  .preview-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .next-band {
-    align-items: flex-start;
   }
 }
 

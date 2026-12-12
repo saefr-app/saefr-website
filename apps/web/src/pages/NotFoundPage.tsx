@@ -4,7 +4,7 @@ import { useSeo } from '../lib/seo';
 
 export default function NotFoundPage() {
   useSeo({
-    title: 'Page not found — Saefr Photos',
+    title: 'Saefr - Page not found',
     description: 'Find your way back to the Saefr Photos homepage.',
   });
 
@@ -20,8 +20,8 @@ export default function NotFoundPage() {
           <Link className="button primary" to="/">
             Back to Saefr Photos <ArrowRight />
           </Link>
-          <Link className="button ghost" to="/features/">
-            See the features
+          <Link className="button ghost" to="/roadmap/">
+            View the roadmap
           </Link>
         </div>
       </section>

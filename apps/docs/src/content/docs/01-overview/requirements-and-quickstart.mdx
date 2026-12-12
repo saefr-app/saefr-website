@@ -1,30 +1,27 @@
 ---
 title: Requirements & Quick Start
-description: Hardware expectations, supported environments, and what you need before running Saefr Photos.
+description: The hardware and software you need before running Saefr Photos, and a short overview of the setup process.
 ---
 
-Saefr Photos is designed to stay respectful of your hardware so you do not need enterprise specs just to keep your personal photos at home.
+Saefr Photos is meant to run comfortably on modest hardware. You don't need server-grade specs to keep your photos at home.
 
-## Hardware expectations
-
-| Profile | CPU & RAM | Best for |
+## Hardware Expectations
+| Profile | CPU and RAM | Good for |
 | --- | --- | --- |
-| **Modest / Low-End** *(Minimum)* | 2 vCPUs · 1–2 GB RAM | Personal libraries, web uploads, metadata extraction, and browsing |
-| **Recommended** | 2–4 vCPUs · 4+ GB RAM | Larger libraries and smoother concurrent thumbnail & metadata jobs |
-| **AI / ML Workloads** *(Roadmap)* | 4+ cores · 6+ GB RAM | Future local facial recognition and search inference |
+| **Minimum** | 2 vCPUs, 1–2 GB RAM | Personal libraries, web uploads, metadata extraction, and browsing |
+| **Recommended** | 2–4 vCPUs, 4+ GB RAM | Larger libraries, and thumbnail and metadata jobs running at the same time |
+| **AI / ML Workloads** *(roadmap)* | 4+ cores, 6+ GB RAM | Future local facial recognition and search |
 
-Storage capacity depends on the size of your photo library plus modest overhead (~5–15% for JPEG thumbnails and database indexes).
+How much storage you need depends on your library. On top of the size of your photos, plan for roughly 5–15% extra for JPEG thumbnails and database indexes.
 
-## Software prerequisites
+## Software Prerequisites
+- **Operating System:** Linux. Provisioned storage bindings require an `ext4` filesystem, and the Docker Compose install requires kernel 6.9 or newer.
+- **Docker and Docker Compose:** These run **PostgreSQL 18** and **Redis 7.4** with persistent named volumes.
+- **Node.js 24:** Used to run the API server and build the web UI in early self-hosted setups.
 
-- **Operating System:** Linux (`ext4` filesystem required for provisioned storage bindings).
-- **Docker & Docker Compose:** Runs **PostgreSQL 18** and **Redis 7.4** with persistent named volumes.
-- **Node.js 24:** Used to run the API server and web build during early self-hosted setups.
+## Quick Start Overview
+1. **Start the Database and Queue.** Configure `.env`, then start PostgreSQL 18 and Redis 7.4 with `compose.yml`.
+2. **Initialize the Database and Storage.** Run the versioned database migrations and provision separate `originals/` and `thumbnails/` storage directories.
+3. **Create an Admin and Launch.** Bootstrap your first administrator account, then start the API and web UI.
 
-## Quick start flow
-
-1. **Start database & queue services:** Configure `.env` and start PostgreSQL 18 + Redis 7.4 via `compose.yml`.
-2. **Initialize database & storage:** Run versioned database migrations and provision dedicated `originals/` and `thumbnails/` storage directories.
-3. **Create admin & launch:** Bootstrap your first administrator account and start the API and web UI.
-
-*(Full step-by-step instructions follow in **Install & Self-Hosting**.)*
+The Install and self-hosting section has the full step-by-step instructions.

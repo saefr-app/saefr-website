@@ -6,7 +6,6 @@ export interface RoadmapPoint {
 export interface RoadmapPhase {
   id: string;
   name: string;
-  subtitle: string;
   period: string;
   version: string;
   status: string;
@@ -19,7 +18,6 @@ export const roadmapPhases: RoadmapPhase[] = [
   {
     id: 'alpha',
     name: 'Saefr Photos Alpha',
-    subtitle: 'Core Self-Hosted Gallery',
     period: 'Dec 2026',
     version: 'v0.1.0-alpha',
     status: 'Current Release',
@@ -72,7 +70,6 @@ export const roadmapPhases: RoadmapPhase[] = [
   {
     id: 'beta',
     name: 'Saefr Photos Beta',
-    subtitle: 'Video & Everyday Organisation',
     period: 'Coming 2027',
     version: 'v0.2.0-beta',
     status: 'Planned',
@@ -106,8 +103,7 @@ export const roadmapPhases: RoadmapPhase[] = [
   {
     id: 'v1',
     name: 'Saefr Photos v1.0',
-    subtitle: 'Everywhere You Are',
-    period: 'Coming 2027+',
+    period: 'Coming 2027',
     version: 'v1.0.0',
     status: 'Planned',
     released: false,

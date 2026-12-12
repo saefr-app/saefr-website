@@ -31,7 +31,6 @@ const smooth = (a: number, b: number, value: number) => {
   return t * t * (3 - 2 * t);
 };
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const stepToward = (value: number, goal: number, maxStep: number) => {
   const diff = goal - value;
@@ -785,34 +784,34 @@ const setupLensJourney = () => {
    onto the cloud (prints show through the aperture) → one arc over to the
    monitor (the lock appears only once the glass is truly over the screen) →
    back along the same path. Stops are pure time, never scroll distance. */
-const DESK_CYCLE = 8.6;
-const STACK_LEFT_CYCLE = 5.0;
-const STACK_RIGHT_CYCLE = 5.6;
+const DESK_CYCLE = 6.8;
+const STACK_LEFT_CYCLE = 3.7;
+const STACK_RIGHT_CYCLE = 4.1;
 
 const deskScene = (t: number) => {
-  if (t < 1.2) return { settle: 0, glide: 0 };
-  if (t < 2.1) return { settle: easeOut((t - 1.2) / 0.9), glide: 0 };
-  if (t < 3.6) return { settle: 1, glide: 0 };
-  if (t < 4.9) return { settle: 1, glide: easeOut((t - 3.6) / 1.3) };
-  if (t < 6.6) return { settle: 1, glide: 1 };
-  if (t < 7.5) return { settle: 1, glide: 1 - easeOut((t - 6.6) / 0.9) };
-  if (t < 8.3) return { settle: 1 - easeOut((t - 7.5) / 0.8), glide: 0 };
+  if (t < 0.9) return { settle: 0, glide: 0 };
+  if (t < 1.7) return { settle: easeInOut((t - 0.9) / 0.8), glide: 0 };
+  if (t < 2.8) return { settle: 1, glide: 0 };
+  if (t < 4.0) return { settle: 1, glide: easeInOut((t - 2.8) / 1.2) };
+  if (t < 5.3) return { settle: 1, glide: 1 };
+  if (t < 6.1) return { settle: 1, glide: 1 - easeInOut((t - 5.3) / 0.8) };
+  if (t < 6.8) return { settle: 1 - easeInOut((t - 6.1) / 0.7), glide: 0 };
   return { settle: 0, glide: 0 };
 };
 
 const stackedLeftScene = (t: number) => {
-  if (t < 0.5) return { settle: 0, glide: 0 };
-  if (t < 1.3) return { settle: easeOut((t - 0.5) / 0.8), glide: 0 };
-  if (t < 2.8) return { settle: 1, glide: 0 };
-  if (t < 3.6) return { settle: 1 - easeOut((t - 2.8) / 0.8), glide: 0 };
+  if (t < 0.35) return { settle: 0, glide: 0 };
+  if (t < 1.05) return { settle: easeInOut((t - 0.35) / 0.7), glide: 0 };
+  if (t < 2.45) return { settle: 1, glide: 0 };
+  if (t < 3.15) return { settle: 1 - easeInOut((t - 2.45) / 0.7), glide: 0 };
   return { settle: 0, glide: 0 };
 };
 
 const stackedRightScene = (t: number) => {
-  if (t < 0.6) return { settle: 1, glide: 0 };
-  if (t < 1.9) return { settle: 1, glide: easeOut((t - 0.6) / 1.3) };
-  if (t < 3.6) return { settle: 1, glide: 1 };
-  if (t < 4.5) return { settle: 1, glide: 1 - easeOut((t - 3.6) / 0.9) };
+  if (t < 0.4) return { settle: 1, glide: 0 };
+  if (t < 1.6) return { settle: 1, glide: easeInOut((t - 0.4) / 1.2) };
+  if (t < 3.0) return { settle: 1, glide: 1 };
+  if (t < 3.8) return { settle: 1, glide: 1 - easeInOut((t - 3.0) / 0.8) };
   return { settle: 1, glide: 0 };
 };
 
@@ -880,7 +879,7 @@ const advanceCompare = (dt: number) => {
   let moving = false;
   if (Math.abs(ds) > 0.0004 || Math.abs(dg) > 0.0004) {
     moving = true;
-    const ease = 1 - Math.exp(-dt * 15);
+    const ease = 1 - Math.exp(-dt * 22);
     compareState.settle += ds * ease;
     compareState.glide += dg * ease;
     if (Math.abs(compareGoal.settle - compareState.settle) < 0.0004) compareState.settle = compareGoal.settle;

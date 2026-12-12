@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import fumadocs from '@fumadocs/astro';
+import { remarkMdxMermaid } from '@fumadocs/satteri/remark-mdx-mermaid';
 import tailwindcss from '@tailwindcss/vite';
 
 const site = 'https://docs.saefr.app';
@@ -28,7 +29,9 @@ export default defineConfig({
         docs: { dir: 'src/content/docs' },
       },
       components: './src/components/mdx.tsx',
+      // ```mermaid blocks become <Mermaid chart="…" />, which renders
+      // client-side and follows the light/dark theme.
+      mdastPlugins: [remarkMdxMermaid()],
     }),
   ],
 });
-

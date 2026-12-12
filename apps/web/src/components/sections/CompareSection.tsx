@@ -6,8 +6,7 @@ export default function CompareSection() {
     <section className="compare-section" data-compare-section aria-labelledby="compare-title">
       <div className="wrap">
         <div className="compare-head">
-          <p className="eyebrow">Where your photos live</p>
-          <h2 id="compare-title">Host your photo library on your own devices.</h2>
+          <h2 id="compare-title">Store your photo library on your own devices.</h2>
         </div>
         <div className="compare-grid">
           <div className="compare-panel">
@@ -53,7 +52,7 @@ export default function CompareSection() {
                   </span>
                   <img src="/landing/lens.webp" alt="" />
                 </div>
-                <span className="compare-mark" aria-hidden="true">
+                <span className="compare-mark compare-mark--cross" aria-hidden="true">
                   <svg viewBox="0 0 64 64" fill="none" focusable="false">
                     <defs>
                       <linearGradient id="saefr-mark-face" x1="16" y1="10" x2="50" y2="56" gradientUnits="userSpaceOnUse">
@@ -89,7 +88,7 @@ export default function CompareSection() {
               </div>
             </div>
             <div className="compare-label">
-              <strong>A shared cloud</strong>
+              <strong>Third-Party clouds</strong>
             </div>
           </div>
 
@@ -134,6 +133,17 @@ export default function CompareSection() {
                   </svg>
                 </span>
               </div>
+              <span className="compare-mark compare-mark--tick" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" focusable="false">
+                  <path
+                    d="M18.4 33.2 27.5 42.3 45.8 21.6"
+                    stroke="#fffefb"
+                    strokeWidth={6.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </div>
             <div className="compare-label">
               <strong>Your own devices</strong>

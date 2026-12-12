@@ -1,12 +1,13 @@
+import { IconPointFilled } from '@tabler/icons-react';
 import { useState } from 'react';
-import { ArrowRight, ChevronDown } from '../components/ui/Icons';
-import { DEMO_URL, DOCS } from '../data/links';
+import { ChevronDown, ExternalLink } from '../components/ui/Icons';
+import { DEMO_URL, DISCUSSIONS_URL, DOCS, GITHUB_PATH } from '../data/links';
 import { roadmapPhases } from '../data/roadmap';
 import { useSeo } from '../lib/seo';
 
 export default function RoadmapPage() {
   useSeo({
-    title: 'Roadmap — Saefr Photos',
+    title: 'Saefr - Roadmap',
     description:
       'Track what is live in the Saefr Photos Alpha today and what is planned for Beta and v1.0.',
   });
@@ -28,9 +29,7 @@ export default function RoadmapPage() {
     <main id="main-content" tabIndex={-1} className="page-main roadmap-page">
       <section className="wrap roadmap-hero">
         <h1 className="roadmap-title">Roadmap</h1>
-        <p className="roadmap-lede">
-          Track what is live in Alpha today and what we are building toward v1.0.
-        </p>
+        <p className="roadmap-lede">What&apos;s live today, and what&apos;s coming next.</p>
       </section>
 
       <section className="wrap" aria-label="Product milestones">
@@ -49,9 +48,8 @@ export default function RoadmapPage() {
                 <article className="roadmap-card">
                   <header className="roadmap-card-head">
                     <div>
-                      <p className="roadmap-kicker">{phase.version}</p>
                       <h2>{phase.name}</h2>
-                      <p className="roadmap-subtitle">{phase.subtitle}</p>
+                      <p className="roadmap-version">{phase.version}</p>
                     </div>
                     <div className="roadmap-card-tools">
                       <span className={`roadmap-status${phase.released ? ' is-current' : ''}`}>
@@ -76,14 +74,21 @@ export default function RoadmapPage() {
                     <ul className="roadmap-points">
                       {phase.items.map((item) => (
                         <li key={item.title}>
-                          <b>{item.title}:</b> {item.detail}
+                          <IconPointFilled
+                            className="roadmap-point-dot"
+                            size={14}
+                            aria-hidden="true"
+                          />
+                          <span>
+                            <b>{item.title}:</b> {item.detail}
+                          </span>
                         </li>
                       ))}
                     </ul>
                     {phase.released && (
                       <div className="roadmap-card-actions">
                         <a className="text-link" href={DEMO_URL} target="_blank" rel="noreferrer">
-                          Try the live demo <ArrowRight />
+                          Try Demo <ExternalLink />
                         </a>
                         <a
                           className="text-link"
@@ -91,7 +96,7 @@ export default function RoadmapPage() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Read the quickstart <ArrowRight />
+                          Read the quickstart <ExternalLink />
                         </a>
                       </div>
                     )}
@@ -106,6 +111,21 @@ export default function RoadmapPage() {
           The order and scope of future milestones may change with testing and community
           feedback.
         </p>
+
+        <div className="roadmap-cta">
+          <p className="roadmap-cta-title">Want to help shape what comes next?</p>
+          <div className="roadmap-cta-actions">
+            <a className="button neutral" href={DOCS.contributing} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" width={17} height={17} fill="currentColor" aria-hidden="true">
+                <path d={GITHUB_PATH} />
+              </svg>
+              Contribute
+            </a>
+            <a className="button ghost" href={DISCUSSIONS_URL} target="_blank" rel="noreferrer">
+              Join the Discussion
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   );

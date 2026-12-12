@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { DEMO_URL, DOCS } from '../../data/links';
 import { inbox } from '../../data/landing';
+import { ExternalLink } from '../ui/Icons';
 
 const ringStyle = (left: number) => ({
   left: `${left}%`,
@@ -19,15 +20,16 @@ export default function HeroSection() {
             Saefr <span className="thin">Photos</span>
           </h1>
           <p className="hero-sub">
-            <span>A private home for your photos.</span>
-            <span>Keep your library on devices you control.</span>
+            <span>Self-hosted photo gallery, built for privacy.</span>
+            <span>Fast, open-source, and completely yours.</span>
           </p>
           <div className="hero-actions">
-            <a className="button primary" href={DEMO_URL}>
-              Demo
+            <a className="button primary" href={DOCS.quickstart} target="_blank" rel="noreferrer">
+              Quick Install
             </a>
-            <a className="button ghost" href={DOCS.overview}>
-              Docs
+            <a className="button ghost" href={DEMO_URL} target="_blank" rel="noreferrer">
+              Try Demo
+              <ExternalLink />
             </a>
           </div>
         </div>

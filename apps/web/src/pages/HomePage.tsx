@@ -6,7 +6,7 @@ import { useSeo } from '../lib/seo';
 
 export default function HomePage() {
   useSeo({
-    title: 'Saefr Photos — Your photos. At home.',
+    title: 'Saefr - Home',
     description:
       'Private, open-source photo management you can host yourself. The current Alpha supports photos on Linux, with video planned.',
   });
