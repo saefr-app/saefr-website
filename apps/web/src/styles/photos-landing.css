@@ -571,6 +571,38 @@ body.hero-motion .hero-devices {
   opacity: 1;
 }
 
+/* Real-UI captures layered inside the frame art's screen area. Positions
+   (left/top/width/height) come inline from screenRects in hero-captures.json;
+   only the corner radius is device-specific here. */
+.device-screen {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.device-screen--light {
+  opacity: 0;
+}
+
+[data-theme="light"] .device-screen:not(.device-screen--light) {
+  visibility: hidden;
+}
+
+[data-theme="light"] .device-screen--light {
+  opacity: 1;
+}
+
+.laptop .device-screen {
+  border-radius: 0.55% / 0.8%;
+}
+
+.phone .device-screen {
+  border-radius: 5.5% / 2.7%;
+}
+
 [data-theme="light"] .phone .device-wrap::after {
   content: "";
   position: absolute;
@@ -595,29 +627,16 @@ body.hero-motion .hero-devices {
   position: absolute;
   overflow: hidden;
   border-radius: 2%;
-  background: var(--device-panel);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--device-panel-border) 46%, transparent);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+  transition: box-shadow 0.3s ease;
 }
 
-[data-theme="light"] .gallery-slot {
-  box-shadow: inset 0 0 0 1px var(--device-panel-border);
-}
-
-.gallery-slot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.gallery-slot.is-filled img {
-  opacity: 1;
-  transform: none;
+/* The slot no longer carries synthetic photo markup: the real gallery tile
+   underneath is the visual, and filling only marks it processed. */
+.gallery-slot.is-filled {
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--accent) 72%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
 .tx-source {
@@ -1880,7 +1899,7 @@ body.hero-motion .hero-devices {
     opacity: 1 !important;
   }
 
-  .gallery-slot img {
+  .gallery-slot {
     transition: none;
   }
 

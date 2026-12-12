@@ -1,15 +1,36 @@
 import { Fragment } from 'react';
 import { DEMO_URL, DOCS } from '../../data/links';
 import { inbox } from '../../data/landing';
+import heroCaptures from '../../data/hero-captures.json';
 import { ExternalLink } from '../ui/Icons';
 
-const ringStyle = (left: number) => ({
-  left: `${left}%`,
-  top: '47.034%',
-  width: '29.598%',
-  height: '14.465%',
-  borderRadius: '2%',
-});
+/**
+ * Real-UI captures (scripts/capture-hero.mjs) sit inside the preserved
+ * device frames. Tile rects in the JSON are % of each screenshot; map them
+ * onto the frame via the measured screen rect (% of the frame image).
+ * Light/dark captures share tile geometry, so the dark set drives overlays.
+ */
+type CaptureDevice = 'laptop' | 'phone';
+type CaptureTile = (typeof heroCaptures.captures.laptopDark.tiles)[number];
+
+const screenStyle = (device: CaptureDevice) => {
+  const r = heroCaptures.screenRects[device];
+  return { left: `${r.left}%`, top: `${r.top}%`, width: `${r.width}%`, height: `${r.height}%` };
+};
+
+const tileStyle = (device: CaptureDevice, tile: CaptureTile) => {
+  const r = heroCaptures.screenRects[device];
+  return {
+    left: `${r.left + (tile.x / 100) * r.width}%`,
+    top: `${r.top + (tile.y / 100) * r.height}%`,
+    width: `${(tile.width / 100) * r.width}%`,
+    height: `${(tile.height / 100) * r.height}%`,
+    borderRadius: '2%',
+  };
+};
+
+const laptopTiles = heroCaptures.captures.laptopDark.tiles.slice(0, 3);
+const phoneTiles = heroCaptures.captures.phoneDark.tiles.slice(0, 3);
 
 export default function HeroSection() {
   return (
@@ -59,11 +80,33 @@ export default function HeroSection() {
                 alt=""
                 aria-hidden="true"
               />
+              <img
+                className="device-screen"
+                src="/landing/hero-phone-dark.webp"
+                width={786}
+                height={1672}
+                style={screenStyle('phone')}
+                alt="Saefr Photos mobile gallery, showing a grid of real photos"
+              />
+              <img
+                className="device-screen device-screen--light"
+                src="/landing/hero-phone-light.webp"
+                width={786}
+                height={1672}
+                style={screenStyle('phone')}
+                alt=""
+                aria-hidden="true"
+              />
               <span className="phone-header-patch" aria-hidden="true" />
               <span className="gallery-overlay" aria-hidden="true">
-                <span className="tx-source" data-ring="phone:0" style={ringStyle(5.12)} />
-                <span className="tx-source" data-ring="phone:1" style={ringStyle(35.322)} />
-                <span className="tx-source" data-ring="phone:2" style={ringStyle(65.524)} />
+                {phoneTiles.map((tile, i) => (
+                  <span
+                    key={tile.id}
+                    className="tx-source"
+                    data-ring={`phone:${i}`}
+                    style={tileStyle('phone', tile)}
+                  />
+                ))}
               </span>
               <span className="backup-control" data-backup aria-hidden="true">
                 <svg
@@ -116,20 +159,29 @@ export default function HeroSection() {
                 alt=""
                 aria-hidden="true"
               />
+              <img
+                className="device-screen"
+                src="/landing/hero-laptop-dark.webp"
+                width={2208}
+                height={1512}
+                style={screenStyle('laptop')}
+                alt="Saefr Photos desktop gallery on a laptop, showing a grid of real photos"
+              />
+              <img
+                className="device-screen device-screen--light"
+                src="/landing/hero-laptop-light.webp"
+                width={2208}
+                height={1512}
+                style={screenStyle('laptop')}
+                alt=""
+                aria-hidden="true"
+              />
               <span className="gallery-overlay" aria-hidden="true">
-                {inbox.map((item, i) => {
-                  const style = {
-                    left: `${35.64 + i * 13.902}%`,
-                    top: '44.95%',
-                    width: '13.754%',
-                    height: '20.348%',
-                    borderRadius: '1%',
-                  };
+                {laptopTiles.map((tile, i) => {
+                  const style = tileStyle('laptop', tile);
                   return (
-                    <Fragment key={item.photo}>
-                      <span className="gallery-slot" data-slot={i} style={style}>
-                        <img src={`/landing/${item.photo}.webp`} alt="" draggable="false" />
-                      </span>
+                    <Fragment key={tile.id}>
+                      <span className="gallery-slot" data-slot={i} style={style} />
                       <span className="tx-source" data-ring={`laptop:${i}`} style={style} />
                     </Fragment>
                   );
