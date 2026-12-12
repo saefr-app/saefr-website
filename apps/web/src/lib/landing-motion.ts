@@ -104,13 +104,13 @@ const ringEls = new Map<string, HTMLElement>();
 for (const el of document.querySelectorAll<HTMLElement>('[data-ring]')) {
   if (el.dataset.ring) ringEls.set(el.dataset.ring, el);
 }
-/* Existing library photos (group tiles 4-6) start arranged in the first
-   row; as incoming photos land they reflow right/down into their final
-   measured positions. Ordered final positions are slots 0-2 followed by
-   each existing tile's data-final-left/top. */
-const existingEls: Array<HTMLElement | null> = [0, 1, 2].map((i) =>
-  document.querySelector<HTMLElement>(`[data-existing="${i}"]`),
-);
+/* Existing library photos (group tiles 4..N) start arranged from the
+   first position; as incoming photos land they reflow right/down into
+   their final measured positions. Ordered final positions are slots 0-2
+   followed by each existing tile's data-final-left/top. */
+const existingEls: HTMLElement[] = [
+  ...document.querySelectorAll<HTMLElement>('[data-existing]'),
+].sort((a, b) => Number(a.dataset.existing) - Number(b.dataset.existing));
 const positionExisting = (filledCount: number) => {
   // Ordered measured positions P0..P5: the 3 incoming slots, then the
   // existing tiles' final positions. Existing tile i sits at
@@ -128,8 +128,7 @@ const positionExisting = (filledCount: number) => {
   if (positions.length < 6) return;
   const slot0 = slotEls.get(0);
   existingEls.forEach((el, i) => {
-    if (!el) return;
-    const target = positions[Math.min(5, i + filledCount)];
+    const target = positions[Math.min(positions.length - 1, i + filledCount)];
     el.style.left = target.left;
     el.style.top = target.top;
     // Width/height are uniform across the square grid; copy from a slot so

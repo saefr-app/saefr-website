@@ -132,15 +132,27 @@ function hexToDemoUuid(hex) {
   return `${clean.slice(0, 8)}-${clean.slice(8, 12)}-4000-8000-00000000${clean.slice(12, 16)}`;
 }
 
+/** Inverse of hexToDemoUuid (for fetching a tile's R2 asset by its DOM id). */
+function demoUuidToHex(uuid) {
+  const clean = String(uuid).replace(/-/g, '').toLowerCase();
+  return clean.slice(0, 12) + clean.slice(-4);
+}
+
 async function loadShowcaseConfig() {
   const config = JSON.parse(await readFile(SHOWCASE_PATH, 'utf8'));
-  const { heroIds, cloudId, monitorIds } = config;
-  if (!Array.isArray(heroIds) || heroIds.length !== 12) {
-    throw new Error(`showcase-photos.json: heroIds must contain exactly 12 ids`);
+  const { cloudId, monitorIds } = config;
+  // Dedupe preserving order (appended lists may repeat existing ids; the
+  // demo app keys tiles by id, so duplicates must never reach it).
+  const heroIds = [...new Set(config.heroIds ?? [])];
+  if (heroIds.length < 12) {
+    throw new Error(`showcase-photos.json: heroIds must contain at least 12 ids (got ${heroIds.length})`);
   }
-  if (new Set(heroIds).size !== heroIds.length) {
-    throw new Error('showcase-photos.json: heroIds contains duplicates');
+  if (heroIds.length !== (config.heroIds ?? []).length) {
+    console.log(
+      `showcase-photos.json: deduped heroIds ${config.heroIds.length} -> ${heroIds.length}`,
+    );
   }
+  config.heroIds = heroIds;
   if (!Array.isArray(monitorIds) || monitorIds.length !== 6) {
     throw new Error('showcase-photos.json: monitorIds must contain exactly 6 ids');
   }
@@ -419,39 +431,51 @@ async function assertCleanTop(page, target) {
 }
 
 /**
- * The first 6 tiles (DOM order) of the target group: tiles 1-3 are the
- * hero's selected (incoming) photos; tiles 4-6 are the existing library
- * photos the hero reflows around them (see exportHeroTiles).
+ * The first `count` tiles (DOM order) of the target group: tiles 1-3 are
+ * the hero's selected (incoming) photos; the rest are existing library
+ * photos the hero overlays and reflows (see exportHeroTiles). The first
+ * `fullyCount` tiles must be fully visible; later ones may be partially
+ * below the fold (their final positions are clipped by the screen rect
+ * in the hero) but must intersect the viewport and be loaded.
  */
-async function identifyTargetTiles(page, targetIndex) {
-  const info = await page.evaluate((idx) => {
-    const sections = [...document.querySelectorAll('section.photo-group')];
-    const target = sections[idx];
-    if (!target) throw new Error(`target group section ${idx} not found`);
-    const tiles = [...target.querySelectorAll('a.tile[data-asset-id]')].slice(0, 6).map((a) => {
-      const r = a.getBoundingClientRect();
-      const img = a.querySelector('img');
-      return {
-        id: a.dataset.assetId,
-        label: (a.getAttribute('aria-label') || '').replace(/^Open /, ''),
-        rect: { x: r.x, y: r.y, width: r.width, height: r.height },
-        loaded: !!img && img.complete && img.naturalWidth > 0,
-        fullyVisible:
-          r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 &&
-          r.right <= innerWidth && r.bottom <= innerHeight,
-      };
-    });
-    return { label: target.dataset.groupLabel, tiles };
-  }, targetIndex);
-  if (info.tiles.length < 6) {
+async function identifyTargetTiles(page, targetIndex, count, fullyCount) {
+  const info = await page.evaluate(
+    ([idx, n]) => {
+      const sections = [...document.querySelectorAll('section.photo-group')];
+      const target = sections[idx];
+      if (!target) throw new Error(`target group section ${idx} not found`);
+      const tiles = [...target.querySelectorAll('a.tile[data-asset-id]')].slice(0, n).map((a) => {
+        const r = a.getBoundingClientRect();
+        const img = a.querySelector('img');
+        return {
+          id: a.dataset.assetId,
+          label: (a.getAttribute('aria-label') || '').replace(/^Open /, ''),
+          rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+          loaded: !!img && img.complete && img.naturalWidth > 0,
+          fullyVisible:
+            r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 &&
+            r.right <= innerWidth && r.bottom <= innerHeight,
+          intersects: r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth,
+        };
+      });
+      return { label: target.dataset.groupLabel, tiles };
+    },
+    [targetIndex, count],
+  );
+  if (info.tiles.length < count) {
     throw new Error(
-      `Target group "${info.label}" has only ${info.tiles.length} tiles (need 6: 3 incoming + 3 existing)`,
+      `Target group "${info.label}" has only ${info.tiles.length} tiles (need ${count})`,
     );
   }
-  for (const t of info.tiles) {
+  info.tiles.forEach((t, i) => {
     if (!t.loaded) throw new Error(`Target tile ${t.id} (${t.label}) not loaded`);
-    if (!t.fullyVisible) throw new Error(`Target tile ${t.id} (${t.label}) not fully visible`);
-  }
+    if (i < fullyCount && !t.fullyVisible) {
+      throw new Error(`Target tile ${t.id} (${t.label}) not fully visible`);
+    }
+    if (i >= fullyCount && !t.intersects) {
+      throw new Error(`Target tile ${t.id} (${t.label}) does not intersect viewport`);
+    }
+  });
   return info;
 }
 
@@ -466,22 +490,41 @@ async function hideTargetTiles(page, ids) {
   await page.waitForTimeout(300);
 }
 
-/** Crop the 6 group tiles out of an unhidden Retina screenshot as square WebPs (hero-tile-1..6). */
-async function exportHeroTiles(shot, tiles) {
+/**
+ * Crop group tiles out of an unhidden Retina screenshot as square WebPs
+ * (hero-tile-1..N). Tiles partially below the screenshot bounds cannot be
+ * extracted whole, so those are exported from their R2 display image
+ * (same square cover crop the gallery tile shows).
+ */
+async function exportHeroTiles(shot, tiles, byId) {
+  const meta = await sharp(shot).metadata();
   const exported = [];
   for (let i = 0; i < tiles.length; i++) {
     const { rect } = tiles[i];
     const file = `hero-tile-${i + 1}.webp`;
-    await sharp(shot)
-      .extract({
-        left: Math.round(rect.x * DSF),
-        top: Math.round(rect.y * DSF),
-        width: Math.round(rect.width * DSF),
-        height: Math.round(rect.height * DSF),
-      })
-      .resize(360, 360, { fit: 'cover' })
-      .webp({ quality: 82, effort: 4 })
-      .toFile(path.join(OUT_DIR, file));
+    // Incoming tiles render in the HUD/travellers at larger sizes; the
+    // existing-grid overlays only ever show at gallery-tile size.
+    const size = i < 3 ? 360 : 300;
+    const left = Math.round(rect.x * DSF);
+    const top = Math.round(rect.y * DSF);
+    const width = Math.round(rect.width * DSF);
+    const height = Math.round(rect.height * DSF);
+    if (left + width <= meta.width && top + height <= meta.height) {
+      await sharp(shot)
+        .extract({ left, top, width, height })
+        .resize(size, size, { fit: 'cover' })
+        .webp({ quality: 82, effort: 4 })
+        .toFile(path.join(OUT_DIR, file));
+    } else {
+      const item = byId.get(demoUuidToHex(tiles[i].id));
+      if (!item) throw new Error(`No R2 asset for partial tile ${tiles[i].id}`);
+      const res = await fetch(mediaUrl(item));
+      if (!res.ok) throw new Error(`Failed to download partial tile ${tiles[i].id}: HTTP ${res.status}`);
+      await sharp(Buffer.from(await res.arrayBuffer()))
+        .resize(size, size, { fit: 'cover' })
+        .webp({ quality: 82, effort: 4 })
+        .toFile(path.join(OUT_DIR, file));
+    }
     exported.push({
       file,
       assetId: tiles[i].id,
@@ -492,7 +535,7 @@ async function exportHeroTiles(shot, tiles) {
   return exported;
 }
 
-async function capture(browser, base, spec, curated) {
+async function capture(browser, base, spec, curated, byId) {
   const params = new URLSearchParams({
     heroCapture: '1',
     theme: spec.theme,
@@ -562,16 +605,23 @@ async function capture(browser, base, spec, curated) {
     const tiles = await measureTiles(page);
     if (!tiles.length) throw new Error(`No visible gallery tiles measured at ${url}`);
 
-    const targetInfo = await identifyTargetTiles(page, target.index);
-    // Tiles 1-6 must be exactly heroIds[0..5] (DOM uuid = hexToDemoUuid(id)).
+    // Laptop captures overlay-manage the whole visible grid: the 3
+    // incoming tiles plus as many existing tiles as are fully visible
+    // (their finals extend 3 slots into the partially-visible next row,
+    // clipped to the screen rect in the hero). Phone captures only need
+    // the first 6 identified for ordering assertions.
+    const groupCount = spec.hideTargetTiles ? tiles.length + 3 : 6;
+    const targetInfo = await identifyTargetTiles(page, target.index, groupCount, tiles.length);
+    // Group tiles must be exactly heroIds[0..groupCount-1] in order
+    // (DOM uuid = hexToDemoUuid(id)).
     const expectedIds = curated.photos
-      .slice(0, 6)
+      .slice(0, groupCount)
       .map((p) => hexToDemoUuid(p.id))
       .join(',');
     const actualIds = targetInfo.tiles.map((t) => t.id).join(',');
     if (actualIds !== expectedIds) {
       throw new Error(
-        `Group tiles are not heroIds[0..5] in order.\n  expected: ${expectedIds}\n  actual:   ${actualIds}`,
+        `Group tiles are not heroIds[0..${groupCount - 1}] in order.\n  expected: ${expectedIds}\n  actual:   ${actualIds}`,
       );
     }
     let heroTiles;
@@ -580,14 +630,15 @@ async function capture(browser, base, spec, curated) {
       // Export from the unhidden Retina screenshot so crop/color match the
       // gallery exactly, before the laptop tiles are hidden below.
       const unhidden = await page.screenshot({ type: 'png' });
-      const exported = await exportHeroTiles(unhidden, targetInfo.tiles);
+      const exported = await exportHeroTiles(unhidden, targetInfo.tiles, byId);
       heroTiles = exported.slice(0, 3);
-      existingTiles = exported.slice(3, 6);
+      existingTiles = exported.slice(3);
     }
     if (spec.hideTargetTiles) {
-      // Hide all 6 group tiles (3 incoming + 3 existing): the hero overlays
-      // supply every one of them, starting with the existing photos already
-      // arranged in the first row, so no baked duplicates or empty boxes.
+      // Hide every overlay-managed tile (3 incoming + existing): the hero
+      // overlays supply all of them, starting with the existing photos
+      // already arranged from the first position, so no baked duplicates
+      // and no empty holes anywhere in the visible grid.
       await hideTargetTiles(page, targetInfo.tiles.map((t) => t.id));
     }
 
@@ -614,6 +665,15 @@ async function capture(browser, base, spec, curated) {
       dimensions: { width: meta.width, height: meta.height },
       bytes: size,
       tiles,
+      // Rects (in % of the screenshot) for every identified group tile,
+      // including partially-visible finals beyond the fully-visible set.
+      groupTileRects: targetInfo.tiles.map((t) => ({
+        id: t.id,
+        x: round2((t.rect.x / spec.viewport.width) * 100),
+        y: round2((t.rect.y / spec.viewport.height) * 100),
+        width: round2((t.rect.width / spec.viewport.width) * 100),
+        height: round2((t.rect.height / spec.viewport.height) * 100),
+      })),
       targetLabel: targetInfo.label,
       targetTiles: targetInfo.tiles.slice(0, 3).map((t) => ({ id: t.id, label: t.label })),
       groupTiles: targetInfo.tiles.map((t) => ({ id: t.id, label: t.label })),
@@ -637,7 +697,7 @@ async function main() {
   const results = [];
   try {
     for (const spec of CAPTURES) {
-      const result = await capture(browser, base, spec, curated);
+      const result = await capture(browser, base, spec, curated, byId);
       results.push(result);
       console.log(
         `${result.key}: ${result.dimensions.width}x${result.dimensions.height} ` +
@@ -653,12 +713,11 @@ async function main() {
   // exported them (laptop light).
   const heroSource = results.find((r) => r.heroTiles);
   if (!heroSource) throw new Error('No capture exported hero tiles');
-  const expectedIds = heroSource.groupTiles.map((t) => t.id).join(',');
+  const expectedIds = heroSource.groupTiles.map((t) => t.id);
   for (const r of results) {
-    if (r.groupTiles.map((t) => t.id).join(',') !== expectedIds) {
-      throw new Error(
-        `${r.key} group tiles differ: ${r.groupTiles.map((t) => t.id).join(',')} vs ${expectedIds}`,
-      );
+    const ids = r.groupTiles.map((t) => t.id);
+    if (ids.join(',') !== expectedIds.slice(0, ids.length).join(',')) {
+      throw new Error(`${r.key} group tiles are not a prefix of the exported group: ${ids.join(',')}`);
     }
   }
   console.log(
@@ -676,6 +735,7 @@ async function main() {
       dimensions: r.dimensions,
       bytes: r.bytes,
       tiles: r.tiles,
+      groupTileRects: r.groupTileRects,
     };
   }
   const data = {

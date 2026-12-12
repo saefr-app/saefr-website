@@ -671,6 +671,13 @@ body.hero-motion .hero-devices {
   pointer-events: none;
 }
 
+/* Laptop overlays cover the whole visible grid, including finals that
+   extend into the partially-visible bottom row; clip them to the exact
+   screen rect (frame % from SCREEN_RECTS in capture-hero.mjs). */
+.laptop .gallery-overlay {
+  clip-path: inset(2.74% 7.4% 11.05% 7.41%);
+}
+
 /* Incoming-photo slot: invisible until its photo arrives. Before arrival
    the position is occupied by an existing library photo (see below), so
    the grid looks normally arranged with no placeholder boxes. */

@@ -48,7 +48,15 @@ const tilesFor = (device: 'laptopDark' | 'phoneDark', list: typeof heroTiles) =>
   });
 const laptopTiles = tilesFor('laptopDark', heroTiles);
 const phoneTiles = tilesFor('phoneDark', heroTiles);
-const existingLaptopTiles = tilesFor('laptopDark', existingTiles);
+/* Existing finals include partially-visible tiles beyond the fully-visible
+   set, so look them up in groupTileRects (all identified group tiles). */
+const existingLaptopTiles = existingTiles.flatMap((h) => {
+  const t = heroCaptures.captures.laptopDark.groupTileRects.find((x) => x.id === h.assetId);
+  return t ? [t] : [];
+});
+/* Final positions in gallery order: incoming 1-3, then existing 4..N.
+   Existing tile i starts at orderedFinals[i] (front of the grid). */
+const orderedLaptopFinals = [...laptopTiles, ...existingLaptopTiles];
 
 export default function HeroSection() {
   return (
@@ -215,7 +223,7 @@ export default function HeroSection() {
                       data-existing={i}
                       data-final-left={finalStyle.left}
                       data-final-top={finalStyle.top}
-                      style={tileStyle('laptop', laptopTiles[i])}
+                      style={tileStyle('laptop', orderedLaptopFinals[i])}
                     >
                       <img src={`/landing/${existingTiles[i].file}`} alt="" draggable="false" />
                     </span>
