@@ -17,9 +17,15 @@ export default defineConfig({
   redirects: {
     '/overview': '/01-overview/what-is-saefr-photos/',
     '/quickstart': '/02-install/docker-compose/',
-    '/architecture': '/05-architecture-and-contributions/architecture-and-contributions/',
+    '/architecture': '/05-architecture-and-contributions/architecture/',
     '/security': '/04-administration/administration-and-security/',
-    '/limitations': '/06-roadmap-and-faq/roadmap-and-faq/',
+    '/limitations': '/05-architecture-and-contributions/architecture/',
+    // Renamed hand-written pages after deduplication in favour of the
+    // CI/CD-synced saefr-photos docs (see scripts/sync-from-photos.mjs).
+    '/01-overview/features-and-roadmap': '/01-overview/features/',
+    '/05-architecture-and-contributions/architecture-and-contributions':
+      '/05-architecture-and-contributions/contributing/',
+    '/06-roadmap-and-faq/roadmap-and-faq': '/06-roadmap-and-faq/faq/',
   },
   vite: { plugins: [tailwindcss()] },
   integrations: [

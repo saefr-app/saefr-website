@@ -1,5 +1,9 @@
 {
-  "title": "Architecture & Contributions",
-  "pages": ["architecture-and-contributions", "architecture", "local-setup"],
+  "title": "Architecture & Development",
+  "pages": [
+    "architecture",
+    "local-setup",
+    "contributing"
+  ],
   "defaultOpen": true
 }

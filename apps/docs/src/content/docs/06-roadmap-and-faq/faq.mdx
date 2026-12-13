@@ -1,14 +1,9 @@
 ---
-title: Roadmap & FAQ
-description: What's planned after Alpha, answers to common questions about privacy, hardware, and setup, and how to reach the Saefr team.
+title: FAQ
+description: Answers to common questions about privacy, hardware, and setup, and how to reach the Saefr team.
 ---
 
-## Roadmap
-The planned direction after Alpha is maintained upstream as a three-phase roadmap — Alpha (current release), Beta, and v1.0 — covering bulk Trash actions, WebP derivatives, video, albums/search, mobile apps, professional formats, sharing, and local intelligence, without ever changing the principle that you own your data and keep it private.
-
-See the synced [Roadmap](/06-roadmap-and-faq/roadmap/) for the phase-by-phase plan, and the [Post-Alpha Backlog](/06-roadmap-and-faq/post-alpha-backlog/) for the deferred work tracked by GitHub issue (#44–#52), including automatic Trash expiry and bulk selection.
-
----
+For what is planned after Alpha, see the canonical synced [Roadmap](/06-roadmap-and-faq/roadmap/) and [Post-Alpha Backlog](/06-roadmap-and-faq/post-alpha-backlog/).
 
 ## Frequently Asked Questions
 ### Privacy and Data Ownership
@@ -27,22 +22,16 @@ No. Original `JPEG`, `PNG`, and `WebP` uploads are stored byte for byte in `orig
 ### System Specs and Hardware
 **What Do I Need to Run the Alpha?**
 
-- **Operating System:** Linux with **Kernel 6.9 or Newer**, and a local **`ext4`** mount for the photo storage directory.
-- **Minimum Hardware:** `2 vCPUs` and `1–2 GB RAM` for a modest personal setup.
-- **Recommended Hardware:** `2–4 vCPUs` and `4+ GB RAM`, for smoother concurrent thumbnailing and metadata extraction.
-- **Storage:** Enough local `ext4` space for your original photos, plus roughly 5–15% for thumbnails and database indexes.
-- **Software:** Docker Engine with Compose `v2.20` or newer. For local development, you'll need Node.js `24`, PostgreSQL `18`, and Redis `7.4` instead.
-
-We're also working on making Saefr Photos run well on lower-end and older self-hosted devices.
+See [Requirements & Quick Start](/01-overview/requirements-and-quickstart/) for hardware expectations, and Step 0 of the canonical synced [Docker Compose](/02-install/docker-compose/) guide for the authoritative operating-system, kernel, filesystem, and Docker requirements. For local development instead of Compose, see [Local Setup](/05-architecture-and-contributions/local-setup/).
 
 **Why Does the Alpha Require Local `ext4` Instead of NFS or `btrfs`?**
 
-The Alpha supports one storage identity check, `linux-ext4-v1` (`FS_IOC_GETFSUUID`). It lets the server prove that the expected storage mount is attached before it serves, stores, or permanently deletes any media. Each additional filesystem needs its own verification before we can support it.
+The Alpha supports one storage identity check, `linux-ext4-v1` (`FS_IOC_GETFSUUID`). It lets the server prove that the expected storage mount is attached before it serves, stores, or permanently deletes any media. Each additional filesystem needs its own verification before we can support it. See [Storage Operations](/04-administration/storage-operations/) for the binding model.
 
 ### Setup and Troubleshooting
 **Why Does My Browser Warn About a Certificate at `https://localhost:8443`?**
 
-In local mode, Caddy issues a self-signed TLS certificate from its internal CA (`tls internal`), so this warning is expected on your first visit. You can continue past it on a local setup, trust Caddy's root certificate, or switch to a custom domain with automatic Let's Encrypt HTTPS.
+In local mode, Caddy issues a self-signed TLS certificate from its internal CA (`tls internal`), so this warning is expected on your first visit. You can continue past it on a local setup, trust Caddy's root certificate, or switch to a custom domain with automatic Let's Encrypt HTTPS. See [HTTPS, Upgrades & Backups](/02-install/https-upgrades-and-backups/) and Step 6 of [Docker Compose](/02-install/docker-compose/).
 
 **Why Are Logins or Uploads Rejected with an Origin or CSRF Error?**
 

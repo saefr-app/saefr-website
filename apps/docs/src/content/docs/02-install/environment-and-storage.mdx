@@ -45,6 +45,8 @@ Saefr Photos doesn't write to whatever directory happens to be mounted. During `
 2. It records distinct UUID markers in two places: PostgreSQL (`storage_binding`) and `/config/storage.env`, which lives in the `config` Docker volume.
 3. Each time the API starts after that, it checks those bindings before it allows media reads, uploads, or permanent deletions. This prevents the wrong disk or volume from being mounted by accident.
 
+The canonical operator-level binding model — marker versions, provisioning, historical adoption, and relocation — is in the synced [Storage Operations](/04-administration/storage-operations/) page.
+
 ## Persistent Volumes
 `docker/compose.yml` creates five named Docker volumes in addition to your host bind mount:
 
