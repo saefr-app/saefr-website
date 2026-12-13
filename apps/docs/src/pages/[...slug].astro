@@ -21,9 +21,14 @@ const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
 // `/` is exported as `/index.md`, every other page as `<url>.md`.
 const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
+// `<title> — Saefr Photos Docs` on subpages; a fixed title on the homepage.
+const fullTitle =
+  page.url === '/'
+    ? 'Saefr Photos Docs — Self-Hosting, Architecture & Setup'
+    : `${page.data.title} — Saefr Photos Docs`;
 ---
 
-<Layout title={page.data.title} description={page.data.description}>
+<Layout title={fullTitle} description={page.data.description}>
   <Docs
     client:load
     transition:persist="docs"
