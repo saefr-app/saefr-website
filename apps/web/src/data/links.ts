@@ -10,8 +10,8 @@ export const DISCUSSIONS_URL = `${GITHUB_URL}/discussions`;
 export const DOCS = {
   overview: `${DOCS_URL}/overview/`,
   quickstart: `${DOCS_URL}/quickstart/`,
-  architecture: `${DOCS_URL}/architecture/`,
-  contributing: `${DOCS_URL}/architecture/#contributing-to-saefr-photos`,
+  architecture: `${DOCS_URL}/05-architecture-and-contributions/architecture/`,
+  contributing: `${DOCS_URL}/05-architecture-and-contributions/contributing/`,
   security: `${DOCS_URL}/security/`,
   limitations: `${DOCS_URL}/limitations/`,
 };

@@ -15,13 +15,13 @@ Saefr Photos is meant to run comfortably on modest hardware. You don't need serv
 How much storage you need depends on your library. On top of the size of your photos, plan for roughly 5–15% extra for JPEG thumbnails and database indexes.
 
 ## Software Prerequisites
-- **Operating System:** Linux. Provisioned storage bindings require an `ext4` filesystem, and the Docker Compose install requires kernel 6.9 or newer.
-- **Docker and Docker Compose:** These run **PostgreSQL 18** and **Redis 7.4** with persistent named volumes.
-- **Node.js 24:** Used to run the API server and build the web UI in early self-hosted setups.
+- **Operating System:** Linux with kernel 6.9 or newer, and a local `ext4` filesystem for the storage root.
+- **Docker and Docker Compose:** For the recommended install (Compose v2.20 or newer), which runs **PostgreSQL 18** and **Redis 7.4** with persistent named volumes.
+- **Node.js 24:** Only for running from source in development — see [Local Setup](/05-architecture-and-contributions/local-setup/).
 
 ## Quick Start Overview
-1. **Start the Database and Queue.** Configure `.env`, then start PostgreSQL 18 and Redis 7.4 with `compose.yml`.
-2. **Initialize the Database and Storage.** Run the versioned database migrations and provision separate `originals/` and `thumbnails/` storage directories.
-3. **Create an Admin and Launch.** Bootstrap your first administrator account, then start the API and web UI.
+The authoritative step-by-step setup is maintained in the canonical synced guides:
 
-The Install and self-hosting section has the full step-by-step instructions.
+- **Recommended install:** [Docker Compose](/02-install/docker-compose/) — prepare storage, configure `.env`, run first-time setup, and sign in.
+- **Development from source:** [Local Setup](/05-architecture-and-contributions/local-setup/) — infrastructure, migrations/storage provisioning, and starting the API and web client.
+- **Reference:** [Environment & Storage Reference](/02-install/environment-and-storage/) for every `docker/.env` variable.

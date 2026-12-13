@@ -1,5 +1,5 @@
 ---
-title: Administration & Security
+title: Accounts & Security
 description: Manage user accounts, understand how owner isolation works, and keep background maintenance running smoothly.
 ---
 
@@ -89,22 +89,17 @@ Photos and metadata are private to the account that uploaded them.
 
 ### Storage Integrity
 - Media paths (`storage_path`) are internal and never appear in public API responses.
-- Before it serves, uploads, or deletes a file, the server checks that the mounted `originals/` and `thumbnails/` directories match the `storage_binding` identity (`linux-ext4-v1`) stored in PostgreSQL. If the wrong disk is attached or a volume isn't mounted, the server refuses to proceed (it "fails closed") rather than guessing.
+- Before it serves, uploads, or deletes a file, the server checks that the mounted `originals/` and `thumbnails/` directories match the `storage_binding` identity (`linux-ext4-v1`) stored in PostgreSQL. If the wrong disk is attached or a volume isn't mounted, the server refuses to proceed (it "fails closed") rather than guessing. The canonical binding model is in [Storage Operations](/04-administration/storage-operations/); the Compose-facing summary is in [Environment & Storage Reference](/02-install/environment-and-storage/).
 
 ### Container and Network Isolation
-- Only Caddy (`web`) publishes ports: `8080` and `8443`, or `80` and `443` for a public domain. PostgreSQL, Redis, and the API run only on internal Docker networks.
-- Application containers run unprivileged as `SAEFR_UID:SAEFR_GID`, with `cap_drop: [ALL]`, `no-new-privileges:true`, and a read-only root filesystem.
+See the security invariants in the canonical synced [Docker Compose](/02-install/docker-compose/) guide (only Caddy publishes ports; app containers run unprivileged with `cap_drop: [ALL]`, `no-new-privileges`, and a read-only root filesystem) and [HTTPS, Upgrades & Backups](/02-install/https-upgrades-and-backups/).
 
 ---
 
 ## Background Jobs and Maintenance
-To keep uploads quick on modest hardware, Saefr hands heavier post-upload and cleanup work to a **Redis + BullMQ** background queue instead of making the browser wait.
-
-### What Runs in the Background
-- **Metadata Extraction After Upload.** Once an image's original and its thumbnail are safely stored, background jobs read the `EXIF` fields: capture date and time, timezone offset, width, height, and orientation, camera and lens details, exposure settings, and raw GPS coordinates when present. The results go into PostgreSQL, which keeps your timeline accurate.
-- **Deletion and Recovery.** When you confirm a permanent deletion from **Trash**, the database commits an atomic deletion receipt first. Background execution and recovery then finish removing the files from disk. Anything that gets interrupted stays listed under **Pending Deletions** until it's confirmed complete.
+To keep uploads quick on modest hardware, Saefr hands heavier post-upload and cleanup work to a **Redis + BullMQ** background queue instead of making the browser wait. How the worker, queue, and deletion journal fit together is described in the canonical synced [Architecture](/05-architecture-and-contributions/architecture/) page.
 
 ### Operator Guidelines
 - **Keep Redis Persistent and Non-Evicting.** `docker/compose.yml` configures Redis 7.4 with `--appendonly yes` and `--maxmemory-policy noeviction`, so queued jobs aren't evicted when memory is tight. Keep these flags if you run your own Redis setup.
 - **Don't Flush Redis.** Avoid `FLUSHALL` and `FLUSHDB`, and don't delete the `redis_data` volume while metadata jobs or pending deletions are in progress.
-- **Migrations Are Explicit.** The API server never changes your database schema on its own at startup. Apply pending migrations deliberately, using `setup` or `node dist/database/migrations/cli.js up`, as part of your backup routine.
+- **Migrations Are Explicit.** The API server never changes your database schema on its own at startup. Apply pending migrations deliberately, as described in the canonical synced [Database Migrations](/04-administration/database-migrations/) page, as part of your backup routine.

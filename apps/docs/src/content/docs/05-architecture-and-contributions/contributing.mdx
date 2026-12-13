@@ -1,0 +1,34 @@
+---
+title: Contributing
+description: How to develop Saefr Photos locally and contribute changes.
+---
+
+The as-implemented system — services, storage bindings, background queue, upload pipeline, and repository layout — is documented in the canonical synced [Architecture](/05-architecture-and-contributions/architecture/) page, including its architecture diagram. The step-by-step runbook for running from source is in [Local Setup](/05-architecture-and-contributions/local-setup/). Storage binding details are in [Storage Operations](/04-administration/storage-operations/) and schema changes in [Database Migrations](/04-administration/database-migrations/).
+
+<Callout type="warn" title="Keep development data disposable">
+  Use a fresh database and empty storage directories, and never point a development checkout at a live library. Keep independent backups of irreplaceable photos.
+</Callout>
+
+## Contributing to Saefr Photos
+Contributions are welcome: bug reports, documentation fixes, and focused pull requests alike.
+
+### Branching & PR Workflow
+- Fork the repository and branch from the current default branch; keep one logical change per branch.
+- Match the surrounding code style and keep user-facing copy in plain, calm language.
+- Describe the change, the user impact, and how you verified it in the pull request.
+- Link the issue or discussion the change addresses when one exists.
+
+### Required Verification Checks
+Before opening a pull request, run the project's verification commands for the areas you touched:
+
+- **Server:** type checks and tests from `server/`.
+- **Web:** type checks and the production build from `web/`.
+- **Docs:** a docs build when you edit Markdown, so broken links and frontmatter surface early.
+
+If a check cannot run in your environment, say so in the pull request instead of silently skipping it.
+
+### Data Safety Guidelines for Contributors
+- **Never Commit Secrets.** `docker/.env`, generated storage bindings, and TLS material stay out of version control.
+- **Never Run Destructive Volume Commands on Shared Data.** `docker compose down -v` destroys `db_data`, `redis_data`, `config`, and `caddy_data`.
+- **Preserve Storage Markers.** `.saefr-storage.json` files and the `config` volume are part of the storage identity check; deleting them fails closed.
+- **Use Disposable Media in Tests.** Do not test against real personal libraries, and pause writes before snapshotting for backups.

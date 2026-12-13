@@ -1,5 +1,10 @@
 {
   "title": "Roadmap & FAQ",
-  "pages": ["roadmap-and-faq", "roadmap", "post-alpha-backlog", "external:[Product timeline](https://saefr.app/roadmap/)"],
+  "pages": [
+    "roadmap",
+    "post-alpha-backlog",
+    "faq",
+    "external:[Product timeline](https://saefr.app/roadmap/)"
+  ],
   "defaultOpen": true
 }

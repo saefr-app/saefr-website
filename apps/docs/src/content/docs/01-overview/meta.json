@@ -1,5 +1,9 @@
 {
   "title": "Overview",
-  "pages": ["what-is-saefr-photos", "features-and-roadmap", "requirements-and-quickstart"],
+  "pages": [
+    "what-is-saefr-photos",
+    "features",
+    "requirements-and-quickstart"
+  ],
   "defaultOpen": true
 }
