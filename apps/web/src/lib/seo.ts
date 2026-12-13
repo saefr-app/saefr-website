@@ -7,19 +7,12 @@ interface Seo {
   description: string;
 }
 
-/** Canonical production URL for a route, always with a trailing slash. */
-export function canonicalUrl(pathname: string): string {
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return `${SITE_URL}${path}`;
-}
-
 /** Keep the document title, description and canonical URL in sync per route. */
 export function useSeo({ title, description }: Seo) {
   const { pathname } = useLocation();
 
   useEffect(() => {
     document.title = title;
-    const url = canonicalUrl(pathname);
 
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!meta) {
@@ -35,21 +28,13 @@ export function useSeo({ title, description }: Seo) {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = url;
+    canonical.href = `${SITE_URL}${pathname}`;
 
-    const setProperty = (property: string, content: string) => {
-      const el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
-      el?.setAttribute('content', content);
-    };
-    setProperty('og:title', title);
-    setProperty('og:description', description);
-    setProperty('og:url', url);
-
-    const setNamed = (name: string, content: string) => {
-      const el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-      el?.setAttribute('content', content);
-    };
-    setNamed('twitter:title', title);
-    setNamed('twitter:description', description);
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    ogTitle?.setAttribute('content', title);
+    const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    ogDescription?.setAttribute('content', description);
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    ogUrl?.setAttribute('content', `${SITE_URL}${pathname}`);
   }, [title, description, pathname]);
 }
