@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { gitConfig } from './shared';
+import { photosGitHubUrl } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -12,7 +12,7 @@ export function baseOptions(): BaseLayoutProps {
       ),
       url: '/',
     },
-    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    githubUrl: photosGitHubUrl,
     links: [
       { text: 'Website', url: 'https://saefr.app', external: true },
       { text: 'Roadmap', url: 'https://saefr.app/roadmap/', external: true },
