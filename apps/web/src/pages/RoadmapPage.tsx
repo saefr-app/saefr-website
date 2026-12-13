@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo';
 
 export default function RoadmapPage() {
   useSeo({
-    title: 'Saefr - Roadmap',
+    title: 'Roadmap — Saefr Photos',
     description:
       'Track what is live in the Saefr Photos Alpha today and what is planned for Beta and v1.0.',
   });

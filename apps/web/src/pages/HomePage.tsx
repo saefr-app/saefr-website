@@ -6,9 +6,9 @@ import { useSeo } from '../lib/seo';
 
 export default function HomePage() {
   useSeo({
-    title: 'Saefr - Home',
+    title: 'Saefr Photos — Self-Hosted, Privacy-First Photo Management',
     description:
-      'Private, open-source photo management you can host yourself. The current Alpha supports photos on Linux, with video planned.',
+      'Own your photo library on your own hardware. Open-source, self-hosted photo management with Docker Compose, background processing, and a live browser demo.',
   });
 
   useEffect(() => initLandingMotion(), []);
