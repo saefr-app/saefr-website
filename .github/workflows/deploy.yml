@@ -1,0 +1,64 @@
+name: Deploy Website & Docs (Cloudflare Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website-docs
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/web/package-lock.json
+            apps/docs/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix apps/web
+          npm ci --prefix apps/docs
+
+      - name: Check both apps
+        run: npm run check
+
+      - name: Build both apps
+        run: npm run build
+
+      - name: Verify build outputs
+        run: |
+          test -f apps/web/dist/index.html
+          test -f apps/docs/dist/index.html
+
+      - name: Deploy landing page to Cloudflare Pages (saefr-web)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=saefr-web --branch=main --commit-dirty=true
+
+      - name: Deploy docs site to Cloudflare Pages (saefr-docs)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/docs/dist --project-name=saefr-docs --branch=main --commit-dirty=true
