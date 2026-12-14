@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
-import '../../styles/mobile-chrome.css';
 import { initChrome } from '../../lib/chrome';
 import SiteFooter from './SiteFooter';
 import SiteHeader from './SiteHeader';
