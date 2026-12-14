@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Shared site chrome — responsive header/footer and scroll offsets.
+   Imported by SiteLayout, after photos-landing.css and marketing.css, so these
+   later rules win over the base chrome without editing the page stylesheets.
+   ========================================================================== */
+
+:root {
+  /* Measured from the rendered fixed header by initChrome(). Always px. */
+  --site-header-height: 0px;
+  /* Minimum clear space between the fixed header and an anchor/focus target. */
+  --site-header-gap: 8px;
+}
+
+/* Shared scroll contract: fragment jumps, scrollIntoView() and focus scrolling
+   stop below the fixed header. Page-level scroll-margin rules should consume
+   --site-header-height instead of hardcoding a header offset. */
+html {
+  scroll-padding-top: calc(var(--site-header-height) + var(--site-header-gap));
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  padding-block: 0.75rem;
+}
+
+/* Wrap from the header's own content width so the nav and the controls never
+   share a hit area — including with fallback fonts or enlarged text. The side
+   inset stays at 40px (2.5rem at the default root size) so text enlargement
+   cannot double it and squeeze the controls. */
+.header-inner {
+  width: min(100% - 40px, 78rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+}
+
+.header-brand {
+  order: 1;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  align-items: center;
+  line-height: 1.2;
+  /* 44 CSS px stays a 44 px target when only the text is enlarged. */
+  min-height: 44px;
+}
+
+.header-nav {
+  order: 2;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.header-nav a {
+  line-height: 1.2;
+  min-height: 44px;
+}
+
+.header-controls {
+  order: 3;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  min-width: max-content;
+  column-gap: 0.55rem;
+  row-gap: 0.35rem;
+}
+
+.header-install {
+  height: auto;
+  line-height: 1.2;
+  min-height: 44px;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 900px) {
+  /* Let the stacked footer column shrink below its content's min-content
+     width; the wrapping rules below keep the text inside it. */
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-block: 0.375rem;
+  }
+
+  .header-inner {
+    column-gap: 0.25rem;
+    row-gap: 0.1rem;
+  }
+
+  .header-brand {
+    flex: 1 1 auto;
+  }
+
+  .header-controls {
+    order: 2;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+    margin-inline-start: auto;
+    column-gap: 0.3rem;
+  }
+
+  .header-nav {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .header-nav a {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.84rem;
+  }
+
+  .header-install {
+    padding-inline: 0.4rem;
+  }
+
+  /* The 44 px link rows add height; trim surrounding footer gaps so the
+     shared footer still scans on short screens. */
+  .footer-sky {
+    padding-top: 1.3rem;
+    padding-bottom: 1rem;
+    /* Keep the default-root inset in px: a doubled root font must not
+       double the side padding and squeeze the card's content. */
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .grass-card {
+    padding-top: 1.9rem;
+    padding-inline: clamp(18.4px, 3vw, 38.4px);
+  }
+
+  .footer-top {
+    gap: 1.3rem;
+  }
+
+  .footer-bottom {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-links {
+    gap: 0.8rem 1rem;
+    /* Keep the base two-column layout wherever an 8rem track still fits,
+       and stack only when a doubled root font leaves no usable column. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  /* Same reasoning as the insets: the default-root card gutter in px. */
+  .grass-card {
+    width: min(100% - 24px, 68rem);
+  }
+
+  /* A 6rem track keeps two columns at 320px with the default root font;
+     at 200% text the tracks no longer fit and the groups stack. */
+  .footer-links {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  }
+}
+
+/* ---------- footer ---------- */
+
+.footer-group ul {
+  gap: 0;
+}
+
+.footer-group li {
+  min-width: 0;
+}
+
+.footer-group a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+/* Headings and the brand copy are single long words; let them break (with
+   hyphenation preferred) instead of painting past the card. */
+.footer-group h3,
+.footer-brand h2 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.footer-brand p {
+  overflow-wrap: anywhere;
+}
+
+.footer-brand p a {
+  white-space: normal;
+}
+
+.footer-bottom {
+  flex-wrap: wrap;
+}
+
+.footer-bottom > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom a {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+}
+
+/* ---------- focus ---------- */
+
+/* Keep focus rings inside the narrow header edge. */
+.site-header :focus-visible {
+  outline-offset: 1px;
+}

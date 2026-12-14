@@ -33,6 +33,30 @@ export default function RoadmapPage() {
       </section>
 
       <section className="wrap" aria-label="Product milestones">
+        {/* Compact phase index: with Alpha open by default its checklist is
+            long, so planned milestones are reachable in the first viewport
+            without scrolling past every Alpha item first. */}
+        <nav className="roadmap-phase-nav" aria-label="Roadmap phases">
+          <ul className="roadmap-phase-list">
+            {roadmapPhases.map((phase) => (
+              <li key={phase.id}>
+                <a
+                  className={`roadmap-phase-link${phase.released ? ' is-current' : ''}`}
+                  href={`#${phase.id}`}
+                >
+                  <span className="roadmap-phase-link-name">
+                    {phase.name.replace(/^Saefr Photos\s+/, '')}
+                  </span>
+                  <span className="roadmap-phase-link-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="roadmap-phase-link-status">{phase.status}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <ol className="roadmap-timeline">
           {roadmapPhases.map((phase) => {
             const isOpen = openIds.has(phase.id);
@@ -46,29 +70,40 @@ export default function RoadmapPage() {
                   <span>{phase.period}</span>
                 </span>
                 <article className="roadmap-card">
-                  <header className="roadmap-card-head">
-                    <div>
-                      <h2>{phase.name}</h2>
-                      <p className="roadmap-version">{phase.version}</p>
-                    </div>
-                    <div className="roadmap-card-tools">
-                      <span className={`roadmap-status${phase.released ? ' is-current' : ''}`}>
+                  {/* The whole header is the disclosure control (≥44px tall),
+                      so the title, version, status and chevron all toggle the
+                      details. A native <button> inside the <h2> keeps keyboard
+                      activation (Enter/Space) and focus on the control while
+                      preserving heading semantics for assistive tech. */}
+                  <h2 className="roadmap-card-title">
+                    <button
+                      className="roadmap-toggle"
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`${phase.id}-details`}
+                      onClick={() => toggle(phase.id)}
+                    >
+                      <span className="roadmap-toggle-text">
+                        {phase.name}
+                        <span className="roadmap-version">{phase.version}</span>
+                      </span>
+                      <span
+                        className={`roadmap-status${phase.released ? ' is-current' : ''}`}
+                        aria-hidden="true"
+                      >
                         {phase.status}
                       </span>
-                      <button
-                        className="roadmap-toggle"
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`${phase.id}-details`}
-                        onClick={() => toggle(phase.id)}
-                      >
-                        <span className="sr-only">
-                          {isOpen ? 'Hide' : 'Show'} {phase.name} details
+                      <span className="roadmap-toggle-action" aria-hidden="true">
+                        <span className="roadmap-toggle-label">
+                          {isOpen ? 'Hide details' : 'Show details'}
                         </span>
-                        <ChevronDown />
-                      </button>
-                    </div>
-                  </header>
+                        <ChevronDown className="roadmap-toggle-chevron" />
+                      </span>
+                      <span className="sr-only">
+                        {isOpen ? 'Hide' : 'Show'} {phase.name} details
+                      </span>
+                    </button>
+                  </h2>
                   <p className="roadmap-summary">{phase.summary}</p>
                   <div className="roadmap-details" id={`${phase.id}-details`} hidden={!isOpen}>
                     <ul className="roadmap-points">
