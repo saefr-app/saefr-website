@@ -7,12 +7,10 @@ export default function SiteHeader() {
   return (
     <header className="site-header" data-header>
       <div className="header-inner">
-        <div className="header-brand">
-          <Link className="brand" to="/" aria-label="Saefr Photos home">
-            <b>Saefr</b>
-            <span>Photos</span>
-          </Link>
-        </div>
+        <Link className="brand" to="/" aria-label="Saefr Photos home">
+          <b>Saefr</b>
+          <span>Photos</span>
+        </Link>
         <nav className="header-nav" aria-label="Primary">
           <NavLink
             to="/roadmap"
