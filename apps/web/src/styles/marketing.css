@@ -97,70 +97,6 @@
   list-style: none;
 }
 
-/* ---------- phase index ---------- */
-
-/* Compact, labeled jump links in the initial viewport. Alpha opens by
-   default (see RoadmapPage), so without this the planned milestones sit
-   hundreds of pixels below a long Alpha checklist on narrow screens. */
-.roadmap-phase-nav {
-  max-width: 60rem;
-  margin: 0 auto clamp(1.4rem, 3vw, 2.2rem);
-}
-
-.roadmap-phase-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.roadmap-phase-list li {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.roadmap-phase-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.75rem; /* 44px target */
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--roadmap-card-bg);
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.roadmap-phase-link:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
-.roadmap-phase-link.is-current {
-  border-color: transparent;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.roadmap-phase-link-name,
-.roadmap-phase-link-status {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.roadmap-phase-link-sep {
-  flex: none;
-  opacity: 0.6;
-}
-
 /* One continuous rail behind every dated node, starting at the first dot. */
 .roadmap-timeline::before {
   content: "";
@@ -472,13 +408,15 @@
     --rail-gap: 1.45rem;
   }
 
+  /* Centre the 10px dot on the date chip: cap height = 0.72rem * 1.2 +
+     2 * 0.34rem padding + 2px border, so half is 0.772rem + 1px. */
   .roadmap-timeline::before {
-    top: calc(0.3rem + 5px);
+    top: calc(0.772rem + 1px);
     bottom: 1.4rem;
   }
 
   .roadmap-entry::after {
-    top: 0.3rem;
+    top: calc(0.772rem - 4px);
     left: calc(var(--rail) - 5px);
   }
 
@@ -561,12 +499,6 @@
 
   .roadmap-toggle-label {
     min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  /* Phase jump links: same min-content hazard for long status words. */
-  .roadmap-phase-link-name,
-  .roadmap-phase-link-status {
     overflow-wrap: anywhere;
   }
 

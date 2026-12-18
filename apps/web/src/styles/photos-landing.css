@@ -621,6 +621,9 @@ body.hero-motion .hero-devices {
      no longer changes the rendered artwork width. */
   width: clamp(112px, 18vw, 222px);
   z-index: 3;
+  /* Phone-screen overlays (Backup pill, status HUD) size from cqw so they
+     stay proportionally layered on the handset at every rendered width. */
+  container-type: inline-size;
 }
 
 .laptop {
@@ -875,11 +878,12 @@ body.hero-motion .hero-devices {
   min-width: 6.1em;
   padding: 0.52em 0.78em 0.58em;
   border-radius: 999px;
-  border: 1px solid transparent;
+  border: 0.11em solid transparent;
   background: transparent;
   color: var(--device-panel-text);
   font-family: var(--display);
-  font-size: 7.4px;
+  /* 7.4px on the desktop 222px handset, proportional on every viewport. */
+  font-size: 3.33cqw;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -903,7 +907,7 @@ body.hero-motion .hero-devices {
   left: 0.85em;
   right: 0.85em;
   bottom: 0.3em;
-  height: 1px;
+  height: 0.14em;
   border-radius: 1px;
   background: currentColor;
   opacity: 0;
@@ -1114,14 +1118,15 @@ body.hero-motion .hero-devices {
   bottom: 14%;
   display: flex;
   flex-direction: column;
-  gap: clamp(2px, 0.3vw, 4px);
-  padding: clamp(3px, 0.48vw, 7px) clamp(4px, 0.6vw, 9px) clamp(4px, 0.56vw, 8px);
-  border-radius: clamp(3px, 0.42vw, 7px);
+  gap: 0.42em;
+  padding: 0.68em 0.9em 0.8em;
+  border-radius: 0.72em;
   background: var(--device-panel);
-  border: 1px solid var(--device-panel-border);
-  box-shadow: 0 5px 16px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  border: 0.11em solid var(--device-panel-border);
+  box-shadow: 0 0.55em 1.7em rgb(0 0 0 / 0.38), inset 0 0.1em 0 rgb(255 255 255 / 0.07);
   color: var(--device-panel-text);
   font-family: var(--display);
+  font-size: 4.2cqw;
   font-variant-numeric: tabular-nums;
   opacity: 0;
   transform: translateY(2px) scale(0.98);
@@ -1140,7 +1145,7 @@ body.hero-motion .hero-devices {
   gap: 0.5em;
   min-width: 0;
   color: var(--device-panel-text);
-  font-size: clamp(6.5px, 0.64vw, 9.5px);
+  font-size: 1em;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -1160,9 +1165,9 @@ body.hero-motion .hero-devices {
 
 .phone-hud-track {
   flex: 1;
-  min-width: 10px;
-  height: 2px;
-  border-radius: 2px;
+  min-width: 1em;
+  height: 0.22em;
+  border-radius: 0.22em;
   background: var(--device-panel-track);
   overflow: hidden;
 }
@@ -1180,7 +1185,7 @@ body.hero-motion .hero-devices {
 .phone-hud-count {
   flex: none;
   color: var(--device-panel-muted);
-  font-size: clamp(5px, 0.46vw, 7px);
+  font-size: 0.72em;
   white-space: nowrap;
 }
 
@@ -1911,27 +1916,77 @@ body.hero-motion .hero-devices {
   }
 }
 
-@media (max-width: 350px) {
-  .hero-devices {
-    --device-gap: 12px;
+/* Phones in portrait: rotate both devices around the vertical axis so their
+   screens face each other in 3D (phone toward the laptop, laptop toward the
+   phone), keeping the front-view camera POV with no top-down pitch. Facing
+   each other lets the rig be larger and leaves a wider lane between the
+   bezels for the photo-transfer and bitstream animation. The initial scroll
+   state peeks ~1/3 of the rig into the hero just like desktop (see
+   updateEnterOffset in landing-motion.ts). Short landscape keeps the compact
+   clearance layout. */
+@media (max-width: 560px) and (min-height: 561px) {
+  .hero-devices,
+  body.hero-motion .hero-devices {
+    /* Match the laptop's rendered height so the enter offset's top third is
+       the laptop's own top third, not empty stage above it. */
+    height: clamp(140px, 42vw, 210px);
+    --device-gap: clamp(30px, 10vw, 54px);
+    /* Long throw keeps the facing turn without a strong depth split between
+       the two devices; both sit on the same plate. */
+    perspective: 1500px;
   }
 
   .phone {
-    width: 104px;
+    /* Real handset-to-14-inch-laptop ratio: ~24% of the laptop's width. */
+    width: clamp(52px, 14.5vw, 72px);
+    z-index: 2;
+    /* Positive rotateY turns the screen toward the right (the laptop). */
+    transform: rotateY(14deg);
+    transform-origin: 50% 50%;
   }
 
   .laptop {
-    width: 158px;
+    width: clamp(190px, 60vw, 300px);
+    margin-left: 0;
+    z-index: 2;
+    /* Negative rotateY turns the screen toward the left (the phone); no
+       vertical offset so the pair shares one plane with no parallax. */
+    transform: rotateY(-14deg);
+    transform-origin: 50% 50%;
   }
 
-  .phone-hud {
-    left: 6%;
-    right: 6%;
-    padding-inline: 3px;
+  /* Larger laptop HUD for the scaled-up rig. */
+  .laptop-hud {
+    top: 14%;
+    left: 8%;
+    width: 76%;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 6px;
   }
 
-  .phone-hud-title {
+  .hud-title {
     gap: 0.45em;
+    font-size: clamp(9px, 2.7vw, 12px);
+    line-height: 1.2;
+  }
+
+  .hud-dot {
+    width: 0.5em;
+    height: 0.5em;
+  }
+
+  .hud-queue {
+    gap: 5px;
+  }
+
+  .hud-cell {
+    width: clamp(20px, 6.4vw, 34px);
+    border-radius: 2px;
+  }
+
+  .hud-count {
+    font-size: clamp(8px, 2.1vw, 10px);
   }
 }
 

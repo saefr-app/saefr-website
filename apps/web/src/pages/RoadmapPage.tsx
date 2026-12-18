@@ -33,30 +33,6 @@ export default function RoadmapPage() {
       </section>
 
       <section className="wrap" aria-label="Product milestones">
-        {/* Compact phase index: with Alpha open by default its checklist is
-            long, so planned milestones are reachable in the first viewport
-            without scrolling past every Alpha item first. */}
-        <nav className="roadmap-phase-nav" aria-label="Roadmap phases">
-          <ul className="roadmap-phase-list">
-            {roadmapPhases.map((phase) => (
-              <li key={phase.id}>
-                <a
-                  className={`roadmap-phase-link${phase.released ? ' is-current' : ''}`}
-                  href={`#${phase.id}`}
-                >
-                  <span className="roadmap-phase-link-name">
-                    {phase.name.replace(/^Saefr Photos\s+/, '')}
-                  </span>
-                  <span className="roadmap-phase-link-sep" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="roadmap-phase-link-status">{phase.status}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         <ol className="roadmap-timeline">
           {roadmapPhases.map((phase) => {
             const isOpen = openIds.has(phase.id);

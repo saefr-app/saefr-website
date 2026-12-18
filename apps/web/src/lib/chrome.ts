@@ -27,6 +27,7 @@ export function initChrome(): () => void {
   const root = document.documentElement;
   const mqDark = matchMedia('(prefers-color-scheme: dark)');
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const favicon = document.querySelector<HTMLLinkElement>('#site-favicon');
   const systemTheme = (): Theme => (mqDark.matches ? 'dark' : 'light');
   const header = document.querySelector<HTMLElement>('[data-header]');
 
@@ -53,6 +54,7 @@ export function initChrome(): () => void {
       button.title = label;
     }
     metaTheme?.setAttribute('content', theme === 'dark' ? '#0c0d0e' : '#f7f7f4');
+    favicon?.setAttribute('href', theme === 'dark' ? '/favicon-white.png' : '/favicon-black.png');
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);

@@ -158,24 +158,61 @@ html {
 }
 
 @media (max-width: 560px) {
+  /* Three equal columns keep all three footer groups in one row on phones.
+     The card fills the gutter and the insets are fixed px so a doubled root
+     font cannot squeeze the columns; the reduced link/heading sizes keep the
+     longest labels ("Documentation", "Architecture") on one line. */
+  .footer-sky {
+    padding-inline: 12px;
+  }
+
+  .grass-card {
+    width: min(100%, 68rem);
+    padding-inline: 14px;
+  }
+
   .footer-links {
-    gap: 0.8rem 1rem;
-    /* Keep the base two-column layout wherever an 8rem track still fits,
-       and stack only when a doubled root font leaves no usable column. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .footer-group h3 {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+  }
+
+  .footer-group a {
+    font-size: clamp(0.86rem, 3.2vw, 0.95rem);
   }
 }
 
 @media (max-width: 390px) {
-  /* Same reasoning as the insets: the default-root card gutter in px. */
-  .grass-card {
-    width: min(100% - 24px, 68rem);
+  /* Equal thirds are too narrow for "Documentation" at 320-390px, so weight
+     the tracks to each group's longest line (Product, Documentation,
+     Community). All three still share one row with no orphan wrapping. */
+  .footer-links {
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.34fr) minmax(0, 1.04fr);
+  }
+}
+
+@media (max-width: 300px) {
+  .footer-sky {
+    padding-inline: 8px;
   }
 
-  /* A 6rem track keeps two columns at 320px with the default root font;
-     at 200% text the tracks no longer fit and the groups stack. */
+  .grass-card {
+    padding-inline: 11px;
+  }
+
   .footer-links {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+    gap: 0.3rem;
+  }
+
+  .footer-group h3 {
+    font-size: 0.8rem;
+  }
+
+  .footer-group a {
+    font-size: 0.83rem;
   }
 }
 

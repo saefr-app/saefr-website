@@ -384,16 +384,17 @@ const tAtX = (path: SVGPathElement, total: number, x: number, increasing: boolea
 /* hero anchors                                                               */
 /* -------------------------------------------------------------------------- */
 
-const localRect = (el: HTMLElement) => {
-  if (!devices) return { x: 0, y: 0, w: 0, h: 0 };
-  const box = devices.getBoundingClientRect();
+/* Projected box relative to `.hero-devices`, in its layout (unscaled) space.
+   Mobile rotates each device around Y so the screen faces its partner; that
+   keeps the screen's vertical edges vertical and projects the inner bezel to
+   the AABB's inner edge, while the vertical centre follows the element. */
+const projectedRect = (el: HTMLElement, box: DOMRect, scale: number) => {
   const rect = el.getBoundingClientRect();
-  const scale = devices.offsetWidth ? box.width / devices.offsetWidth : 1;
   return {
-    x: (rect.left - box.left) / scale,
-    y: (rect.top - box.top) / scale,
-    w: rect.width / scale,
-    h: rect.height / scale,
+    left: (rect.left - box.left) / scale,
+    right: (rect.right - box.left) / scale,
+    width: rect.width / scale,
+    centerY: (rect.top + rect.bottom) / 2 / scale - box.top / scale,
   };
 };
 
@@ -402,22 +403,43 @@ const PHONE_BEZEL_RIGHT = 0.9923;
 const LAPTOP_BEZEL_LEFT = 0.0556;
 
 const setupAnchors = () => {
-  if (!devices || devices.offsetWidth === 0 || !phoneImage || !laptopImage || !routePath || !returnPath) return;
-  const phone = localRect(phoneImage);
-  const laptop = localRect(laptopImage);
+  if (
+    !devices ||
+    devices.offsetWidth === 0 ||
+    !phoneEl ||
+    !laptopEl ||
+    !routePath ||
+    !returnPath
+  )
+    return;
+  const box = devices.getBoundingClientRect();
+  const scale = box.width / devices.offsetWidth;
+  const phoneBox = projectedRect(phoneImage ?? phoneEl, box, scale);
+  const laptopBox = projectedRect(laptopImage ?? laptopEl, box, scale);
+  const phone = {
+    w: phoneEl.offsetWidth,
+    h: phoneEl.offsetHeight,
+  };
+  const laptop = {
+    w: laptopEl.offsetWidth,
+    h: laptopEl.offsetHeight,
+  };
 
   // Route to the real opaque silhouettes, never the transparent image box.
   // The chip is not clipped: it passes behind the alpha and the hardware
-  // itself hides it, so it stays whole until it touches the bezel.
-  const leftEdge = phone.x + phone.w * PHONE_BEZEL_RIGHT;
-  const rightEdge = laptop.x + laptop.w * LAPTOP_BEZEL_LEFT;
+  // itself hides it, so it stays whole until it touches the bezel. The
+  // projected AABB gives the true inner vertical edge of each rotated screen.
+  const leftEdge = phoneBox.left + phoneBox.width * PHONE_BEZEL_RIGHT;
+  const rightEdge = laptopBox.left + laptopBox.width * LAPTOP_BEZEL_LEFT;
   const gap = rightEdge - leftEdge;
   if (gap <= 0) return;
 
   // Beam centre follows the two screen centres, not the image boxes: the
-  // laptop screen sits above the base, the phone screen is centred.
-  const phoneScreenY = phone.y + phone.h * 0.4995;
-  const laptopScreenY = laptop.y + laptop.h * 0.4589;
+  // laptop screen sits above the base, the phone screen is centred. Rotation
+  // around Y scales each vertical edge about the same centre, so the screen
+  // centre's vertical offset from the element centre is unchanged.
+  const phoneScreenY = phoneBox.centerY + (0.4995 - 0.5) * phone.h;
+  const laptopScreenY = laptopBox.centerY + (0.4589 - 0.5) * laptop.h;
   const centerY = (phoneScreenY + laptopScreenY) / 2;
 
   // One continuous quadratic per lane, extended underneath the bezels.
@@ -440,7 +462,7 @@ const setupAnchors = () => {
   returnLength = returnPath.getTotalLength() || 1;
 
   // The lane itself is only geometry; the visible text is a glyph stream.
-  const glyphSize = clamp(phone.w * 0.055, 9.2, 13);
+  const glyphSize = clamp(phone.w * 0.065, 10, 13);
   buildGlyphs('a', routePath, routeLength, glyphSize);
   buildGlyphs('b', returnPath, returnLength, glyphSize);
   renderGlyphs(0);
@@ -500,11 +522,12 @@ const placeTraveller = (index: number, lane: 'a' | 'b', t: number) => {
 /* hero render + story state                                                  */
 /* -------------------------------------------------------------------------- */
 
-/* Compact (<=900px wide or <=560px tall) layouts measure the actual action
-   row so the rig starts 24px below it: the artwork is visible at rest, clears
-   the CTAs in short landscape, and leaves the self-hosting section within two
-   viewports once the shortened track is accounted for. Desktop keeps 60vh. */
+/* Desktop keeps the approved 60vh rise. Compact portrait/tablet layouts peek
+   the top third of the rig into the hero on first paint, matching the desktop
+   composition. Short landscape (<=560px tall) still measures the action row so
+   the artwork clears the CTAs while staying on the first screen. */
 const CTA_CLEARANCE = 26; // the 24px requirement plus a subpixel guard
+const COMPACT_PEEK = 1 / 3;
 
 const updateEnterOffset = () => {
   if (!devices || !copy) {
@@ -515,6 +538,17 @@ const updateEnterOffset = () => {
   const stage = devices.parentElement;
   if (!compact || !stage || !devices.offsetHeight) {
     enterOffset = innerHeight * 0.6;
+    return;
+  }
+  if (innerHeight > 560) {
+    // At progress 0 the rig renders at RIG_REST_SCALE (0.9). Offset it so
+    // its top edge sits renderedHeight/3 above the viewport bottom, leaving
+    // exactly the top third visible as the page loads (like desktop).
+    const renderedHeight = devices.offsetHeight * RIG_REST_SCALE;
+    enterOffset = Math.max(
+      0,
+      innerHeight * 0.5 + renderedHeight * (0.5 - COMPACT_PEEK),
+    );
     return;
   }
   // offsetTop/offsetHeight ignore the scroll-chase transform, so this is the
