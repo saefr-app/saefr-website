@@ -1,9 +1,14 @@
 /**
  * Site chrome shared by every page: theme preference, the fixed header's
- * scrolled state, and the footer year.
+ * scrolled state, its measured height, and the footer year.
  *
  * The theme key matches the docs' next-themes storage (kept as `starlight-theme`
  * for continuity) so docs.saefr.app and saefr.app remember the same choice.
+ *
+ * `--site-header-height` is the shared contract for the fixed header. It is
+ * published in px on the root element and kept in sync by ResizeObserver, so
+ * `html { scroll-padding-top }` in `mobile-chrome.css` (plus any page-level
+ * scroll-margin rules) follows the header as it wraps or text is enlarged.
  */
 
 const THEME_KEY = 'starlight-theme';
@@ -22,7 +27,20 @@ export function initChrome(): () => void {
   const root = document.documentElement;
   const mqDark = matchMedia('(prefers-color-scheme: dark)');
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const favicon = document.querySelector<HTMLLinkElement>('#site-favicon');
   const systemTheme = (): Theme => (mqDark.matches ? 'dark' : 'light');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  let disposed = false;
+  let headerObserver: ResizeObserver | null = null;
+
+  // Publish the rendered header height in px so the shared
+  // `scroll-padding-top` contract follows wraps and enlarged text.
+  const syncHeaderHeight = () => {
+    if (disposed || !header) return;
+    const height = Math.ceil(header.getBoundingClientRect().height);
+    root.style.setProperty('--site-header-height', `${height}px`);
+  };
 
   const applyTheme = (theme: Theme, persist: boolean) => {
     // Suppress transitions on painted mockup chrome for the frame the root
@@ -36,6 +54,7 @@ export function initChrome(): () => void {
       button.title = label;
     }
     metaTheme?.setAttribute('content', theme === 'dark' ? '#0c0d0e' : '#f7f7f4');
+    favicon?.setAttribute('href', theme === 'dark' ? '/favicon-white.png' : '/favicon-black.png');
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, theme);
@@ -77,9 +96,24 @@ export function initChrome(): () => void {
   onScroll();
   setYear();
 
+  if (header) {
+    syncHeaderHeight();
+    if (typeof ResizeObserver !== 'undefined') {
+      headerObserver = new ResizeObserver(syncHeaderHeight);
+      headerObserver.observe(header);
+    } else {
+      addEventListener('resize', syncHeaderHeight, { passive: true });
+    }
+    // Web fonts change the header's wrapping width after they settle.
+    document.fonts?.ready.then(syncHeaderHeight).catch(() => {});
+  }
+
   return () => {
+    disposed = true;
     document.removeEventListener('click', onClick);
     mqDark.removeEventListener('change', onSystemTheme);
     removeEventListener('scroll', onScroll);
+    removeEventListener('resize', syncHeaderHeight);
+    headerObserver?.disconnect();
   };
 }

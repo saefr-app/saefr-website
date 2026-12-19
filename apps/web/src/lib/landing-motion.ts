@@ -54,6 +54,8 @@ export function initLandingMotion(): () => void {
 
 const track = document.querySelector<HTMLElement>('[data-hero-track]');
 const devices = document.querySelector<HTMLElement>('[data-devices]');
+const phoneEl = document.querySelector<HTMLElement>('[data-phone]');
+const laptopEl = document.querySelector<HTMLElement>('[data-laptop]');
 const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
 const endcardEl = document.querySelector<HTMLElement>('[data-hero-endcard]');
 const beamSvg = document.querySelector<SVGSVGElement>('[data-beam]');
@@ -127,10 +129,19 @@ const positionExisting = (filledCount: number) => {
   }
   if (positions.length < 6) return;
   const slot0 = slotEls.get(0);
+  // The tiles keep their authored left/top (the start position). Reflow is a
+  // transform, measured from that base, so it never triggers layout.
+  const host = (existingEls[0]?.offsetParent as HTMLElement | null) ?? null;
+  const hostWidth = host?.clientWidth ?? 0;
+  const hostHeight = host?.clientHeight ?? 0;
   existingEls.forEach((el, i) => {
     const target = positions[Math.min(positions.length - 1, i + filledCount)];
-    el.style.left = target.left;
-    el.style.top = target.top;
+    const baseLeft = Number.parseFloat(el.style.left) || 0;
+    const baseTop = Number.parseFloat(el.style.top) || 0;
+    const dx = ((Number.parseFloat(target.left) - baseLeft) / 100) * hostWidth;
+    const dy = ((Number.parseFloat(target.top) - baseTop) / 100) * hostHeight;
+    el.style.setProperty('--shift-x', `${dx.toFixed(3)}px`);
+    el.style.setProperty('--shift-y', `${dy.toFixed(3)}px`);
     // Width/height are uniform across the square grid; copy from a slot so
     // the row-wrap position keeps exactly the same tile size.
     if (slot0) {
@@ -264,6 +275,11 @@ let vaultProjection: { center: [number, number] } | null = null;
 let heroVisible = true;
 let loopTime = 0;
 let storyPaused = false;
+/* Resting distance below the sticky stage centre for the rig. Desktop keeps
+   the approved 60vh rise; compact layouts start just below the action row so
+   a phone/laptop preview is visible on the first screen. */
+const RIG_REST_SCALE = 0.9;
+let enterOffset = innerHeight * 0.6;
 /* Completed laptop fills persist through reset/idle so the finished gallery
    never pops out between loops. They clear at the next backup's press beat. */
 let laptopGalleryHeld = false;
@@ -368,16 +384,17 @@ const tAtX = (path: SVGPathElement, total: number, x: number, increasing: boolea
 /* hero anchors                                                               */
 /* -------------------------------------------------------------------------- */
 
-const localRect = (el: HTMLElement) => {
-  if (!devices) return { x: 0, y: 0, w: 0, h: 0 };
-  const box = devices.getBoundingClientRect();
+/* Projected box relative to `.hero-devices`, in its layout (unscaled) space.
+   Mobile rotates each device around Y so the screen faces its partner; that
+   keeps the screen's vertical edges vertical and projects the inner bezel to
+   the AABB's inner edge, while the vertical centre follows the element. */
+const projectedRect = (el: HTMLElement, box: DOMRect, scale: number) => {
   const rect = el.getBoundingClientRect();
-  const scale = devices.offsetWidth ? box.width / devices.offsetWidth : 1;
   return {
-    x: (rect.left - box.left) / scale,
-    y: (rect.top - box.top) / scale,
-    w: rect.width / scale,
-    h: rect.height / scale,
+    left: (rect.left - box.left) / scale,
+    right: (rect.right - box.left) / scale,
+    width: rect.width / scale,
+    centerY: (rect.top + rect.bottom) / 2 / scale - box.top / scale,
   };
 };
 
@@ -386,22 +403,43 @@ const PHONE_BEZEL_RIGHT = 0.9923;
 const LAPTOP_BEZEL_LEFT = 0.0556;
 
 const setupAnchors = () => {
-  if (!devices || devices.offsetWidth === 0 || !phoneImage || !laptopImage || !routePath || !returnPath) return;
-  const phone = localRect(phoneImage);
-  const laptop = localRect(laptopImage);
+  if (
+    !devices ||
+    devices.offsetWidth === 0 ||
+    !phoneEl ||
+    !laptopEl ||
+    !routePath ||
+    !returnPath
+  )
+    return;
+  const box = devices.getBoundingClientRect();
+  const scale = box.width / devices.offsetWidth;
+  const phoneBox = projectedRect(phoneImage ?? phoneEl, box, scale);
+  const laptopBox = projectedRect(laptopImage ?? laptopEl, box, scale);
+  const phone = {
+    w: phoneEl.offsetWidth,
+    h: phoneEl.offsetHeight,
+  };
+  const laptop = {
+    w: laptopEl.offsetWidth,
+    h: laptopEl.offsetHeight,
+  };
 
   // Route to the real opaque silhouettes, never the transparent image box.
   // The chip is not clipped: it passes behind the alpha and the hardware
-  // itself hides it, so it stays whole until it touches the bezel.
-  const leftEdge = phone.x + phone.w * PHONE_BEZEL_RIGHT;
-  const rightEdge = laptop.x + laptop.w * LAPTOP_BEZEL_LEFT;
+  // itself hides it, so it stays whole until it touches the bezel. The
+  // projected AABB gives the true inner vertical edge of each rotated screen.
+  const leftEdge = phoneBox.left + phoneBox.width * PHONE_BEZEL_RIGHT;
+  const rightEdge = laptopBox.left + laptopBox.width * LAPTOP_BEZEL_LEFT;
   const gap = rightEdge - leftEdge;
   if (gap <= 0) return;
 
   // Beam centre follows the two screen centres, not the image boxes: the
-  // laptop screen sits above the base, the phone screen is centred.
-  const phoneScreenY = phone.y + phone.h * 0.4995;
-  const laptopScreenY = laptop.y + laptop.h * 0.4589;
+  // laptop screen sits above the base, the phone screen is centred. Rotation
+  // around Y scales each vertical edge about the same centre, so the screen
+  // centre's vertical offset from the element centre is unchanged.
+  const phoneScreenY = phoneBox.centerY + (0.4995 - 0.5) * phone.h;
+  const laptopScreenY = laptopBox.centerY + (0.4589 - 0.5) * laptop.h;
   const centerY = (phoneScreenY + laptopScreenY) / 2;
 
   // One continuous quadratic per lane, extended underneath the bezels.
@@ -424,7 +462,7 @@ const setupAnchors = () => {
   returnLength = returnPath.getTotalLength() || 1;
 
   // The lane itself is only geometry; the visible text is a glyph stream.
-  const glyphSize = clamp(phone.w * 0.055, 9.2, 13);
+  const glyphSize = clamp(phone.w * 0.065, 10, 13);
   buildGlyphs('a', routePath, routeLength, glyphSize);
   buildGlyphs('b', returnPath, returnLength, glyphSize);
   renderGlyphs(0);
@@ -484,16 +522,115 @@ const placeTraveller = (index: number, lane: 'a' | 'b', t: number) => {
 /* hero render + story state                                                  */
 /* -------------------------------------------------------------------------- */
 
+/* Desktop keeps the approved 60vh rise. Compact portrait/tablet layouts peek
+   the top third of the rig into the hero on first paint, matching the desktop
+   composition. Short landscape (<=560px tall) still measures the action row so
+   the artwork clears the CTAs while staying on the first screen. */
+const CTA_CLEARANCE = 26; // the 24px requirement plus a subpixel guard
+const COMPACT_PEEK = 1 / 3;
+
+const updateEnterOffset = () => {
+  if (!devices || !copy) {
+    enterOffset = innerHeight * 0.6;
+    return;
+  }
+  const compact = innerWidth <= 900 || innerHeight <= 560;
+  const stage = devices.parentElement;
+  if (!compact || !stage || !devices.offsetHeight) {
+    enterOffset = innerHeight * 0.6;
+    return;
+  }
+  if (innerHeight > 560) {
+    // At progress 0 the rig renders at RIG_REST_SCALE (0.9). Offset it so
+    // its top edge sits renderedHeight/3 above the viewport bottom, leaving
+    // exactly the top third visible as the page loads (like desktop).
+    const renderedHeight = devices.offsetHeight * RIG_REST_SCALE;
+    enterOffset = Math.max(
+      0,
+      innerHeight * 0.5 + renderedHeight * (0.5 - COMPACT_PEEK),
+    );
+    return;
+  }
+  // offsetTop/offsetHeight ignore the scroll-chase transform, so this is the
+  // resting action row even mid-page or while the browser bars move. Portrait
+  // centres the copy with translateY(-50%); short landscape anchors its top.
+  const short = innerHeight <= 560;
+  const copyBottom = copy.offsetTop + copy.offsetHeight * (short ? 1 : 0.5);
+  // The fixed-height rig centres its flex children, and in short landscape
+  // the phone is taller than the container: the painted envelope starts
+  // above [data-devices]' own box. Reference the highest real edge (the
+  // container or either device), not just half the container.
+  const halfContainer = devices.offsetHeight / 2;
+  let envelopeTop = -halfContainer;
+  for (const el of [phoneEl, laptopEl]) {
+    if (el) envelopeTop = Math.min(envelopeTop, el.offsetTop - halfContainer);
+  }
+  // translate(-50%, calc(-50% + var(--devices-y))) scale(var(--devices-scale))
+  // applies the Y offset after the scale: one pixel of enterOffset moves the
+  // painted envelope one pixel. Scale about the container centre, then place
+  // the envelope's top edge at copyBottom + clearance.
+  enterOffset = Math.max(
+    0,
+    copyBottom + CTA_CLEARANCE - stage.clientHeight / 2 - RIG_REST_SCALE * envelopeTop,
+  );
+};
+
+/* -------------------------------------------------------------------------- */
+/* enlarged-text fallback                                                     */
+/* -------------------------------------------------------------------------- */
+
+/* The pinned hero centres the copy in the stage, so enlarged text (root font
+   or per-element scaling) can push the title under the fixed header and the
+   actions off the first screen. When the copy no longer fits between the
+   measured header and the viewport, land the hero in normal document flow
+   (CSS: `body.hero-static`) so it reads below the header and scrolls. The
+   measurement uses offsetHeight/scrollWidth, which ignore the scroll-chase
+   transform. Default fonts never trip it, leaving the approved motion alone. */
+const headerEl = document.querySelector<HTMLElement>('.site-header');
+const HERO_FIT_GAP = 16;
+let heroStatic = false;
+
+const heroFitAvailable = () => {
+  const headerH = headerEl?.getBoundingClientRect().height ?? 0;
+  // Short landscape anchors the copy under the header itself, so it needs
+  // less reserve than the vertically centred portrait/tablet layout.
+  return innerHeight <= 560
+    ? innerHeight - headerH - HERO_FIT_GAP
+    : innerHeight - headerH - HERO_FIT_GAP * 2;
+};
+
+const heroCopyConstrained = () => {
+  if (!copy) return false;
+  const available = heroFitAvailable();
+  return available <= 0 || copy.offsetHeight > available || copy.scrollWidth > copy.clientWidth + 2;
+};
+
+const applyHeroFit = () => {
+  if (mqReduce.matches || !copy || !track) {
+    heroStatic = false;
+    document.body.classList.remove('hero-static');
+    return false;
+  }
+  // The static copy can be slightly narrower than the pinned one, so require
+  // clear headroom before re-pinning; this keeps the decision from flipping
+  // back and forth around the threshold (the copy is a ResizeObserver target).
+  heroStatic = heroStatic
+    ? heroFitAvailable() < 0 || copy.offsetHeight > heroFitAvailable() * 0.8
+    : heroCopyConstrained();
+  document.body.classList.toggle('hero-static', heroStatic);
+  return heroStatic;
+};
+
 const renderHero = (p: number) => {
   if (!copy || !devices) return;
-  copy.style.setProperty('--copy-y', `${-p * 62}vh`);
+  copy.style.setProperty('--copy-y', `${-p * 62}svh`);
   copy.style.setProperty('--copy-o', String(clamp(1 - p * 2.15)));
 
   // Rise and settle the rig early enough that the receive loop has room to
   // play while the hero is pinned.
   const reveal = smooth(0.04, REVEAL_DONE, p);
-  devices.style.setProperty('--devices-y', `${(1 - reveal) * 60}vh`);
-  devices.style.setProperty('--devices-scale', String(0.9 + 0.1 * reveal));
+  devices.style.setProperty('--devices-y', `${(1 - reveal) * enterOffset}px`);
+  devices.style.setProperty('--devices-scale', String(RIG_REST_SCALE + (1 - RIG_REST_SCALE) * reveal));
 
   // The glyph lanes fade in with the rig, not as a drawn stroke.
   if (beamSvg) beamSvg.style.opacity = String(smooth(0.1, 0.42, p));
@@ -673,6 +810,11 @@ const isHeroVisible = () => {
 
 const advanceLoop = (dt: number) => {
   heroVisible = isHeroVisible() && !document.hidden;
+  // Decorative HUD pulses pause with the story once the rig leaves the
+  // viewport (or the tab is hidden); CSS keys off this attribute.
+  if (devices && devices.dataset.inView !== String(heroVisible)) {
+    devices.dataset.inView = String(heroVisible);
+  }
   const active = motion && heroVisible && current >= REVEAL_DONE;
   if (current < 0.14 && loopTime !== 0) loopTime = 0;
   if (active && !storyPaused) {
@@ -1166,6 +1308,7 @@ const setStatic = () => {
     devices.dataset.inFlight = '0';
     devices.dataset.processing = '1';
     devices.dataset.hudTitle = LAPTOP_TITLES[3];
+    devices.dataset.inView = 'true';
   }
   setupVault();
   renderCompare(1, 0);
@@ -1181,6 +1324,7 @@ const setAnimated = () => {
   laptopGalleryHeld = false;
   requestAnimationFrame(() => {
     if (disposed) return;
+    applyHeroFit();
     setupAnchors();
     setupVault();
     for (let i = 0; i < BATCH; i++) setSlot(i, false);
@@ -1222,6 +1366,7 @@ const setAnimated = () => {
     compareState = { settle: 0, glide: 0 };
     compareGoal = { settle: 0, glide: 0 };
     heroVisible = isHeroVisible();
+    updateEnterOffset();
     renderHero(current);
     renderCompare(compareState.settle, compareState.glide);
     applyStoryState();
@@ -1235,6 +1380,7 @@ const refreshMotion = () => {
 };
 
 const relayout = () => {
+  applyHeroFit();
   setupAnchors();
   setupVault();
   if (motion) {
@@ -1246,6 +1392,7 @@ const relayout = () => {
       rafId = null;
       lastFrame = 0;
     }
+    updateEnterOffset();
     renderHero(current);
     renderCompare(compareState.settle, compareState.glide);
     applyStoryState();
@@ -1273,7 +1420,14 @@ addEventListener('resize', relayout);
 
 document.addEventListener('visibilitychange', onVisibility);
 
-mqReduce.addEventListener('change', refreshMotion);
+/* Re-evaluate the preference live. The fallback keeps older Safari happy and
+   the cleanup removes whichever form was registered. */
+const onReduceChange = () => refreshMotion();
+if (typeof mqReduce.addEventListener === 'function') {
+  mqReduce.addEventListener('change', onReduceChange);
+} else {
+  mqReduce.addListener(onReduceChange);
+}
 
 let observer: ResizeObserver | null = null;
 if ('ResizeObserver' in window) {
@@ -1287,6 +1441,8 @@ if ('ResizeObserver' in window) {
     });
   });
   if (devices) observer.observe(devices);
+  if (copy) observer.observe(copy);
+  if (headerEl) observer.observe(headerEl);
   if (archiveFrame) observer.observe(archiveFrame);
   if (leftArt) observer.observe(leftArt);
   if (leftLens) observer.observe(leftLens);
@@ -1376,7 +1532,11 @@ return () => {
   removeEventListener('scroll', onScroll);
   removeEventListener('resize', relayout);
   document.removeEventListener('visibilitychange', onVisibility);
-  mqReduce.removeEventListener('change', refreshMotion);
+  if (typeof mqReduce.removeEventListener === 'function') {
+    mqReduce.removeEventListener('change', onReduceChange);
+  } else {
+    mqReduce.removeListener(onReduceChange);
+  }
   observer?.disconnect();
   archiveArt?.removeEventListener('load', onAssetLoad);
   lensImage?.removeEventListener('load', onAssetLoad);

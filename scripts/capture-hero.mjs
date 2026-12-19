@@ -20,6 +20,10 @@
  * Screenshots are taken at deviceScaleFactor 2, encoded WebP via sharp,
  * and auto-measured tile rectangles (percentages of the screenshot) are
  * written to `apps/web/src/data/hero-captures.json` for the hero overlays.
+ * After every write, the responsive `srcset` candidates derived from the
+ * refreshed captures/showcase downloads are regenerated from the new
+ * sources (see `scripts/responsive-variants.mjs`); checked-in frame/comparison
+ * art variants are left alone.
  *
  * Usage:
  *   npm run capture:hero
@@ -47,6 +51,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { generateResponsiveVariants } from './responsive-variants.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'apps/web/public/landing');
@@ -238,6 +243,11 @@ async function downloadShowcaseAssets(config, byId) {
     const { size } = await stat(out);
     console.log(`${job.file}: ${job.size}x${job.size} ${(size / 1024).toFixed(1)} KB (from ${job.id})`);
   }
+  // Refresh the 320w showcase candidates from the downloads just written.
+  await generateResponsiveVariants({
+    outDir: OUT_DIR,
+    sources: jobs.map((job) => job.file),
+  });
 }
 
 async function waitForVisibleImages(page, timeoutMs = 30000) {
@@ -653,7 +663,9 @@ async function capture(browser, base, spec, curated, byId) {
     }
     const outPath = path.join(OUT_DIR, spec.file);
     await sharp(shot).webp({ quality: 80, effort: 4 }).toFile(outPath);
-    const { size } = await import('node:fs/promises').then((m) => m.stat(outPath));
+    // Keep this capture's srcset candidates in sync with the fresh file.
+    await generateResponsiveVariants({ outDir: OUT_DIR, sources: [spec.file] });
+    const { size } = await stat(outPath);
 
     return {
       key: spec.key,

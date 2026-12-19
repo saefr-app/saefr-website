@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { DEMO_URL, DOCS } from '../../data/links';
 import heroCaptures from '../../data/hero-captures.json';
 import { ExternalLink } from '../ui/Icons';
@@ -58,7 +58,46 @@ const existingLaptopTiles = existingTiles.flatMap((h) => {
    Existing tile i starts at orderedFinals[i] (front of the grid). */
 const orderedLaptopFinals = [...laptopTiles, ...existingLaptopTiles];
 
+type Theme = 'light' | 'dark';
+
+/** The inline boot script in index.html sets data-theme before React mounts,
+ *  and chrome.ts flips the same attribute on toggle. Reading it here means a
+ *  cold load only requests the active theme's large captures; the observer
+ *  swaps in the other variant when the visitor asks for it. */
+const readTheme = (): Theme =>
+  document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+function useActiveTheme(): Theme {
+  const [theme, setTheme] = useState<Theme>(readTheme);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setTheme(readTheme());
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    sync();
+    return () => observer.disconnect();
+  }, []);
+
+  return theme;
+}
+
+/* Rendered sizes track the CSS device widths: phone clamp(112px, 18vw,
+   222px), laptop clamp(170px, 40vw, 570px). Screens are 94.11% / 85.19% of
+   their frame's width. Explicit width/height stay on every img so the layout
+   never depends on which candidate the browser picks. */
+const phoneFrameSrcSet = (theme: Theme) =>
+  `/landing/phone-${theme}-280.webp 280w, /landing/phone-${theme}-420.webp 420w, /landing/phone-${theme}.webp 560w`;
+const phoneScreenSrcSet = (theme: Theme) =>
+  `/landing/hero-phone-${theme}-400.webp 400w, /landing/hero-phone-${theme}.webp 786w`;
+const laptopFrameSrcSet = (theme: Theme) =>
+  `/landing/laptop-${theme}-480.webp 480w, /landing/laptop-${theme}-800.webp 800w, /landing/laptop-${theme}.webp 1296w`;
+const laptopScreenSrcSet = (theme: Theme) =>
+  `/landing/hero-laptop-${theme}-768.webp 768w, /landing/hero-laptop-${theme}-1296.webp 1296w, /landing/hero-laptop-${theme}.webp 2208w`;
+
 export default function HeroSection() {
+  const theme = useActiveTheme();
+
   return (
     <section className="hero-track" data-hero-track aria-labelledby="hero-title">
       <div className="hero-stage">
@@ -81,7 +120,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="hero-devices" data-devices>
+        <div className="hero-devices" data-devices data-in-view="true">
           <svg className="beam" data-beam aria-hidden="true" focusable="false">
             <path className="beam-path" data-beam-route d="" />
             <path className="beam-path" data-beam-return d="" />
@@ -93,35 +132,24 @@ export default function HeroSection() {
             <div className="device-wrap">
               <img
                 className="device-image"
-                src="/landing/phone-dark.webp"
+                src={`/landing/phone-${theme}.webp`}
+                srcSet={phoneFrameSrcSet(theme)}
+                sizes="(max-width: 620px) 112px, (max-width: 1234px) 18vw, 222px"
                 width={560}
                 height={1146}
+                decoding="async"
                 alt="Saefr Photos mobile app on an iPhone, showing a photo library"
               />
               <img
-                className="device-image device-image--light"
-                src="/landing/phone-light.webp"
-                width={560}
-                height={1146}
-                alt=""
-                aria-hidden="true"
-              />
-              <img
                 className="device-screen"
-                src="/landing/hero-phone-dark.webp"
+                src={`/landing/hero-phone-${theme}.webp`}
+                srcSet={phoneScreenSrcSet(theme)}
+                sizes="(max-width: 620px) 106px, (max-width: 1234px) 17vw, 209px"
                 width={786}
                 height={1672}
                 style={screenStyle('phone')}
+                decoding="async"
                 alt="Saefr Photos mobile gallery, showing a grid of real photos"
-              />
-              <img
-                className="device-screen device-screen--light"
-                src="/landing/hero-phone-light.webp"
-                width={786}
-                height={1672}
-                style={screenStyle('phone')}
-                alt=""
-                aria-hidden="true"
               />
               <span className="phone-header-patch" aria-hidden="true" />
               <span className="gallery-overlay" aria-hidden="true">
@@ -172,35 +200,24 @@ export default function HeroSection() {
             <div className="device-wrap">
               <img
                 className="device-image"
-                src="/landing/laptop-dark.webp"
-                width={1300}
-                height={880}
+                src={`/landing/laptop-${theme}.webp`}
+                srcSet={laptopFrameSrcSet(theme)}
+                sizes="(max-width: 620px) 170px, (max-width: 1425px) 40vw, 570px"
+                width={1296}
+                height={877}
+                decoding="async"
                 alt="Saefr Photos desktop app on a laptop, showing a photo gallery"
               />
               <img
-                className="device-image device-image--light"
-                src="/landing/laptop-light.webp"
-                width={1300}
-                height={880}
-                alt=""
-                aria-hidden="true"
-              />
-              <img
                 className="device-screen"
-                src="/landing/hero-laptop-dark.webp"
+                src={`/landing/hero-laptop-${theme}.webp`}
+                srcSet={laptopScreenSrcSet(theme)}
+                sizes="(max-width: 620px) 145px, (max-width: 1425px) 34vw, 486px"
                 width={2208}
                 height={1512}
                 style={screenStyle('laptop')}
+                decoding="async"
                 alt="Saefr Photos desktop gallery on a laptop, showing a grid of real photos"
-              />
-              <img
-                className="device-screen device-screen--light"
-                src="/landing/hero-laptop-light.webp"
-                width={2208}
-                height={1512}
-                style={screenStyle('laptop')}
-                alt=""
-                aria-hidden="true"
               />
               <span className="gallery-overlay" aria-hidden="true">
                 {laptopTiles.map((tile, i) => {
