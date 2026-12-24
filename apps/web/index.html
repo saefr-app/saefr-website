@@ -10,7 +10,8 @@
     />
     <meta name="theme-color" content="#f7f7f4" />
     <link rel="canonical" href="https://saefr.app/" />
-    <link id="site-favicon" rel="icon" type="image/png" href="/favicon-black.png" />
+    <link rel="icon" type="image/png" href="/favicon-black.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/favicon-white.png" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content="Saefr Photos" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Saefr Photos" />
@@ -28,13 +29,6 @@
         } catch {}
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = ['light', 'dark'].includes(preference) ? preference : system;
-        const favicon = document.getElementById('site-favicon');
-        if (favicon) {
-          favicon.setAttribute(
-            'href',
-            document.documentElement.dataset.theme === 'dark' ? '/favicon-white.png' : '/favicon-black.png',
-          );
-        }
       })();
     </script>
   </head>
