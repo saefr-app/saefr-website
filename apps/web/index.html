@@ -28,13 +28,13 @@
         } catch {}
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = ['light', 'dark'].includes(preference) ? preference : system;
+        const mqDark = matchMedia('(prefers-color-scheme: dark)');
         const favicon = document.getElementById('site-favicon');
-        if (favicon) {
-          favicon.setAttribute(
-            'href',
-            document.documentElement.dataset.theme === 'dark' ? '/favicon-white.png' : '/favicon-black.png',
-          );
-        }
+        const syncFavicon = () => {
+          favicon?.setAttribute('href', mqDark.matches ? '/favicon-white.png' : '/favicon-black.png');
+        };
+        syncFavicon();
+        mqDark.addEventListener('change', syncFavicon);
       })();
     </script>
   </head>

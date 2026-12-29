@@ -23,16 +23,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link id="site-favicon" rel="icon" type="image/png" href="/favicon-black.png" />
     <script is:inline>
       (() => {
+        const mqDark = matchMedia('(prefers-color-scheme: dark)');
+        const favicon = document.getElementById('site-favicon');
         const syncFavicon = () => {
-          const root = document.documentElement;
-          const dark = root.classList.contains('dark') || root.dataset.theme === 'dark';
-          document.getElementById('site-favicon')?.setAttribute('href', dark ? '/favicon-white.png' : '/favicon-black.png');
+          favicon?.setAttribute('href', mqDark.matches ? '/favicon-white.png' : '/favicon-black.png');
         };
         syncFavicon();
-        new MutationObserver(syncFavicon).observe(document.documentElement, {
-          attributes: true,
-          attributeFilter: ['class', 'data-theme'],
-        });
+        mqDark.addEventListener('change', syncFavicon);
       })();
     </script>
     <title>{title}</title>
