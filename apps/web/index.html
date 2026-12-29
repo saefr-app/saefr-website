@@ -10,8 +10,7 @@
     />
     <meta name="theme-color" content="#f7f7f4" />
     <link rel="canonical" href="https://saefr.app/" />
-    <link rel="icon" type="image/png" href="/favicon-black.png" media="(prefers-color-scheme: light)" />
-    <link rel="icon" type="image/png" href="/favicon-white.png" media="(prefers-color-scheme: dark)" />
+    <link id="site-favicon" rel="icon" type="image/png" href="/favicon-black.png" />
     <meta property="og:site_name" content="Saefr Photos" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Saefr Photos" />
@@ -29,6 +28,13 @@
         } catch {}
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = ['light', 'dark'].includes(preference) ? preference : system;
+        const mqDark = matchMedia('(prefers-color-scheme: dark)');
+        const favicon = document.getElementById('site-favicon');
+        const syncFavicon = () => {
+          favicon?.setAttribute('href', mqDark.matches ? '/favicon-white.png' : '/favicon-black.png');
+        };
+        syncFavicon();
+        mqDark.addEventListener('change', syncFavicon);
       })();
     </script>
   </head>
